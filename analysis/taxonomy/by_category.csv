@@ -1,0 +1,91 @@
+task,model,code,category,typed_distinct,different_distinct,misses_distinct,category_distinct,category_checkpoints,source_ids,items
+combined,pooled,P,Public predicate lost or rebound,311,203,32,6,15,h00 h04 h05 h15,43 65 81 128 301 302
+combined,pooled,W,Witness lost or reassigned,311,203,32,6,11,h00 h05 h06 h10 h15,42 123 142 149 224 308
+combined,pooled,N,Negation dropped,311,203,32,3,7,h05,100 101 130
+combined,pooled,C,Conditional altered,311,203,32,7,51,h11,259 260 273 275 276 277 281
+combined,pooled,V,Value constraint added,311,203,32,10,54,h00 h05 h10 h11,52 53 54 60 121 122 236 237 238 280
+combined,pooled,total,All edits,311,203,32,32,138,h00 h04 h05 h06 h10 h11 h15,42 43 52 53 54 60 65 81 100 101 121 122 123 128 130 142 149 224 236 237 238 259 260 273 275 276 277 280 281 301 302 308
+combined,qwen,P,Public predicate lost or rebound,115,71,7,0,0,,
+combined,qwen,W,Witness lost or reassigned,115,71,7,0,0,,
+combined,qwen,N,Negation dropped,115,71,7,0,0,,
+combined,qwen,C,Conditional altered,115,71,7,1,12,h11,259
+combined,qwen,V,Value constraint added,115,71,7,6,38,h00 h10,52 53 54 236 237 238
+combined,qwen,total,All edits,115,71,7,7,50,h00 h10 h11,52 53 54 236 237 238 259
+combined,deepseek,P,Public predicate lost or rebound,129,85,9,2,11,h00 h05,65 128
+combined,deepseek,W,Witness lost or reassigned,129,85,9,2,7,h05 h06,123 149
+combined,deepseek,N,Negation dropped,129,85,9,1,5,h05,130
+combined,deepseek,C,Conditional altered,129,85,9,2,7,h11,276 277
+combined,deepseek,V,Value constraint added,129,85,9,2,5,h05,121 122
+combined,deepseek,total,All edits,129,85,9,9,35,h00 h05 h06 h11,65 121 122 123 128 130 149 276 277
+combined,rho,P,Public predicate lost or rebound,99,57,5,0,0,,
+combined,rho,W,Witness lost or reassigned,99,57,5,1,1,h10,224
+combined,rho,N,Negation dropped,99,57,5,2,2,h05,100 101
+combined,rho,C,Conditional altered,99,57,5,2,28,h11,275 281
+combined,rho,V,Value constraint added,99,57,5,0,0,,
+combined,rho,total,All edits,99,57,5,5,31,h05 h10 h11,100 101 224 275 281
+combined,internlm,P,Public predicate lost or rebound,87,47,11,4,4,h00 h04 h15,43 81 301 302
+combined,internlm,W,Witness lost or reassigned,87,47,11,3,3,h00 h05 h15,42 142 308
+combined,internlm,N,Negation dropped,87,47,11,0,0,,
+combined,internlm,C,Conditional altered,87,47,11,2,4,h11,260 273
+combined,internlm,V,Value constraint added,87,47,11,2,11,h00 h11,60 280
+combined,internlm,total,All edits,87,47,11,11,22,h00 h04 h05 h11 h15,42 43 60 81 142 260 273 280 301 302 308
+round_trip,pooled,P,Public predicate lost or rebound,214,116,22,2,11,h00 h05,65 128
+round_trip,pooled,W,Witness lost or reassigned,214,116,22,3,8,h05 h15,123 142 308
+round_trip,pooled,N,Negation dropped,214,116,22,1,5,h05,130
+round_trip,pooled,C,Conditional altered,214,116,22,6,47,h11,259 273 275 276 277 281
+round_trip,pooled,V,Value constraint added,214,116,22,10,54,h00 h05 h10 h11,52 53 54 60 121 122 236 237 238 280
+round_trip,pooled,total,All edits,214,116,22,22,125,h00 h05 h10 h11 h15,52 53 54 60 65 121 122 123 128 130 142 236 237 238 259 273 275 276 277 280 281 308
+round_trip,qwen,P,Public predicate lost or rebound,77,38,7,0,0,,
+round_trip,qwen,W,Witness lost or reassigned,77,38,7,0,0,,
+round_trip,qwen,N,Negation dropped,77,38,7,0,0,,
+round_trip,qwen,C,Conditional altered,77,38,7,1,10,h11,259
+round_trip,qwen,V,Value constraint added,77,38,7,6,38,h00 h10,52 53 54 236 237 238
+round_trip,qwen,total,All edits,77,38,7,7,48,h00 h10 h11,52 53 54 236 237 238 259
+round_trip,deepseek,P,Public predicate lost or rebound,77,41,8,2,11,h00 h05,65 128
+round_trip,deepseek,W,Witness lost or reassigned,77,41,8,1,6,h05,123
+round_trip,deepseek,N,Negation dropped,77,41,8,1,5,h05,130
+round_trip,deepseek,C,Conditional altered,77,41,8,2,7,h11,276 277
+round_trip,deepseek,V,Value constraint added,77,41,8,2,5,h05,121 122
+round_trip,deepseek,total,All edits,77,41,8,8,34,h00 h05 h11,65 121 122 123 128 130 276 277
+round_trip,rho,P,Public predicate lost or rebound,63,28,2,0,0,,
+round_trip,rho,W,Witness lost or reassigned,63,28,2,0,0,,
+round_trip,rho,N,Negation dropped,63,28,2,0,0,,
+round_trip,rho,C,Conditional altered,63,28,2,2,28,h11,275 281
+round_trip,rho,V,Value constraint added,63,28,2,0,0,,
+round_trip,rho,total,All edits,63,28,2,2,28,h11,275 281
+round_trip,internlm,P,Public predicate lost or rebound,73,33,5,0,0,,
+round_trip,internlm,W,Witness lost or reassigned,73,33,5,2,2,h05 h15,142 308
+round_trip,internlm,N,Negation dropped,73,33,5,0,0,,
+round_trip,internlm,C,Conditional altered,73,33,5,1,2,h11,273
+round_trip,internlm,V,Value constraint added,73,33,5,2,11,h00 h11,60 280
+round_trip,internlm,total,All edits,73,33,5,5,15,h00 h05 h11 h15,60 142 273 280 308
+reconstruction,pooled,P,Public predicate lost or rebound,122,100,11,4,4,h00 h04 h15,43 81 301 302
+reconstruction,pooled,W,Witness lost or reassigned,122,100,11,3,3,h00 h06 h10,42 149 224
+reconstruction,pooled,N,Negation dropped,122,100,11,2,2,h05,100 101
+reconstruction,pooled,C,Conditional altered,122,100,11,2,4,h11,259 260
+reconstruction,pooled,V,Value constraint added,122,100,11,0,0,,
+reconstruction,pooled,total,All edits,122,100,11,11,13,h00 h04 h05 h06 h10 h11 h15,42 43 81 100 101 149 224 259 260 301 302
+reconstruction,qwen,P,Public predicate lost or rebound,54,42,1,0,0,,
+reconstruction,qwen,W,Witness lost or reassigned,54,42,1,0,0,,
+reconstruction,qwen,N,Negation dropped,54,42,1,0,0,,
+reconstruction,qwen,C,Conditional altered,54,42,1,1,2,h11,259
+reconstruction,qwen,V,Value constraint added,54,42,1,0,0,,
+reconstruction,qwen,total,All edits,54,42,1,1,2,h11,259
+reconstruction,deepseek,P,Public predicate lost or rebound,61,48,1,0,0,,
+reconstruction,deepseek,W,Witness lost or reassigned,61,48,1,1,1,h06,149
+reconstruction,deepseek,N,Negation dropped,61,48,1,0,0,,
+reconstruction,deepseek,C,Conditional altered,61,48,1,0,0,,
+reconstruction,deepseek,V,Value constraint added,61,48,1,0,0,,
+reconstruction,deepseek,total,All edits,61,48,1,1,1,h06,149
+reconstruction,rho,P,Public predicate lost or rebound,46,34,3,0,0,,
+reconstruction,rho,W,Witness lost or reassigned,46,34,3,1,1,h10,224
+reconstruction,rho,N,Negation dropped,46,34,3,2,2,h05,100 101
+reconstruction,rho,C,Conditional altered,46,34,3,0,0,,
+reconstruction,rho,V,Value constraint added,46,34,3,0,0,,
+reconstruction,rho,total,All edits,46,34,3,3,3,h05 h10,100 101 224
+reconstruction,internlm,P,Public predicate lost or rebound,14,14,6,4,4,h00 h04 h15,43 81 301 302
+reconstruction,internlm,W,Witness lost or reassigned,14,14,6,1,1,h00,42
+reconstruction,internlm,N,Negation dropped,14,14,6,0,0,,
+reconstruction,internlm,C,Conditional altered,14,14,6,1,2,h11,260
+reconstruction,internlm,V,Value constraint added,14,14,6,0,0,,
+reconstruction,internlm,total,All edits,14,14,6,6,7,h00 h04 h11 h15,42 43 81 260 301 302

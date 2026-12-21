@@ -1,0 +1,14 @@
+{
+  "inputs": {
+    "evidence/all_checkpoints.csv": "e748321c1ab65cc63407b8a6111a3691c80d094a76dc83d6ffd849afe60334ff",
+    "evidence/all_conditions.csv": "e0831c9f065801609b799e2bccd1774acd3ef942328615954891cae539201005",
+    "paired/tables/by_source.csv": "54003f646cabc5637019ca0f5fe6500ec573f597ff62fddc3ec31e27ec7a72a6",
+    "paired/tables/paired.csv": "3bdccc0b44bf6b80b31d51862949408515a5d880b5220eaf24ebf91ad339b810"
+  },
+  "archived_comparisons_reproduced": 120,
+  "main_holm_family": 20,
+  "all_holm_family": 504,
+  "minimum_main_exact_p": 0.0625,
+  "minimum_main_holm_p": 1.0,
+  "full_family_rejections_005": 2
+}

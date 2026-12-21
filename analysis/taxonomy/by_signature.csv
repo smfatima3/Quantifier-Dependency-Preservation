@@ -1,0 +1,46 @@
+task,model,permitted_inputs,typed_distinct,different_distinct,matching_differences_distinct,different_checkpoints,matching_differences_checkpoints,source_ids
+combined,pooled,none,157,90,22,462,75,h00 h05 h10 h15
+combined,pooled,all,57,36,9,210,62,h04 h11
+combined,pooled,mixed,97,77,1,289,1,h02 h06 h07 h08 h09 h13
+combined,qwen,none,55,26,6,177,38,h00 h05 h10 h15
+combined,qwen,all,18,13,1,82,12,h04 h11
+combined,qwen,mixed,42,32,0,118,0,h02 h06 h07 h08 h09 h13
+combined,deepseek,none,61,35,6,110,27,h00 h05 h10 h15
+combined,deepseek,all,20,13,2,36,7,h04 h11
+combined,deepseek,mixed,48,37,1,79,1,h02 h06 h07 h08 h09 h13
+combined,rho,none,51,26,3,120,3,h00 h05 h10 h15
+combined,rho,all,15,8,2,56,28,h04 h11
+combined,rho,mixed,33,23,0,75,0,h02 h06 h07 h08 h09 h13
+combined,internlm,none,48,25,7,55,7,h00 h05 h10 h15
+combined,internlm,all,25,13,4,36,15,h04 h11
+combined,internlm,mixed,14,9,0,17,0,h02 h06 h07 h09 h13
+round_trip,pooled,none,135,69,15,339,68,h00 h05 h10 h15
+round_trip,pooled,all,42,24,7,137,57,h04 h11
+round_trip,pooled,mixed,37,23,0,91,0,h06 h09
+round_trip,qwen,none,50,21,6,132,38,h00 h05 h10 h15
+round_trip,qwen,all,12,8,1,55,10,h04 h11
+round_trip,qwen,mixed,15,9,0,44,0,h06 h09
+round_trip,deepseek,none,51,26,6,74,27,h00 h05 h10 h15
+round_trip,deepseek,all,11,7,2,19,7,h04 h11
+round_trip,deepseek,mixed,15,8,0,17,0,h06 h09
+round_trip,rho,none,42,18,0,83,0,h00 h05 h10 h15
+round_trip,rho,all,10,4,2,35,28,h04 h11
+round_trip,rho,mixed,11,6,0,18,0,h06 h09
+round_trip,internlm,none,43,20,3,50,3,h00 h05 h10 h15
+round_trip,internlm,all,21,9,2,28,12,h04 h11
+round_trip,internlm,mixed,9,4,0,12,0,h06 h09
+reconstruction,pooled,none,36,28,7,123,7,h00 h05 h10 h15
+reconstruction,pooled,all,21,15,3,73,5,h04 h11
+reconstruction,pooled,mixed,65,57,1,198,1,h02 h06 h07 h08 h09 h13
+reconstruction,qwen,none,14,10,0,45,0,h00 h05 h10 h15
+reconstruction,qwen,all,9,7,1,27,2,h04 h11
+reconstruction,qwen,mixed,31,25,0,74,0,h02 h06 h07 h08 h09 h13
+reconstruction,deepseek,none,16,13,0,36,0,h00 h05 h10 h15
+reconstruction,deepseek,all,10,6,0,17,0,h04 h11
+reconstruction,deepseek,mixed,35,29,1,62,1,h02 h06 h07 h08 h09 h13
+reconstruction,rho,none,15,11,3,37,3,h00 h05 h10 h15
+reconstruction,rho,all,6,4,0,21,0,h04 h11
+reconstruction,rho,mixed,25,19,0,57,0,h02 h06 h07 h08 h09 h13
+reconstruction,internlm,none,5,5,4,5,4,h00 h15
+reconstruction,internlm,all,4,4,2,8,3,h04 h11
+reconstruction,internlm,mixed,5,5,0,5,0,h02 h07 h13

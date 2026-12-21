@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.pdf binary
+*.zip binary
+*.png binary
+# Frozen evidence, including CSV line endings, is checked by byte digest.
+analysis/** -text
+generation/** -text
+proofs/** -text
+paper/** -text
+results/** -text

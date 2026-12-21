@@ -1,0 +1,505 @@
+archive,model,block,budget,variant,condition,axis,rule,subset,n,D,E,D_only,E_only,both,neither,delta_pp,ci95_low_pp,ci95_high_pp,p_exact,p_holm20,p_holm_full,D_only_ids,E_only_ids,source_ids
+larger,internlm,budget,64,base,injected,dependency,single_block,all,16,0,1,0,1,0,15,-6.25,-33.79028705,32.94552988,1.0,,1.0,,h01,h00 h01 h02 h03 h04 h05 h06 h07 h08 h09 h10 h11 h12 h13 h14 h15
+larger,internlm,budget,64,base,injected,dependency,strict,all,16,0,1,0,1,0,15,-6.25,-33.79028705,32.94552988,1.0,,1.0,,h01,h00 h01 h02 h03 h04 h05 h06 h07 h08 h09 h10 h11 h12 h13 h14 h15
+larger,internlm,budget,64,base,injected,whole,single_block,all,16,1,1,1,1,0,14,0.0,-41.42754043,41.42754043,1.0,,1.0,h04,h01,h00 h01 h02 h03 h04 h05 h06 h07 h08 h09 h10 h11 h12 h13 h14 h15
+larger,internlm,budget,64,base,injected,whole,strict,all,16,1,1,1,1,0,14,0.0,-41.42754043,41.42754043,1.0,,1.0,h04,h01,h00 h01 h02 h03 h04 h05 h06 h07 h08 h09 h10 h11 h12 h13 h14 h15
+larger,internlm,budget,64,base,natural,dependency,single_block,all,16,3,5,1,3,2,10,-12.5,-55.5065962,38.85102175,0.625,,1.0,h08,h03 h11 h13,h00 h01 h02 h03 h04 h05 h06 h07 h08 h09 h10 h11 h12 h13 h14 h15
+larger,internlm,budget,64,base,natural,dependency,strict,all,16,2,4,0,2,2,12,-12.5,-41.95360969,32.57249737,0.5,,1.0,,h03 h11,h00 h01 h02 h03 h04 h05 h06 h07 h08 h09 h10 h11 h12 h13 h14 h15
+larger,internlm,budget,64,base,natural,whole,single_block,all,16,6,11,3,8,3,2,-31.25,-82.29560427,27.019762,0.2265625,,1.0,h00 h02 h08,h03 h05 h09 h10 h11 h13 h14 h15,h00 h01 h02 h03 h04 h05 h06 h07 h08 h09 h10 h11 h12 h13 h14 h15
+larger,internlm,budget,64,base,natural,whole,strict,all,16,4,9,2,7,2,5,-31.25,-79.43712704,23.73448055,0.1796875,,1.0,h02 h07,h03 h05 h09 h10 h11 h14 h15,h00 h01 h02 h03 h04 h05 h06 h07 h08 h09 h10 h11 h12 h13 h14 h15
+larger,internlm,transfer,64,base,fixed,whole,single_block,all,33,10,10,3,3,7,20,0.0,-30.95403972,30.95403972,1.0,,1.0,x28 x29 x31,x14 x16 x20,x00 x01 x02 x03 x04 x05 x06 x07 x08 x09 x10 x11 x12 x13 x14 x15 x16 x17 x18 x19 x20 x21 x22 x23 x24 x25 x26 x27 x28 x29 x30 x31 x32
+larger,internlm,transfer,64,base,fixed,whole,single_block,no_literal,27,5,7,1,3,4,19,-7.40740741,-36.21570798,25.34864962,0.625,,1.0,x31,x14 x16 x20,x00 x01 x02 x03 x04 x05 x06 x07 x08 x09 x10 x11 x12 x13 x14 x15 x16 x17 x18 x19 x20 x21 x22 x23 x30 x31 x32
+larger,internlm,transfer,64,base,fixed,whole,single_block,has_exists,10,2,2,1,1,1,7,0.0,-59.15274785,59.15274785,1.0,,1.0,x31,x14,x01 x05 x08 x10 x11 x14 x15 x30 x31 x32
+larger,internlm,transfer,64,base,fixed,whole,strict,all,33,8,5,5,2,3,23,9.09090909,-20.827161,39.27279193,0.453125,,1.0,x25 x27 x28 x29 x31,x16 x20,x00 x01 x02 x03 x04 x05 x06 x07 x08 x09 x10 x11 x12 x13 x14 x15 x16 x17 x18 x19 x20 x21 x22 x23 x24 x25 x26 x27 x28 x29 x30 x31 x32
+larger,internlm,transfer,64,base,fixed,whole,strict,no_literal,27,3,4,1,2,2,22,-3.7037037,-31.55357906,27.61843308,1.0,,1.0,x31,x16 x20,x00 x01 x02 x03 x04 x05 x06 x07 x08 x09 x10 x11 x12 x13 x14 x15 x16 x17 x18 x19 x20 x21 x22 x23 x30 x31 x32
+larger,internlm,transfer,64,base,fixed,whole,strict,has_exists,10,1,0,1,0,0,9,10.0,-47.83702034,49.0636106,1.0,,1.0,x31,,x01 x05 x08 x10 x11 x14 x15 x30 x31 x32
+larger,internlm,transfer,64,base,rolling,whole,single_block,all,11,1,3,0,2,1,8,-18.18181818,-55.9800319,43.46251623,0.5,,1.0,,x00 x27,x00 x03 x06 x09 x12 x15 x18 x21 x24 x27 x30
+larger,internlm,transfer,64,base,rolling,whole,single_block,no_literal,9,0,1,0,1,0,8,-11.11111111,-52.98817127,51.66346699,1.0,,1.0,,x00,x00 x03 x06 x09 x12 x15 x18 x21 x30
+larger,internlm,transfer,64,base,rolling,whole,single_block,has_exists,2,0,0,0,0,0,2,0.0,-88.81966012,88.81966012,1.0,,1.0,,,x15 x30
+larger,internlm,transfer,64,base,rolling,whole,strict,all,11,1,0,1,0,0,10,9.09090909,-44.5161953,45.65763621,1.0,,1.0,x24,,x00 x03 x06 x09 x12 x15 x18 x21 x24 x27 x30
+larger,internlm,transfer,64,base,rolling,whole,strict,no_literal,9,0,0,0,0,0,9,0.0,-38.54665079,38.54665079,1.0,,1.0,,,x00 x03 x06 x09 x12 x15 x18 x21 x30
+larger,internlm,transfer,64,base,rolling,whole,strict,has_exists,2,0,0,0,0,0,2,0.0,-88.81966012,88.81966012,1.0,,1.0,,,x15 x30
+larger,qwen,budget,64,base,injected,dependency,single_block,all,16,0,0,0,0,0,16,0.0,-23.95741432,23.95741432,1.0,,1.0,,,h00 h01 h02 h03 h04 h05 h06 h07 h08 h09 h10 h11 h12 h13 h14 h15
+larger,qwen,budget,64,base,injected,dependency,strict,all,16,0,0,0,0,0,16,0.0,-23.95741432,23.95741432,1.0,,1.0,,,h00 h01 h02 h03 h04 h05 h06 h07 h08 h09 h10 h11 h12 h13 h14 h15
+larger,qwen,budget,64,base,injected,whole,single_block,all,16,0,0,0,0,0,16,0.0,-23.95741432,23.95741432,1.0,,1.0,,,h00 h01 h02 h03 h04 h05 h06 h07 h08 h09 h10 h11 h12 h13 h14 h15
+larger,qwen,budget,64,base,injected,whole,strict,all,16,0,0,0,0,0,16,0.0,-23.95741432,23.95741432,1.0,,1.0,,,h00 h01 h02 h03 h04 h05 h06 h07 h08 h09 h10 h11 h12 h13 h14 h15
+larger,qwen,budget,64,base,natural,dependency,single_block,all,16,12,10,5,3,7,1,12.5,-45.49813758,67.74882463,0.7265625,,1.0,h00 h01 h05 h07 h14,h10 h11 h15,h00 h01 h02 h03 h04 h05 h06 h07 h08 h09 h10 h11 h12 h13 h14 h15
+larger,qwen,budget,64,base,natural,dependency,strict,all,16,12,10,5,3,7,1,12.5,-45.49813758,67.74882463,0.7265625,,1.0,h00 h01 h05 h07 h14,h10 h11 h15,h00 h01 h02 h03 h04 h05 h06 h07 h08 h09 h10 h11 h12 h13 h14 h15
+larger,qwen,budget,64,base,natural,whole,single_block,all,16,13,13,3,3,10,0,0.0,-55.29521242,55.29521242,1.0,,1.0,h00 h05 h07,h10 h11 h15,h00 h01 h02 h03 h04 h05 h06 h07 h08 h09 h10 h11 h12 h13 h14 h15
+larger,qwen,budget,64,base,natural,whole,strict,all,16,13,13,3,3,10,0,0.0,-55.29521242,55.29521242,1.0,,1.0,h00 h05 h07,h10 h11 h15,h00 h01 h02 h03 h04 h05 h06 h07 h08 h09 h10 h11 h12 h13 h14 h15
+larger,qwen,transfer,64,base,fixed,whole,single_block,all,33,20,3,17,0,3,13,51.51515152,17.09953501,71.33555448,1.52587890625e-05,,0.0076904296875,x00 x04 x10 x12 x13 x15 x16 x17 x18 x19 x20 x21 x22 x24 x25 x28 x29,,x00 x01 x02 x03 x04 x05 x06 x07 x08 x09 x10 x11 x12 x13 x14 x15 x16 x17 x18 x19 x20 x21 x22 x23 x24 x25 x26 x27 x28 x29 x30 x31 x32
+larger,qwen,transfer,64,base,fixed,whole,single_block,no_literal,27,14,1,13,0,1,13,48.14814815,11.28790013,70.42693038,0.000244140625,,0.12255859375,x00 x04 x10 x12 x13 x15 x16 x17 x18 x19 x20 x21 x22,,x00 x01 x02 x03 x04 x05 x06 x07 x08 x09 x10 x11 x12 x13 x14 x15 x16 x17 x18 x19 x20 x21 x22 x23 x30 x31 x32
+larger,qwen,transfer,64,base,fixed,whole,single_block,has_exists,10,2,0,2,0,0,8,20.0,-46.5089818,59.90390135,0.5,,1.0,x10 x15,,x01 x05 x08 x10 x11 x14 x15 x30 x31 x32
+larger,qwen,transfer,64,base,fixed,whole,strict,all,33,20,3,17,0,3,13,51.51515152,17.09953501,71.33555448,1.52587890625e-05,,0.0076904296875,x00 x04 x10 x12 x13 x15 x16 x17 x18 x19 x20 x21 x22 x24 x25 x28 x29,,x00 x01 x02 x03 x04 x05 x06 x07 x08 x09 x10 x11 x12 x13 x14 x15 x16 x17 x18 x19 x20 x21 x22 x23 x24 x25 x26 x27 x28 x29 x30 x31 x32
+larger,qwen,transfer,64,base,fixed,whole,strict,no_literal,27,14,1,13,0,1,13,48.14814815,11.28790013,70.42693038,0.000244140625,,0.12255859375,x00 x04 x10 x12 x13 x15 x16 x17 x18 x19 x20 x21 x22,,x00 x01 x02 x03 x04 x05 x06 x07 x08 x09 x10 x11 x12 x13 x14 x15 x16 x17 x18 x19 x20 x21 x22 x23 x30 x31 x32
+larger,qwen,transfer,64,base,fixed,whole,strict,has_exists,10,2,0,2,0,0,8,20.0,-46.5089818,59.90390135,0.5,,1.0,x10 x15,,x01 x05 x08 x10 x11 x14 x15 x30 x31 x32
+larger,qwen,transfer,64,base,rolling,whole,single_block,all,11,7,1,6,0,1,4,54.54545455,-3.13360852,85.83461326,0.03125,,1.0,x00 x09 x12 x18 x21 x24,,x00 x03 x06 x09 x12 x15 x18 x21 x24 x27 x30
+larger,qwen,transfer,64,base,rolling,whole,single_block,no_literal,9,5,0,5,0,0,4,55.55555556,-14.8671635,88.78738889,0.0625,,1.0,x00 x09 x12 x18 x21,,x00 x03 x06 x09 x12 x15 x18 x21 x30
+larger,qwen,transfer,64,base,rolling,whole,single_block,has_exists,2,0,0,0,0,0,2,0.0,-88.81966012,88.81966012,1.0,,1.0,,,x15 x30
+larger,qwen,transfer,64,base,rolling,whole,strict,all,11,7,1,6,0,1,4,54.54545455,-3.13360852,85.83461326,0.03125,,1.0,x00 x09 x12 x18 x21 x24,,x00 x03 x06 x09 x12 x15 x18 x21 x24 x27 x30
+larger,qwen,transfer,64,base,rolling,whole,strict,no_literal,9,5,0,5,0,0,4,55.55555556,-14.8671635,88.78738889,0.0625,,1.0,x00 x09 x12 x18 x21,,x00 x03 x06 x09 x12 x15 x18 x21 x30
+larger,qwen,transfer,64,base,rolling,whole,strict,has_exists,2,0,0,0,0,0,2,0.0,-88.81966012,88.81966012,1.0,,1.0,,,x15 x30
+moderate,deepseek,budget,32,base,injected,coordinate,direct_probes,all,8,1,0,1,0,0,7,12.5,-56.10637692,57.54500197,1.0,,1.0,h10,,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,deepseek,budget,32,base,injected,dependency,strict,all,8,0,0,0,0,0,8,0.0,-42.17525163,42.17525163,1.0,,1.0,,,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,deepseek,budget,32,base,injected,whole,both,all,8,1,0,1,0,0,7,12.5,-56.10637692,57.54500197,1.0,,1.0,h10,,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,deepseek,budget,32,base,injected,whole,proofs_only,all,8,1,0,1,0,0,7,12.5,-56.10637692,57.54500197,1.0,,1.0,h10,,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,deepseek,budget,32,base,injected,whole,single_block,all,8,0,0,0,0,0,8,0.0,-42.17525163,42.17525163,1.0,,1.0,,,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,deepseek,budget,32,base,injected,whole,strict,all,8,0,0,0,0,0,8,0.0,-42.17525163,42.17525163,1.0,,1.0,,,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,deepseek,budget,32,base,natural,coordinate,direct_probes,all,8,4,1,3,0,1,4,37.5,-42.41070057,79.14790272,0.25,,1.0,h00 h05 h10,,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,deepseek,budget,32,base,natural,dependency,strict,all,8,3,1,2,0,1,5,25.0,-53.89712627,69.4198843,0.5,,1.0,h00 h10,,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,deepseek,budget,32,base,natural,whole,both,all,8,3,1,2,0,1,5,25.0,-53.89712627,69.4198843,0.5,,1.0,h00 h10,,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,deepseek,budget,32,base,natural,whole,proofs_only,all,8,3,1,2,0,1,5,25.0,-53.89712627,69.4198843,0.5,,1.0,h00 h10,,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,deepseek,budget,32,base,natural,whole,single_block,all,8,3,1,2,0,1,5,25.0,-53.89712627,69.4198843,0.5,,1.0,h00 h10,,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,deepseek,budget,32,base,natural,whole,strict,all,8,3,1,2,0,1,5,25.0,-53.89712627,69.4198843,0.5,,1.0,h00 h10,,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,deepseek,budget,64,base,injected,coordinate,direct_probes,all,8,0,1,0,1,0,7,-12.5,-57.54500197,56.10637692,1.0,,1.0,,h04,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,deepseek,budget,64,base,injected,dependency,single_block,all,8,0,1,0,1,0,7,-12.5,-57.54500197,56.10637692,1.0,,1.0,,h04,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,deepseek,budget,64,base,injected,dependency,strict,all,8,0,1,0,1,0,7,-12.5,-57.54500197,56.10637692,1.0,1.0,1.0,,h04,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,deepseek,budget,64,base,injected,whole,both,all,8,0,1,0,1,0,7,-12.5,-57.54500197,56.10637692,1.0,,1.0,,h04,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,deepseek,budget,64,base,injected,whole,proofs_only,all,8,0,1,0,1,0,7,-12.5,-57.54500197,56.10637692,1.0,,1.0,,h04,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,deepseek,budget,64,base,injected,whole,single_block,all,8,0,1,0,1,0,7,-12.5,-57.54500197,56.10637692,1.0,,1.0,,h04,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,deepseek,budget,64,base,injected,whole,strict,all,8,0,1,0,1,0,7,-12.5,-57.54500197,56.10637692,1.0,1.0,1.0,,h04,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,deepseek,budget,64,base,natural,coordinate,direct_probes,all,8,3,0,3,0,0,5,37.5,-42.41070057,79.14790272,0.25,,1.0,h00 h05 h09,,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,deepseek,budget,64,base,natural,dependency,single_block,all,8,1,0,1,0,0,7,12.5,-56.10637692,57.54500197,1.0,,1.0,h09,,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,deepseek,budget,64,base,natural,dependency,strict,all,8,1,0,1,0,0,7,12.5,-56.10637692,57.54500197,1.0,1.0,1.0,h09,,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,deepseek,budget,64,base,natural,whole,both,all,8,2,0,2,0,0,6,25.0,-53.89712627,69.4198843,0.5,,1.0,h00 h09,,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,deepseek,budget,64,base,natural,whole,proofs_only,all,8,2,0,2,0,0,6,25.0,-53.89712627,69.4198843,0.5,,1.0,h00 h09,,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,deepseek,budget,64,base,natural,whole,single_block,all,8,2,0,2,0,0,6,25.0,-53.89712627,69.4198843,0.5,,1.0,h00 h09,,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,deepseek,budget,64,base,natural,whole,strict,all,8,2,0,2,0,0,6,25.0,-53.89712627,69.4198843,0.5,1.0,1.0,h00 h09,,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,deepseek,budget,128,base,injected,coordinate,direct_probes,all,8,0,1,0,1,0,7,-12.5,-57.54500197,56.10637692,1.0,,1.0,,h04,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,deepseek,budget,128,base,injected,dependency,strict,all,8,0,1,0,1,0,7,-12.5,-57.54500197,56.10637692,1.0,,1.0,,h04,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,deepseek,budget,128,base,injected,whole,both,all,8,0,1,0,1,0,7,-12.5,-57.54500197,56.10637692,1.0,,1.0,,h04,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,deepseek,budget,128,base,injected,whole,proofs_only,all,8,0,1,0,1,0,7,-12.5,-57.54500197,56.10637692,1.0,,1.0,,h04,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,deepseek,budget,128,base,injected,whole,single_block,all,8,0,1,0,1,0,7,-12.5,-57.54500197,56.10637692,1.0,,1.0,,h04,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,deepseek,budget,128,base,injected,whole,strict,all,8,0,1,0,1,0,7,-12.5,-57.54500197,56.10637692,1.0,,1.0,,h04,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,deepseek,budget,128,base,natural,coordinate,direct_probes,all,8,4,0,4,0,0,4,50.0,-28.86044696,87.12332767,0.125,,1.0,h00 h05 h06 h09,,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,deepseek,budget,128,base,natural,dependency,strict,all,8,2,0,2,0,0,6,25.0,-53.89712627,69.4198843,0.5,,1.0,h06 h09,,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,deepseek,budget,128,base,natural,whole,both,all,8,3,0,3,0,0,5,37.5,-42.41070057,79.14790272,0.25,,1.0,h00 h06 h09,,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,deepseek,budget,128,base,natural,whole,proofs_only,all,8,3,0,3,0,0,5,37.5,-42.41070057,79.14790272,0.25,,1.0,h00 h06 h09,,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,deepseek,budget,128,base,natural,whole,single_block,all,8,3,0,3,0,0,5,37.5,-42.41070057,79.14790272,0.25,,1.0,h00 h06 h09,,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,deepseek,budget,128,base,natural,whole,strict,all,8,3,0,3,0,0,5,37.5,-42.41070057,79.14790272,0.25,,1.0,h00 h06 h09,,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,deepseek,direct,64,base,conflict,coordinate,direct_probes,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,deepseek,direct,64,base,conflict,dependency,strict,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,deepseek,direct,64,base,conflict,whole,both,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,deepseek,direct,64,base,conflict,whole,proofs_only,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,deepseek,direct,64,base,conflict,whole,single_block,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,deepseek,direct,64,base,conflict,whole,strict,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,deepseek,direct,64,base,conflict_minus_edge,coordinate,direct_probes,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,deepseek,direct,64,base,conflict_minus_edge,dependency,strict,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,deepseek,direct,64,base,conflict_minus_edge,whole,both,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,deepseek,direct,64,base,conflict_minus_edge,whole,proofs_only,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,deepseek,direct,64,base,conflict_minus_edge,whole,single_block,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,deepseek,direct,64,base,conflict_minus_edge,whole,strict,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,deepseek,direct,64,base,memory,coordinate,direct_probes,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,deepseek,direct,64,base,memory,dependency,strict,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,deepseek,direct,64,base,memory,whole,both,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,deepseek,direct,64,base,memory,whole,proofs_only,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,deepseek,direct,64,base,memory,whole,single_block,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,deepseek,direct,64,base,memory,whole,strict,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,deepseek,direct,64,base,memory_minus_edge,coordinate,direct_probes,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,deepseek,direct,64,base,memory_minus_edge,dependency,strict,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,deepseek,direct,64,base,memory_minus_edge,whole,both,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,deepseek,direct,64,base,memory_minus_edge,whole,proofs_only,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,deepseek,direct,64,base,memory_minus_edge,whole,single_block,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,deepseek,direct,64,base,memory_minus_edge,whole,strict,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,deepseek,robustness,64,names,natural,coordinate,direct_probes,all,4,2,0,2,0,0,2,50.0,-73.98089397,95.2879208,0.5,,1.0,h00 h10,,h00 h05 h10 h15
+moderate,deepseek,robustness,64,names,natural,dependency,strict,all,4,2,0,2,0,0,2,50.0,-73.98089397,95.2879208,0.5,,1.0,h00 h10,,h00 h05 h10 h15
+moderate,deepseek,robustness,64,names,natural,whole,both,all,4,2,0,2,0,0,2,50.0,-73.98089397,95.2879208,0.5,,1.0,h00 h10,,h00 h05 h10 h15
+moderate,deepseek,robustness,64,names,natural,whole,proofs_only,all,4,2,0,2,0,0,2,50.0,-73.98089397,95.2879208,0.5,,1.0,h00 h10,,h00 h05 h10 h15
+moderate,deepseek,robustness,64,names,natural,whole,single_block,all,4,2,0,2,0,0,2,50.0,-73.98089397,95.2879208,0.5,,1.0,h00 h10,,h00 h05 h10 h15
+moderate,deepseek,robustness,64,names,natural,whole,strict,all,4,2,0,2,0,0,2,50.0,-73.98089397,95.2879208,0.5,,1.0,h00 h10,,h00 h05 h10 h15
+moderate,deepseek,robustness,64,order,natural,coordinate,direct_probes,all,4,4,0,4,0,0,0,100.0,-33.12596951,100.0,0.125,,1.0,h00 h05 h10 h15,,h00 h05 h10 h15
+moderate,deepseek,robustness,64,order,natural,dependency,strict,all,4,2,0,2,0,0,2,50.0,-73.98089397,95.2879208,0.5,,1.0,h05 h10,,h00 h05 h10 h15
+moderate,deepseek,robustness,64,order,natural,whole,both,all,4,4,0,4,0,0,0,100.0,-33.12596951,100.0,0.125,,1.0,h00 h05 h10 h15,,h00 h05 h10 h15
+moderate,deepseek,robustness,64,order,natural,whole,proofs_only,all,4,4,0,4,0,0,0,100.0,-33.12596951,100.0,0.125,,1.0,h00 h05 h10 h15,,h00 h05 h10 h15
+moderate,deepseek,robustness,64,order,natural,whole,single_block,all,4,4,0,4,0,0,0,100.0,-33.12596951,100.0,0.125,,1.0,h00 h05 h10 h15,,h00 h05 h10 h15
+moderate,deepseek,robustness,64,order,natural,whole,strict,all,4,4,0,4,0,0,0,100.0,-33.12596951,100.0,0.125,,1.0,h00 h05 h10 h15,,h00 h05 h10 h15
+moderate,deepseek,robustness,64,prompt,natural,coordinate,direct_probes,all,4,3,2,2,1,1,0,25.0,-86.52370069,98.85182196,1.0,,1.0,h05 h15,h10,h00 h05 h10 h15
+moderate,deepseek,robustness,64,prompt,natural,dependency,strict,all,4,1,0,1,0,0,3,25.0,-82.65757357,84.77699853,1.0,,1.0,h05,,h00 h05 h10 h15
+moderate,deepseek,robustness,64,prompt,natural,whole,both,all,4,3,1,3,1,0,0,50.0,-69.55399705,99.37204877,0.625,,1.0,h00 h05 h15,h10,h00 h05 h10 h15
+moderate,deepseek,robustness,64,prompt,natural,whole,proofs_only,all,4,3,1,3,1,0,0,50.0,-69.55399705,99.37204877,0.625,,1.0,h00 h05 h15,h10,h00 h05 h10 h15
+moderate,deepseek,robustness,64,prompt,natural,whole,single_block,all,4,3,1,3,1,0,0,50.0,-69.55399705,99.37204877,0.625,,1.0,h00 h05 h15,h10,h00 h05 h10 h15
+moderate,deepseek,robustness,64,prompt,natural,whole,strict,all,4,3,1,3,1,0,0,50.0,-69.55399705,99.37204877,0.625,,1.0,h00 h05 h15,h10,h00 h05 h10 h15
+moderate,deepseek,scaffold,64,base,conflict,coordinate,direct_probes,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,deepseek,scaffold,64,base,conflict,dependency,strict,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,deepseek,scaffold,64,base,conflict,whole,both,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,deepseek,scaffold,64,base,conflict,whole,proofs_only,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,deepseek,scaffold,64,base,conflict,whole,single_block,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,deepseek,scaffold,64,base,conflict,whole,strict,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,deepseek,scaffold,64,base,conflict_minus_edge,coordinate,direct_probes,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,deepseek,scaffold,64,base,conflict_minus_edge,dependency,strict,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,deepseek,scaffold,64,base,conflict_minus_edge,whole,both,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,deepseek,scaffold,64,base,conflict_minus_edge,whole,proofs_only,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,deepseek,scaffold,64,base,conflict_minus_edge,whole,single_block,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,deepseek,scaffold,64,base,conflict_minus_edge,whole,strict,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,deepseek,scaffold,64,base,memory,coordinate,direct_probes,all,12,0,2,0,2,0,10,-16.66666667,-52.50810948,40.76693927,0.5,,1.0,,h06 h11,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,deepseek,scaffold,64,base,memory,dependency,strict,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,deepseek,scaffold,64,base,memory,whole,both,all,12,0,1,0,1,0,11,-8.33333333,-42.67915231,41.61217351,1.0,,1.0,,h11,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,deepseek,scaffold,64,base,memory,whole,proofs_only,all,12,0,1,0,1,0,11,-8.33333333,-42.67915231,41.61217351,1.0,,1.0,,h11,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,deepseek,scaffold,64,base,memory,whole,single_block,all,12,0,1,0,1,0,11,-8.33333333,-42.67915231,41.61217351,1.0,,1.0,,h11,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,deepseek,scaffold,64,base,memory,whole,strict,all,12,0,1,0,1,0,11,-8.33333333,-42.67915231,41.61217351,1.0,,1.0,,h11,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,deepseek,scaffold,64,base,memory_minus_edge,coordinate,direct_probes,all,12,0,1,0,1,0,11,-8.33333333,-42.67915231,41.61217351,1.0,,1.0,,h11,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,deepseek,scaffold,64,base,memory_minus_edge,dependency,strict,all,12,0,1,0,1,0,11,-8.33333333,-42.67915231,41.61217351,1.0,,1.0,,h11,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,deepseek,scaffold,64,base,memory_minus_edge,whole,both,all,12,0,1,0,1,0,11,-8.33333333,-42.67915231,41.61217351,1.0,,1.0,,h11,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,deepseek,scaffold,64,base,memory_minus_edge,whole,proofs_only,all,12,0,1,0,1,0,11,-8.33333333,-42.67915231,41.61217351,1.0,,1.0,,h11,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,deepseek,scaffold,64,base,memory_minus_edge,whole,single_block,all,12,0,1,0,1,0,11,-8.33333333,-42.67915231,41.61217351,1.0,,1.0,,h11,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,deepseek,scaffold,64,base,memory_minus_edge,whole,strict,all,12,0,1,0,1,0,11,-8.33333333,-42.67915231,41.61217351,1.0,,1.0,,h11,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,deepseek,transfer,64,base,fixed,whole,single_block,all,12,8,3,5,0,3,4,41.66666667,-12.65455832,75.57360831,0.0625,,1.0,x00 x14 x18 x22 x26,,x00 x01 x07 x09 x10 x14 x18 x22 x24 x26 x30 x31
+moderate,deepseek,transfer,64,base,fixed,whole,single_block,no_literal,10,6,2,4,0,2,4,40.0,-25.56796176,77.18404063,0.125,,1.0,x00 x14 x18 x22,,x00 x01 x07 x09 x10 x14 x18 x22 x30 x31
+moderate,deepseek,transfer,64,base,fixed,whole,single_block,has_exists,5,2,1,1,0,1,3,20.0,-74.52984739,76.44086911,1.0,,1.0,x14,,x01 x10 x14 x30 x31
+moderate,deepseek,transfer,64,base,fixed,whole,strict,all,12,8,3,5,0,3,4,41.66666667,-12.65455832,75.57360831,0.0625,1.0,1.0,x00 x14 x18 x22 x26,,x00 x01 x07 x09 x10 x14 x18 x22 x24 x26 x30 x31
+moderate,deepseek,transfer,64,base,fixed,whole,strict,no_literal,10,6,2,4,0,2,4,40.0,-25.56796176,77.18404063,0.125,,1.0,x00 x14 x18 x22,,x00 x01 x07 x09 x10 x14 x18 x22 x30 x31
+moderate,deepseek,transfer,64,base,fixed,whole,strict,has_exists,5,2,1,1,0,1,3,20.0,-74.52984739,76.44086911,1.0,,1.0,x14,,x01 x10 x14 x30 x31
+moderate,deepseek,transfer,64,base,rolling,whole,single_block,all,5,1,0,1,0,0,4,20.0,-74.52984739,76.44086911,1.0,,1.0,x09,,x00 x09 x18 x24 x30
+moderate,deepseek,transfer,64,base,rolling,whole,single_block,no_literal,4,1,0,1,0,0,3,25.0,-82.65757357,84.77699853,1.0,,1.0,x09,,x00 x09 x18 x30
+moderate,deepseek,transfer,64,base,rolling,whole,single_block,has_exists,1,0,0,0,0,0,1,0.0,-98.75000001,98.75000001,1.0,,1.0,,,x30
+moderate,deepseek,transfer,64,base,rolling,whole,strict,all,5,1,0,1,0,0,4,20.0,-74.52984739,76.44086911,1.0,,1.0,x09,,x00 x09 x18 x24 x30
+moderate,deepseek,transfer,64,base,rolling,whole,strict,no_literal,4,1,0,1,0,0,3,25.0,-82.65757357,84.77699853,1.0,,1.0,x09,,x00 x09 x18 x30
+moderate,deepseek,transfer,64,base,rolling,whole,strict,has_exists,1,0,0,0,0,0,1,0.0,-98.75000001,98.75000001,1.0,,1.0,,,x30
+moderate,internlm,budget,32,base,injected,coordinate,direct_probes,all,8,0,0,0,0,0,8,0.0,-42.17525163,42.17525163,1.0,,1.0,,,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,internlm,budget,32,base,injected,dependency,strict,all,8,0,0,0,0,0,8,0.0,-42.17525163,42.17525163,1.0,,1.0,,,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,internlm,budget,32,base,injected,whole,both,all,8,0,0,0,0,0,8,0.0,-42.17525163,42.17525163,1.0,,1.0,,,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,internlm,budget,32,base,injected,whole,proofs_only,all,8,0,0,0,0,0,8,0.0,-42.17525163,42.17525163,1.0,,1.0,,,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,internlm,budget,32,base,injected,whole,single_block,all,8,0,0,0,0,0,8,0.0,-42.17525163,42.17525163,1.0,,1.0,,,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,internlm,budget,32,base,injected,whole,strict,all,8,0,0,0,0,0,8,0.0,-42.17525163,42.17525163,1.0,,1.0,,,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,internlm,budget,32,base,natural,coordinate,direct_probes,all,8,1,5,0,4,1,3,-50.0,-87.12332767,28.86044696,0.125,,1.0,,h04 h06 h09 h10,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,internlm,budget,32,base,natural,dependency,strict,all,8,1,2,0,1,1,6,-12.5,-57.54500197,56.10637692,1.0,,1.0,,h04,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,internlm,budget,32,base,natural,whole,both,all,8,4,5,2,3,2,1,-12.5,-86.54888056,72.04439671,1.0,,1.0,h00 h05,h04 h06 h10,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,internlm,budget,32,base,natural,whole,proofs_only,all,8,1,5,0,4,1,3,-50.0,-87.12332767,28.86044696,0.125,,1.0,,h04 h06 h09 h10,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,internlm,budget,32,base,natural,whole,single_block,all,8,4,4,2,2,2,2,0.0,-78.91268725,78.91268725,1.0,,1.0,h00 h05,h04 h10,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,internlm,budget,32,base,natural,whole,strict,all,8,1,4,0,3,1,4,-37.5,-79.14790272,42.41070057,0.25,,1.0,,h04 h09 h10,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,internlm,budget,64,base,injected,coordinate,direct_probes,all,8,1,1,0,0,1,7,0.0,-42.17525163,42.17525163,1.0,,1.0,,,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,internlm,budget,64,base,injected,dependency,single_block,all,8,0,0,0,0,0,8,0.0,-42.17525163,42.17525163,1.0,,1.0,,,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,internlm,budget,64,base,injected,dependency,strict,all,8,0,0,0,0,0,8,0.0,-42.17525163,42.17525163,1.0,1.0,1.0,,,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,internlm,budget,64,base,injected,whole,both,all,8,1,1,0,0,1,7,0.0,-42.17525163,42.17525163,1.0,,1.0,,,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,internlm,budget,64,base,injected,whole,proofs_only,all,8,1,1,0,0,1,7,0.0,-42.17525163,42.17525163,1.0,,1.0,,,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,internlm,budget,64,base,injected,whole,single_block,all,8,1,0,1,0,0,7,12.5,-56.10637692,57.54500197,1.0,,1.0,h04,,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,internlm,budget,64,base,injected,whole,strict,all,8,1,0,1,0,0,7,12.5,-56.10637692,57.54500197,1.0,1.0,1.0,h04,,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,internlm,budget,64,base,natural,coordinate,direct_probes,all,8,2,6,0,4,2,2,-50.0,-87.12332767,28.86044696,0.125,,1.0,,h05 h09 h10 h15,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,internlm,budget,64,base,natural,dependency,single_block,all,8,1,2,0,1,1,6,-12.5,-57.54500197,56.10637692,1.0,,1.0,,h11,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,internlm,budget,64,base,natural,dependency,strict,all,8,1,2,0,1,1,6,-12.5,-57.54500197,56.10637692,1.0,1.0,1.0,,h11,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,internlm,budget,64,base,natural,whole,both,all,8,2,6,1,5,1,1,-50.0,-97.38182942,37.40804233,0.21875,,1.0,h00,h05 h09 h10 h11 h15,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,internlm,budget,64,base,natural,whole,proofs_only,all,8,1,6,0,5,1,2,-62.5,-93.40257106,15.63996095,0.0625,,1.0,,h05 h09 h10 h11 h15,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,internlm,budget,64,base,natural,whole,single_block,all,8,2,6,1,5,1,1,-50.0,-97.38182942,37.40804233,0.21875,,1.0,h00,h05 h09 h10 h11 h15,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,internlm,budget,64,base,natural,whole,strict,all,8,1,6,0,5,1,2,-62.5,-93.40257106,15.63996095,0.0625,1.0,1.0,,h05 h09 h10 h11 h15,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,internlm,budget,128,base,injected,coordinate,direct_probes,all,8,1,1,0,0,1,7,0.0,-42.17525163,42.17525163,1.0,,1.0,,,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,internlm,budget,128,base,injected,dependency,strict,all,8,0,0,0,0,0,8,0.0,-42.17525163,42.17525163,1.0,,1.0,,,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,internlm,budget,128,base,injected,whole,both,all,8,1,1,0,0,1,7,0.0,-42.17525163,42.17525163,1.0,,1.0,,,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,internlm,budget,128,base,injected,whole,proofs_only,all,8,1,1,0,0,1,7,0.0,-42.17525163,42.17525163,1.0,,1.0,,,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,internlm,budget,128,base,injected,whole,single_block,all,8,1,0,1,0,0,7,12.5,-56.10637692,57.54500197,1.0,,1.0,h04,,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,internlm,budget,128,base,injected,whole,strict,all,8,1,0,1,0,0,7,12.5,-56.10637692,57.54500197,1.0,,1.0,h04,,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,internlm,budget,128,base,natural,coordinate,direct_probes,all,8,2,5,0,3,2,3,-37.5,-79.14790272,42.41070057,0.25,,1.0,,h05 h09 h10,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,internlm,budget,128,base,natural,dependency,strict,all,8,1,2,0,1,1,6,-12.5,-57.54500197,56.10637692,1.0,,1.0,,h11,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,internlm,budget,128,base,natural,whole,both,all,8,2,5,1,4,1,2,-37.5,-92.93320547,49.39290312,0.375,,1.0,h00,h05 h09 h10 h11,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,internlm,budget,128,base,natural,whole,proofs_only,all,8,1,5,0,4,1,3,-50.0,-87.12332767,28.86044696,0.125,,1.0,,h05 h09 h10 h11,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,internlm,budget,128,base,natural,whole,single_block,all,8,2,5,1,4,1,2,-37.5,-92.93320547,49.39290312,0.375,,1.0,h00,h05 h09 h10 h11,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,internlm,budget,128,base,natural,whole,strict,all,8,1,5,0,4,1,3,-50.0,-87.12332767,28.86044696,0.125,,1.0,,h05 h09 h10 h11,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,internlm,direct,64,base,conflict,coordinate,direct_probes,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,internlm,direct,64,base,conflict,dependency,strict,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,internlm,direct,64,base,conflict,whole,both,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,internlm,direct,64,base,conflict,whole,proofs_only,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,internlm,direct,64,base,conflict,whole,single_block,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,internlm,direct,64,base,conflict,whole,strict,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,internlm,direct,64,base,conflict_minus_edge,coordinate,direct_probes,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,internlm,direct,64,base,conflict_minus_edge,dependency,strict,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,internlm,direct,64,base,conflict_minus_edge,whole,both,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,internlm,direct,64,base,conflict_minus_edge,whole,proofs_only,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,internlm,direct,64,base,conflict_minus_edge,whole,single_block,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,internlm,direct,64,base,conflict_minus_edge,whole,strict,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,internlm,direct,64,base,memory,coordinate,direct_probes,all,12,0,3,0,3,0,9,-25.0,-61.0697941,32.72370667,0.25,,1.0,,h00 h11 h15,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,internlm,direct,64,base,memory,dependency,strict,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,internlm,direct,64,base,memory,whole,both,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,internlm,direct,64,base,memory,whole,proofs_only,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,internlm,direct,64,base,memory,whole,single_block,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,internlm,direct,64,base,memory,whole,strict,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,internlm,direct,64,base,memory_minus_edge,coordinate,direct_probes,all,12,2,2,2,2,0,8,0.0,-62.23244466,62.23244466,1.0,,1.0,h00 h04,h11 h15,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,internlm,direct,64,base,memory_minus_edge,dependency,strict,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,internlm,direct,64,base,memory_minus_edge,whole,both,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,internlm,direct,64,base,memory_minus_edge,whole,proofs_only,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,internlm,direct,64,base,memory_minus_edge,whole,single_block,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,internlm,direct,64,base,memory_minus_edge,whole,strict,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,internlm,robustness,64,names,natural,coordinate,direct_probes,all,4,0,2,0,2,0,2,-50.0,-95.2879208,73.98089397,0.5,,1.0,,h05 h10,h00 h05 h10 h15
+moderate,internlm,robustness,64,names,natural,dependency,strict,all,4,0,0,0,0,0,4,0.0,-66.56298476,66.56298476,1.0,,1.0,,,h00 h05 h10 h15
+moderate,internlm,robustness,64,names,natural,whole,both,all,4,1,2,1,2,0,1,-25.0,-98.85182196,86.52370069,1.0,,1.0,h00,h05 h10,h00 h05 h10 h15
+moderate,internlm,robustness,64,names,natural,whole,proofs_only,all,4,0,2,0,2,0,2,-50.0,-95.2879208,73.98089397,0.5,,1.0,,h05 h10,h00 h05 h10 h15
+moderate,internlm,robustness,64,names,natural,whole,single_block,all,4,1,2,1,2,0,1,-25.0,-98.85182196,86.52370069,1.0,,1.0,h00,h05 h10,h00 h05 h10 h15
+moderate,internlm,robustness,64,names,natural,whole,strict,all,4,0,2,0,2,0,2,-50.0,-95.2879208,73.98089397,0.5,,1.0,,h05 h10,h00 h05 h10 h15
+moderate,internlm,robustness,64,order,natural,coordinate,direct_probes,all,4,1,0,1,0,0,3,25.0,-82.65757357,84.77699853,1.0,,1.0,h15,,h00 h05 h10 h15
+moderate,internlm,robustness,64,order,natural,dependency,strict,all,4,0,0,0,0,0,4,0.0,-66.56298476,66.56298476,1.0,,1.0,,,h00 h05 h10 h15
+moderate,internlm,robustness,64,order,natural,whole,both,all,4,1,2,0,1,1,2,-25.0,-84.77699853,82.65757357,1.0,,1.0,,h10,h00 h05 h10 h15
+moderate,internlm,robustness,64,order,natural,whole,proofs_only,all,4,1,0,1,0,0,3,25.0,-82.65757357,84.77699853,1.0,,1.0,h15,,h00 h05 h10 h15
+moderate,internlm,robustness,64,order,natural,whole,single_block,all,4,1,2,0,1,1,2,-25.0,-84.77699853,82.65757357,1.0,,1.0,,h10,h00 h05 h10 h15
+moderate,internlm,robustness,64,order,natural,whole,strict,all,4,1,0,1,0,0,3,25.0,-82.65757357,84.77699853,1.0,,1.0,h15,,h00 h05 h10 h15
+moderate,internlm,robustness,64,prompt,natural,coordinate,direct_probes,all,4,1,0,1,0,0,3,25.0,-82.65757357,84.77699853,1.0,,1.0,h05,,h00 h05 h10 h15
+moderate,internlm,robustness,64,prompt,natural,dependency,strict,all,4,1,0,1,0,0,3,25.0,-82.65757357,84.77699853,1.0,,1.0,h05,,h00 h05 h10 h15
+moderate,internlm,robustness,64,prompt,natural,whole,both,all,4,1,0,1,0,0,3,25.0,-82.65757357,84.77699853,1.0,,1.0,h05,,h00 h05 h10 h15
+moderate,internlm,robustness,64,prompt,natural,whole,proofs_only,all,4,1,0,1,0,0,3,25.0,-82.65757357,84.77699853,1.0,,1.0,h05,,h00 h05 h10 h15
+moderate,internlm,robustness,64,prompt,natural,whole,single_block,all,4,1,0,1,0,0,3,25.0,-82.65757357,84.77699853,1.0,,1.0,h05,,h00 h05 h10 h15
+moderate,internlm,robustness,64,prompt,natural,whole,strict,all,4,1,0,1,0,0,3,25.0,-82.65757357,84.77699853,1.0,,1.0,h05,,h00 h05 h10 h15
+moderate,internlm,scaffold,64,base,conflict,coordinate,direct_probes,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,internlm,scaffold,64,base,conflict,dependency,strict,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,internlm,scaffold,64,base,conflict,whole,both,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,internlm,scaffold,64,base,conflict,whole,proofs_only,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,internlm,scaffold,64,base,conflict,whole,single_block,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,internlm,scaffold,64,base,conflict,whole,strict,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,internlm,scaffold,64,base,conflict_minus_edge,coordinate,direct_probes,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,internlm,scaffold,64,base,conflict_minus_edge,dependency,strict,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,internlm,scaffold,64,base,conflict_minus_edge,whole,both,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,internlm,scaffold,64,base,conflict_minus_edge,whole,proofs_only,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,internlm,scaffold,64,base,conflict_minus_edge,whole,single_block,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,internlm,scaffold,64,base,conflict_minus_edge,whole,strict,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,internlm,scaffold,64,base,memory,coordinate,direct_probes,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,internlm,scaffold,64,base,memory,dependency,strict,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,internlm,scaffold,64,base,memory,whole,both,all,12,0,1,0,1,0,11,-8.33333333,-42.67915231,41.61217351,1.0,,1.0,,h15,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,internlm,scaffold,64,base,memory,whole,proofs_only,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,internlm,scaffold,64,base,memory,whole,single_block,all,12,0,1,0,1,0,11,-8.33333333,-42.67915231,41.61217351,1.0,,1.0,,h15,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,internlm,scaffold,64,base,memory,whole,strict,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,internlm,scaffold,64,base,memory_minus_edge,coordinate,direct_probes,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,internlm,scaffold,64,base,memory_minus_edge,dependency,strict,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,internlm,scaffold,64,base,memory_minus_edge,whole,both,all,12,0,1,0,1,0,11,-8.33333333,-42.67915231,41.61217351,1.0,,1.0,,h15,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,internlm,scaffold,64,base,memory_minus_edge,whole,proofs_only,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,internlm,scaffold,64,base,memory_minus_edge,whole,single_block,all,12,0,1,0,1,0,11,-8.33333333,-42.67915231,41.61217351,1.0,,1.0,,h15,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,internlm,scaffold,64,base,memory_minus_edge,whole,strict,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,internlm,transfer,64,base,fixed,whole,single_block,all,12,3,3,1,1,2,8,0.0,-51.84969409,51.84969409,1.0,,1.0,x31,x14,x00 x01 x07 x09 x10 x14 x18 x22 x24 x26 x30 x31
+moderate,internlm,transfer,64,base,fixed,whole,single_block,no_literal,10,2,2,1,1,1,7,0.0,-59.15274785,59.15274785,1.0,,1.0,x31,x14,x00 x01 x07 x09 x10 x14 x18 x22 x30 x31
+moderate,internlm,transfer,64,base,fixed,whole,single_block,has_exists,5,1,1,1,1,0,3,0.0,-87.4560386,87.4560386,1.0,,1.0,x31,x14,x01 x10 x14 x30 x31
+moderate,internlm,transfer,64,base,fixed,whole,strict,all,12,2,1,1,0,1,10,8.33333333,-41.61217351,42.67915231,1.0,1.0,1.0,x31,,x00 x01 x07 x09 x10 x14 x18 x22 x24 x26 x30 x31
+moderate,internlm,transfer,64,base,fixed,whole,strict,no_literal,10,1,0,1,0,0,9,10.0,-47.83702034,49.0636106,1.0,,1.0,x31,,x00 x01 x07 x09 x10 x14 x18 x22 x30 x31
+moderate,internlm,transfer,64,base,fixed,whole,strict,has_exists,5,1,0,1,0,0,4,20.0,-74.52984739,76.44086911,1.0,,1.0,x31,,x01 x10 x14 x30 x31
+moderate,internlm,transfer,64,base,rolling,whole,single_block,all,5,1,2,0,1,1,3,-20.0,-76.44086911,74.52984739,1.0,,1.0,,x00,x00 x09 x18 x24 x30
+moderate,internlm,transfer,64,base,rolling,whole,single_block,no_literal,4,0,1,0,1,0,3,-25.0,-84.77699853,82.65757357,1.0,,1.0,,x00,x00 x09 x18 x30
+moderate,internlm,transfer,64,base,rolling,whole,single_block,has_exists,1,0,0,0,0,0,1,0.0,-98.75000001,98.75000001,1.0,,1.0,,,x30
+moderate,internlm,transfer,64,base,rolling,whole,strict,all,5,1,0,1,0,0,4,20.0,-74.52984739,76.44086911,1.0,,1.0,x24,,x00 x09 x18 x24 x30
+moderate,internlm,transfer,64,base,rolling,whole,strict,no_literal,4,0,0,0,0,0,4,0.0,-66.56298476,66.56298476,1.0,,1.0,,,x00 x09 x18 x30
+moderate,internlm,transfer,64,base,rolling,whole,strict,has_exists,1,0,0,0,0,0,1,0.0,-98.75000001,98.75000001,1.0,,1.0,,,x30
+moderate,qwen,budget,32,base,injected,coordinate,direct_probes,all,8,0,0,0,0,0,8,0.0,-42.17525163,42.17525163,1.0,,1.0,,,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,qwen,budget,32,base,injected,dependency,strict,all,8,0,0,0,0,0,8,0.0,-42.17525163,42.17525163,1.0,,1.0,,,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,qwen,budget,32,base,injected,whole,both,all,8,0,0,0,0,0,8,0.0,-42.17525163,42.17525163,1.0,,1.0,,,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,qwen,budget,32,base,injected,whole,proofs_only,all,8,0,0,0,0,0,8,0.0,-42.17525163,42.17525163,1.0,,1.0,,,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,qwen,budget,32,base,injected,whole,single_block,all,8,0,0,0,0,0,8,0.0,-42.17525163,42.17525163,1.0,,1.0,,,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,qwen,budget,32,base,injected,whole,strict,all,8,0,0,0,0,0,8,0.0,-42.17525163,42.17525163,1.0,,1.0,,,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,qwen,budget,32,base,natural,coordinate,direct_probes,all,8,4,7,0,3,4,1,-37.5,-79.14790272,42.41070057,0.25,,1.0,,h00 h04 h06,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,qwen,budget,32,base,natural,dependency,strict,all,8,4,6,1,3,3,1,-25.0,-86.57623566,60.59775675,0.625,,1.0,h05,h00 h04 h06,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,qwen,budget,32,base,natural,whole,both,all,8,4,7,0,3,4,1,-37.5,-79.14790272,42.41070057,0.25,,1.0,,h00 h04 h06,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,qwen,budget,32,base,natural,whole,proofs_only,all,8,4,7,0,3,4,1,-37.5,-79.14790272,42.41070057,0.25,,1.0,,h00 h04 h06,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,qwen,budget,32,base,natural,whole,single_block,all,8,4,6,1,3,3,1,-25.0,-86.57623566,60.59775675,0.625,,1.0,h05,h00 h04 h06,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,qwen,budget,32,base,natural,whole,strict,all,8,4,6,1,3,3,1,-25.0,-86.57623566,60.59775675,0.625,,1.0,h05,h00 h04 h06,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,qwen,budget,64,base,injected,coordinate,direct_probes,all,8,0,0,0,0,0,8,0.0,-42.17525163,42.17525163,1.0,,1.0,,,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,qwen,budget,64,base,injected,dependency,single_block,all,8,0,0,0,0,0,8,0.0,-42.17525163,42.17525163,1.0,,1.0,,,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,qwen,budget,64,base,injected,dependency,strict,all,8,0,0,0,0,0,8,0.0,-42.17525163,42.17525163,1.0,1.0,1.0,,,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,qwen,budget,64,base,injected,whole,both,all,8,0,0,0,0,0,8,0.0,-42.17525163,42.17525163,1.0,,1.0,,,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,qwen,budget,64,base,injected,whole,proofs_only,all,8,0,0,0,0,0,8,0.0,-42.17525163,42.17525163,1.0,,1.0,,,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,qwen,budget,64,base,injected,whole,single_block,all,8,0,0,0,0,0,8,0.0,-42.17525163,42.17525163,1.0,,1.0,,,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,qwen,budget,64,base,injected,whole,strict,all,8,0,0,0,0,0,8,0.0,-42.17525163,42.17525163,1.0,1.0,1.0,,,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,qwen,budget,64,base,natural,coordinate,direct_probes,all,8,6,8,0,2,6,0,-25.0,-69.4198843,53.89712627,0.5,,1.0,,h10 h15,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,qwen,budget,64,base,natural,dependency,single_block,all,8,5,6,2,3,3,0,-12.5,-86.54888056,72.04439671,1.0,,1.0,h00 h05,h10 h11 h15,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,qwen,budget,64,base,natural,dependency,strict,all,8,5,6,2,3,3,0,-12.5,-86.54888056,72.04439671,1.0,1.0,1.0,h00 h05,h10 h11 h15,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,qwen,budget,64,base,natural,whole,both,all,8,5,7,1,3,4,0,-25.0,-86.57623566,60.59775675,0.625,,1.0,h00,h10 h11 h15,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,qwen,budget,64,base,natural,whole,proofs_only,all,8,5,7,1,3,4,0,-25.0,-86.57623566,60.59775675,0.625,,1.0,h00,h10 h11 h15,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,qwen,budget,64,base,natural,whole,single_block,all,8,5,6,2,3,3,0,-12.5,-86.54888056,72.04439671,1.0,,1.0,h00 h05,h10 h11 h15,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,qwen,budget,64,base,natural,whole,strict,all,8,5,6,2,3,3,0,-12.5,-86.54888056,72.04439671,1.0,1.0,1.0,h00 h05,h10 h11 h15,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,qwen,budget,128,base,injected,coordinate,direct_probes,all,8,0,0,0,0,0,8,0.0,-42.17525163,42.17525163,1.0,,1.0,,,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,qwen,budget,128,base,injected,dependency,strict,all,8,0,0,0,0,0,8,0.0,-42.17525163,42.17525163,1.0,,1.0,,,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,qwen,budget,128,base,injected,whole,both,all,8,0,0,0,0,0,8,0.0,-42.17525163,42.17525163,1.0,,1.0,,,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,qwen,budget,128,base,injected,whole,proofs_only,all,8,0,0,0,0,0,8,0.0,-42.17525163,42.17525163,1.0,,1.0,,,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,qwen,budget,128,base,injected,whole,single_block,all,8,0,0,0,0,0,8,0.0,-42.17525163,42.17525163,1.0,,1.0,,,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,qwen,budget,128,base,injected,whole,strict,all,8,0,0,0,0,0,8,0.0,-42.17525163,42.17525163,1.0,,1.0,,,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,qwen,budget,128,base,natural,coordinate,direct_probes,all,8,7,8,0,1,7,0,-12.5,-57.54500197,56.10637692,1.0,,1.0,,h10,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,qwen,budget,128,base,natural,dependency,strict,all,8,6,6,2,2,4,0,0.0,-78.91268725,78.91268725,1.0,,1.0,h00 h05,h10 h11,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,qwen,budget,128,base,natural,whole,both,all,8,6,7,1,2,5,0,-12.5,-78.48556943,68.69738749,1.0,,1.0,h00,h10 h11,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,qwen,budget,128,base,natural,whole,proofs_only,all,8,6,7,1,2,5,0,-12.5,-78.48556943,68.69738749,1.0,,1.0,h00,h10 h11,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,qwen,budget,128,base,natural,whole,single_block,all,8,6,6,2,2,4,0,0.0,-78.91268725,78.91268725,1.0,,1.0,h00 h05,h10 h11,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,qwen,budget,128,base,natural,whole,strict,all,8,6,6,2,2,4,0,0.0,-78.91268725,78.91268725,1.0,,1.0,h00 h05,h10 h11,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,qwen,direct,64,base,conflict,coordinate,direct_probes,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,qwen,direct,64,base,conflict,dependency,strict,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,qwen,direct,64,base,conflict,whole,both,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,qwen,direct,64,base,conflict,whole,proofs_only,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,qwen,direct,64,base,conflict,whole,single_block,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,qwen,direct,64,base,conflict,whole,strict,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,qwen,direct,64,base,conflict_minus_edge,coordinate,direct_probes,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,qwen,direct,64,base,conflict_minus_edge,dependency,strict,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,qwen,direct,64,base,conflict_minus_edge,whole,both,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,qwen,direct,64,base,conflict_minus_edge,whole,proofs_only,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,qwen,direct,64,base,conflict_minus_edge,whole,single_block,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,qwen,direct,64,base,conflict_minus_edge,whole,strict,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,qwen,direct,64,base,memory,coordinate,direct_probes,all,12,0,1,0,1,0,11,-8.33333333,-42.67915231,41.61217351,1.0,,1.0,,h11,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,qwen,direct,64,base,memory,dependency,strict,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,qwen,direct,64,base,memory,whole,both,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,qwen,direct,64,base,memory,whole,proofs_only,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,qwen,direct,64,base,memory,whole,single_block,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,qwen,direct,64,base,memory,whole,strict,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,qwen,direct,64,base,memory_minus_edge,coordinate,direct_probes,all,12,0,1,0,1,0,11,-8.33333333,-42.67915231,41.61217351,1.0,,1.0,,h11,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,qwen,direct,64,base,memory_minus_edge,dependency,strict,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,qwen,direct,64,base,memory_minus_edge,whole,both,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,qwen,direct,64,base,memory_minus_edge,whole,proofs_only,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,qwen,direct,64,base,memory_minus_edge,whole,single_block,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,qwen,direct,64,base,memory_minus_edge,whole,strict,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,qwen,robustness,64,names,natural,coordinate,direct_probes,all,4,2,3,0,1,2,1,-25.0,-84.77699853,82.65757357,1.0,,1.0,,h15,h00 h05 h10 h15
+moderate,qwen,robustness,64,names,natural,dependency,strict,all,4,2,3,0,1,2,1,-25.0,-84.77699853,82.65757357,1.0,,1.0,,h15,h00 h05 h10 h15
+moderate,qwen,robustness,64,names,natural,whole,both,all,4,2,3,0,1,2,1,-25.0,-84.77699853,82.65757357,1.0,,1.0,,h15,h00 h05 h10 h15
+moderate,qwen,robustness,64,names,natural,whole,proofs_only,all,4,2,3,0,1,2,1,-25.0,-84.77699853,82.65757357,1.0,,1.0,,h15,h00 h05 h10 h15
+moderate,qwen,robustness,64,names,natural,whole,single_block,all,4,2,3,0,1,2,1,-25.0,-84.77699853,82.65757357,1.0,,1.0,,h15,h00 h05 h10 h15
+moderate,qwen,robustness,64,names,natural,whole,strict,all,4,2,3,0,1,2,1,-25.0,-84.77699853,82.65757357,1.0,,1.0,,h15,h00 h05 h10 h15
+moderate,qwen,robustness,64,order,natural,coordinate,direct_probes,all,4,1,1,0,0,1,3,0.0,-66.56298476,66.56298476,1.0,,1.0,,,h00 h05 h10 h15
+moderate,qwen,robustness,64,order,natural,dependency,strict,all,4,1,1,0,0,1,3,0.0,-66.56298476,66.56298476,1.0,,1.0,,,h00 h05 h10 h15
+moderate,qwen,robustness,64,order,natural,whole,both,all,4,1,1,0,0,1,3,0.0,-66.56298476,66.56298476,1.0,,1.0,,,h00 h05 h10 h15
+moderate,qwen,robustness,64,order,natural,whole,proofs_only,all,4,1,1,0,0,1,3,0.0,-66.56298476,66.56298476,1.0,,1.0,,,h00 h05 h10 h15
+moderate,qwen,robustness,64,order,natural,whole,single_block,all,4,1,1,0,0,1,3,0.0,-66.56298476,66.56298476,1.0,,1.0,,,h00 h05 h10 h15
+moderate,qwen,robustness,64,order,natural,whole,strict,all,4,1,1,0,0,1,3,0.0,-66.56298476,66.56298476,1.0,,1.0,,,h00 h05 h10 h15
+moderate,qwen,robustness,64,prompt,natural,coordinate,direct_probes,all,4,0,1,0,1,0,3,-25.0,-84.77699853,82.65757357,1.0,,1.0,,h15,h00 h05 h10 h15
+moderate,qwen,robustness,64,prompt,natural,dependency,strict,all,4,0,1,0,1,0,3,-25.0,-84.77699853,82.65757357,1.0,,1.0,,h15,h00 h05 h10 h15
+moderate,qwen,robustness,64,prompt,natural,whole,both,all,4,0,1,0,1,0,3,-25.0,-84.77699853,82.65757357,1.0,,1.0,,h15,h00 h05 h10 h15
+moderate,qwen,robustness,64,prompt,natural,whole,proofs_only,all,4,0,1,0,1,0,3,-25.0,-84.77699853,82.65757357,1.0,,1.0,,h15,h00 h05 h10 h15
+moderate,qwen,robustness,64,prompt,natural,whole,single_block,all,4,0,1,0,1,0,3,-25.0,-84.77699853,82.65757357,1.0,,1.0,,h15,h00 h05 h10 h15
+moderate,qwen,robustness,64,prompt,natural,whole,strict,all,4,0,1,0,1,0,3,-25.0,-84.77699853,82.65757357,1.0,,1.0,,h15,h00 h05 h10 h15
+moderate,qwen,scaffold,64,base,conflict,coordinate,direct_probes,all,12,1,0,1,0,0,11,8.33333333,-41.61217351,42.67915231,1.0,,1.0,h11,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,qwen,scaffold,64,base,conflict,dependency,strict,all,12,1,0,1,0,0,11,8.33333333,-41.61217351,42.67915231,1.0,,1.0,h11,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,qwen,scaffold,64,base,conflict,whole,both,all,12,1,0,1,0,0,11,8.33333333,-41.61217351,42.67915231,1.0,,1.0,h11,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,qwen,scaffold,64,base,conflict,whole,proofs_only,all,12,1,0,1,0,0,11,8.33333333,-41.61217351,42.67915231,1.0,,1.0,h11,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,qwen,scaffold,64,base,conflict,whole,single_block,all,12,1,0,1,0,0,11,8.33333333,-41.61217351,42.67915231,1.0,,1.0,h11,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,qwen,scaffold,64,base,conflict,whole,strict,all,12,1,0,1,0,0,11,8.33333333,-41.61217351,42.67915231,1.0,,1.0,h11,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,qwen,scaffold,64,base,conflict_minus_edge,coordinate,direct_probes,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,qwen,scaffold,64,base,conflict_minus_edge,dependency,strict,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,qwen,scaffold,64,base,conflict_minus_edge,whole,both,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,qwen,scaffold,64,base,conflict_minus_edge,whole,proofs_only,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,qwen,scaffold,64,base,conflict_minus_edge,whole,single_block,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,qwen,scaffold,64,base,conflict_minus_edge,whole,strict,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,qwen,scaffold,64,base,memory,coordinate,direct_probes,all,12,3,2,1,0,2,9,8.33333333,-41.61217351,42.67915231,1.0,,1.0,h09,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,qwen,scaffold,64,base,memory,dependency,strict,all,12,3,2,1,0,2,9,8.33333333,-41.61217351,42.67915231,1.0,,1.0,h09,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,qwen,scaffold,64,base,memory,whole,both,all,12,3,2,1,0,2,9,8.33333333,-41.61217351,42.67915231,1.0,,1.0,h09,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,qwen,scaffold,64,base,memory,whole,proofs_only,all,12,3,2,1,0,2,9,8.33333333,-41.61217351,42.67915231,1.0,,1.0,h09,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,qwen,scaffold,64,base,memory,whole,single_block,all,12,2,1,1,0,1,10,8.33333333,-41.61217351,42.67915231,1.0,,1.0,h09,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,qwen,scaffold,64,base,memory,whole,strict,all,12,2,1,1,0,1,10,8.33333333,-41.61217351,42.67915231,1.0,,1.0,h09,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,qwen,scaffold,64,base,memory_minus_edge,coordinate,direct_probes,all,12,1,2,0,1,1,10,-8.33333333,-42.67915231,41.61217351,1.0,,1.0,,h15,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,qwen,scaffold,64,base,memory_minus_edge,dependency,strict,all,12,1,2,0,1,1,10,-8.33333333,-42.67915231,41.61217351,1.0,,1.0,,h15,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,qwen,scaffold,64,base,memory_minus_edge,whole,both,all,12,1,2,0,1,1,10,-8.33333333,-42.67915231,41.61217351,1.0,,1.0,,h15,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,qwen,scaffold,64,base,memory_minus_edge,whole,proofs_only,all,12,1,2,0,1,1,10,-8.33333333,-42.67915231,41.61217351,1.0,,1.0,,h15,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,qwen,scaffold,64,base,memory_minus_edge,whole,single_block,all,12,0,1,0,1,0,11,-8.33333333,-42.67915231,41.61217351,1.0,,1.0,,h15,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,qwen,scaffold,64,base,memory_minus_edge,whole,strict,all,12,0,1,0,1,0,11,-8.33333333,-42.67915231,41.61217351,1.0,,1.0,,h15,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,qwen,transfer,64,base,fixed,whole,single_block,all,12,7,2,5,0,2,5,41.66666667,-12.65455832,75.57360831,0.0625,,1.0,x00 x10 x18 x22 x24,,x00 x01 x07 x09 x10 x14 x18 x22 x24 x26 x30 x31
+moderate,qwen,transfer,64,base,fixed,whole,single_block,no_literal,10,5,1,4,0,1,5,40.0,-25.56796176,77.18404063,0.125,,1.0,x00 x10 x18 x22,,x00 x01 x07 x09 x10 x14 x18 x22 x30 x31
+moderate,qwen,transfer,64,base,fixed,whole,single_block,has_exists,5,1,0,1,0,0,4,20.0,-74.52984739,76.44086911,1.0,,1.0,x10,,x01 x10 x14 x30 x31
+moderate,qwen,transfer,64,base,fixed,whole,strict,all,12,7,2,5,0,2,5,41.66666667,-12.65455832,75.57360831,0.0625,1.0,1.0,x00 x10 x18 x22 x24,,x00 x01 x07 x09 x10 x14 x18 x22 x24 x26 x30 x31
+moderate,qwen,transfer,64,base,fixed,whole,strict,no_literal,10,5,1,4,0,1,5,40.0,-25.56796176,77.18404063,0.125,,1.0,x00 x10 x18 x22,,x00 x01 x07 x09 x10 x14 x18 x22 x30 x31
+moderate,qwen,transfer,64,base,fixed,whole,strict,has_exists,5,1,0,1,0,0,4,20.0,-74.52984739,76.44086911,1.0,,1.0,x10,,x01 x10 x14 x30 x31
+moderate,qwen,transfer,64,base,rolling,whole,single_block,all,5,4,0,4,0,0,1,80.0,-33.04273738,99.74874055,0.125,,1.0,x00 x09 x18 x24,,x00 x09 x18 x24 x30
+moderate,qwen,transfer,64,base,rolling,whole,single_block,no_literal,4,3,0,3,0,0,1,75.0,-53.41587062,99.68602439,0.25,,1.0,x00 x09 x18,,x00 x09 x18 x30
+moderate,qwen,transfer,64,base,rolling,whole,single_block,has_exists,1,0,0,0,0,0,1,0.0,-98.75000001,98.75000001,1.0,,1.0,,,x30
+moderate,qwen,transfer,64,base,rolling,whole,strict,all,5,4,0,4,0,0,1,80.0,-33.04273738,99.74874055,0.125,,1.0,x00 x09 x18 x24,,x00 x09 x18 x24 x30
+moderate,qwen,transfer,64,base,rolling,whole,strict,no_literal,4,3,0,3,0,0,1,75.0,-53.41587062,99.68602439,0.25,,1.0,x00 x09 x18,,x00 x09 x18 x30
+moderate,qwen,transfer,64,base,rolling,whole,strict,has_exists,1,0,0,0,0,0,1,0.0,-98.75000001,98.75000001,1.0,,1.0,,,x30
+moderate,rho,budget,32,base,injected,coordinate,direct_probes,all,8,0,1,0,1,0,7,-12.5,-57.54500197,56.10637692,1.0,,1.0,,h04,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,rho,budget,32,base,injected,dependency,strict,all,8,0,0,0,0,0,8,0.0,-42.17525163,42.17525163,1.0,,1.0,,,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,rho,budget,32,base,injected,whole,both,all,8,0,1,0,1,0,7,-12.5,-57.54500197,56.10637692,1.0,,1.0,,h04,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,rho,budget,32,base,injected,whole,proofs_only,all,8,0,1,0,1,0,7,-12.5,-57.54500197,56.10637692,1.0,,1.0,,h04,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,rho,budget,32,base,injected,whole,single_block,all,8,0,1,0,1,0,7,-12.5,-57.54500197,56.10637692,1.0,,1.0,,h04,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,rho,budget,32,base,injected,whole,strict,all,8,0,1,0,1,0,7,-12.5,-57.54500197,56.10637692,1.0,,1.0,,h04,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,rho,budget,32,base,natural,coordinate,direct_probes,all,8,5,5,1,1,4,2,0.0,-68.54940695,68.54940695,1.0,,1.0,h10,h11,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,rho,budget,32,base,natural,dependency,strict,all,8,3,2,2,1,1,4,12.5,-68.69738749,78.48556943,1.0,,1.0,h09 h10,h15,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,rho,budget,32,base,natural,whole,both,all,8,5,5,1,1,4,2,0.0,-68.54940695,68.54940695,1.0,,1.0,h10,h11,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,rho,budget,32,base,natural,whole,proofs_only,all,8,5,5,1,1,4,2,0.0,-68.54940695,68.54940695,1.0,,1.0,h10,h11,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,rho,budget,32,base,natural,whole,single_block,all,8,5,5,1,1,4,2,0.0,-68.54940695,68.54940695,1.0,,1.0,h10,h11,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,rho,budget,32,base,natural,whole,strict,all,8,5,5,1,1,4,2,0.0,-68.54940695,68.54940695,1.0,,1.0,h10,h11,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,rho,budget,64,base,injected,coordinate,direct_probes,all,8,0,0,0,0,0,8,0.0,-42.17525163,42.17525163,1.0,,1.0,,,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,rho,budget,64,base,injected,dependency,single_block,all,8,0,0,0,0,0,8,0.0,-42.17525163,42.17525163,1.0,,1.0,,,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,rho,budget,64,base,injected,dependency,strict,all,8,0,0,0,0,0,8,0.0,-42.17525163,42.17525163,1.0,1.0,1.0,,,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,rho,budget,64,base,injected,whole,both,all,8,0,0,0,0,0,8,0.0,-42.17525163,42.17525163,1.0,,1.0,,,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,rho,budget,64,base,injected,whole,proofs_only,all,8,0,0,0,0,0,8,0.0,-42.17525163,42.17525163,1.0,,1.0,,,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,rho,budget,64,base,injected,whole,single_block,all,8,0,0,0,0,0,8,0.0,-42.17525163,42.17525163,1.0,,1.0,,,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,rho,budget,64,base,injected,whole,strict,all,8,0,0,0,0,0,8,0.0,-42.17525163,42.17525163,1.0,1.0,1.0,,,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,rho,budget,64,base,natural,coordinate,direct_probes,all,8,5,6,0,1,5,2,-12.5,-57.54500197,56.10637692,1.0,,1.0,,h10,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,rho,budget,64,base,natural,dependency,single_block,all,8,2,2,1,1,1,5,0.0,-68.54940695,68.54940695,1.0,,1.0,h09,h15,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,rho,budget,64,base,natural,dependency,strict,all,8,2,2,1,1,1,5,0.0,-68.54940695,68.54940695,1.0,1.0,1.0,h09,h15,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,rho,budget,64,base,natural,whole,both,all,8,4,6,0,2,4,2,-25.0,-69.4198843,53.89712627,0.5,,1.0,,h10 h11,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,rho,budget,64,base,natural,whole,proofs_only,all,8,4,6,0,2,4,2,-25.0,-69.4198843,53.89712627,0.5,,1.0,,h10 h11,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,rho,budget,64,base,natural,whole,single_block,all,8,4,6,0,2,4,2,-25.0,-69.4198843,53.89712627,0.5,,1.0,,h10 h11,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,rho,budget,64,base,natural,whole,strict,all,8,4,6,0,2,4,2,-25.0,-69.4198843,53.89712627,0.5,1.0,1.0,,h10 h11,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,rho,budget,128,base,injected,coordinate,direct_probes,all,8,0,0,0,0,0,8,0.0,-42.17525163,42.17525163,1.0,,1.0,,,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,rho,budget,128,base,injected,dependency,strict,all,8,0,0,0,0,0,8,0.0,-42.17525163,42.17525163,1.0,,1.0,,,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,rho,budget,128,base,injected,whole,both,all,8,0,0,0,0,0,8,0.0,-42.17525163,42.17525163,1.0,,1.0,,,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,rho,budget,128,base,injected,whole,proofs_only,all,8,0,0,0,0,0,8,0.0,-42.17525163,42.17525163,1.0,,1.0,,,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,rho,budget,128,base,injected,whole,single_block,all,8,0,0,0,0,0,8,0.0,-42.17525163,42.17525163,1.0,,1.0,,,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,rho,budget,128,base,injected,whole,strict,all,8,0,0,0,0,0,8,0.0,-42.17525163,42.17525163,1.0,,1.0,,,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,rho,budget,128,base,natural,coordinate,direct_probes,all,8,5,6,1,2,4,1,-12.5,-78.48556943,68.69738749,1.0,,1.0,h05,h10 h15,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,rho,budget,128,base,natural,dependency,strict,all,8,3,2,2,1,1,4,12.5,-68.69738749,78.48556943,1.0,,1.0,h05 h09,h15,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,rho,budget,128,base,natural,whole,both,all,8,4,6,1,3,3,1,-25.0,-86.57623566,60.59775675,0.625,,1.0,h05,h10 h11 h15,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,rho,budget,128,base,natural,whole,proofs_only,all,8,4,6,1,3,3,1,-25.0,-86.57623566,60.59775675,0.625,,1.0,h05,h10 h11 h15,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,rho,budget,128,base,natural,whole,single_block,all,8,4,6,1,3,3,1,-25.0,-86.57623566,60.59775675,0.625,,1.0,h05,h10 h11 h15,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,rho,budget,128,base,natural,whole,strict,all,8,4,6,1,3,3,1,-25.0,-86.57623566,60.59775675,0.625,,1.0,h05,h10 h11 h15,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,rho,direct,64,base,conflict,coordinate,direct_probes,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,rho,direct,64,base,conflict,dependency,strict,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,rho,direct,64,base,conflict,whole,both,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,rho,direct,64,base,conflict,whole,proofs_only,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,rho,direct,64,base,conflict,whole,single_block,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,rho,direct,64,base,conflict,whole,strict,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,rho,direct,64,base,conflict_minus_edge,coordinate,direct_probes,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,rho,direct,64,base,conflict_minus_edge,dependency,strict,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,rho,direct,64,base,conflict_minus_edge,whole,both,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,rho,direct,64,base,conflict_minus_edge,whole,proofs_only,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,rho,direct,64,base,conflict_minus_edge,whole,single_block,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,rho,direct,64,base,conflict_minus_edge,whole,strict,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,rho,direct,64,base,memory,coordinate,direct_probes,all,12,0,1,0,1,0,11,-8.33333333,-42.67915231,41.61217351,1.0,,1.0,,h10,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,rho,direct,64,base,memory,dependency,strict,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,rho,direct,64,base,memory,whole,both,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,rho,direct,64,base,memory,whole,proofs_only,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,rho,direct,64,base,memory,whole,single_block,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,rho,direct,64,base,memory,whole,strict,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,rho,direct,64,base,memory_minus_edge,coordinate,direct_probes,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,rho,direct,64,base,memory_minus_edge,dependency,strict,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,rho,direct,64,base,memory_minus_edge,whole,both,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,rho,direct,64,base,memory_minus_edge,whole,proofs_only,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,rho,direct,64,base,memory_minus_edge,whole,single_block,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,rho,direct,64,base,memory_minus_edge,whole,strict,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,rho,robustness,64,names,natural,coordinate,direct_probes,all,4,2,0,2,0,0,2,50.0,-73.98089397,95.2879208,0.5,,1.0,h00 h10,,h00 h05 h10 h15
+moderate,rho,robustness,64,names,natural,dependency,strict,all,4,2,0,2,0,0,2,50.0,-73.98089397,95.2879208,0.5,,1.0,h00 h10,,h00 h05 h10 h15
+moderate,rho,robustness,64,names,natural,whole,both,all,4,2,0,2,0,0,2,50.0,-73.98089397,95.2879208,0.5,,1.0,h00 h10,,h00 h05 h10 h15
+moderate,rho,robustness,64,names,natural,whole,proofs_only,all,4,2,0,2,0,0,2,50.0,-73.98089397,95.2879208,0.5,,1.0,h00 h10,,h00 h05 h10 h15
+moderate,rho,robustness,64,names,natural,whole,single_block,all,4,2,0,2,0,0,2,50.0,-73.98089397,95.2879208,0.5,,1.0,h00 h10,,h00 h05 h10 h15
+moderate,rho,robustness,64,names,natural,whole,strict,all,4,2,0,2,0,0,2,50.0,-73.98089397,95.2879208,0.5,,1.0,h00 h10,,h00 h05 h10 h15
+moderate,rho,robustness,64,order,natural,coordinate,direct_probes,all,4,3,1,2,0,1,1,50.0,-73.98089397,95.2879208,0.5,,1.0,h00 h10,,h00 h05 h10 h15
+moderate,rho,robustness,64,order,natural,dependency,strict,all,4,3,1,2,0,1,1,50.0,-73.98089397,95.2879208,0.5,,1.0,h00 h10,,h00 h05 h10 h15
+moderate,rho,robustness,64,order,natural,whole,both,all,4,3,1,2,0,1,1,50.0,-73.98089397,95.2879208,0.5,,1.0,h00 h10,,h00 h05 h10 h15
+moderate,rho,robustness,64,order,natural,whole,proofs_only,all,4,3,1,2,0,1,1,50.0,-73.98089397,95.2879208,0.5,,1.0,h00 h10,,h00 h05 h10 h15
+moderate,rho,robustness,64,order,natural,whole,single_block,all,4,3,1,2,0,1,1,50.0,-73.98089397,95.2879208,0.5,,1.0,h00 h10,,h00 h05 h10 h15
+moderate,rho,robustness,64,order,natural,whole,strict,all,4,3,1,2,0,1,1,50.0,-73.98089397,95.2879208,0.5,,1.0,h00 h10,,h00 h05 h10 h15
+moderate,rho,robustness,64,prompt,natural,coordinate,direct_probes,all,4,2,2,2,2,0,0,0.0,-90.57584159,90.57584159,1.0,,1.0,h05 h10,h00 h15,h00 h05 h10 h15
+moderate,rho,robustness,64,prompt,natural,dependency,strict,all,4,2,2,2,2,0,0,0.0,-90.57584159,90.57584159,1.0,,1.0,h05 h10,h00 h15,h00 h05 h10 h15
+moderate,rho,robustness,64,prompt,natural,whole,both,all,4,2,2,2,2,0,0,0.0,-90.57584159,90.57584159,1.0,,1.0,h05 h10,h00 h15,h00 h05 h10 h15
+moderate,rho,robustness,64,prompt,natural,whole,proofs_only,all,4,2,2,2,2,0,0,0.0,-90.57584159,90.57584159,1.0,,1.0,h05 h10,h00 h15,h00 h05 h10 h15
+moderate,rho,robustness,64,prompt,natural,whole,single_block,all,4,2,2,2,2,0,0,0.0,-90.57584159,90.57584159,1.0,,1.0,h05 h10,h00 h15,h00 h05 h10 h15
+moderate,rho,robustness,64,prompt,natural,whole,strict,all,4,2,2,2,2,0,0,0.0,-90.57584159,90.57584159,1.0,,1.0,h05 h10,h00 h15,h00 h05 h10 h15
+moderate,rho,scaffold,64,base,conflict,coordinate,direct_probes,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,rho,scaffold,64,base,conflict,dependency,strict,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,rho,scaffold,64,base,conflict,whole,both,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,rho,scaffold,64,base,conflict,whole,proofs_only,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,rho,scaffold,64,base,conflict,whole,single_block,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,rho,scaffold,64,base,conflict,whole,strict,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,rho,scaffold,64,base,conflict_minus_edge,coordinate,direct_probes,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,rho,scaffold,64,base,conflict_minus_edge,dependency,strict,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,rho,scaffold,64,base,conflict_minus_edge,whole,both,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,rho,scaffold,64,base,conflict_minus_edge,whole,proofs_only,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,rho,scaffold,64,base,conflict_minus_edge,whole,single_block,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,rho,scaffold,64,base,conflict_minus_edge,whole,strict,all,12,0,0,0,0,0,12,0.0,-30.59205795,30.59205795,1.0,,1.0,,,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,rho,scaffold,64,base,memory,coordinate,direct_probes,all,12,0,2,0,2,0,10,-16.66666667,-52.50810948,40.76693927,0.5,,1.0,,h05 h15,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,rho,scaffold,64,base,memory,dependency,strict,all,12,0,1,0,1,0,11,-8.33333333,-42.67915231,41.61217351,1.0,,1.0,,h15,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,rho,scaffold,64,base,memory,whole,both,all,12,0,1,0,1,0,11,-8.33333333,-42.67915231,41.61217351,1.0,,1.0,,h15,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,rho,scaffold,64,base,memory,whole,proofs_only,all,12,0,1,0,1,0,11,-8.33333333,-42.67915231,41.61217351,1.0,,1.0,,h15,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,rho,scaffold,64,base,memory,whole,single_block,all,12,0,1,0,1,0,11,-8.33333333,-42.67915231,41.61217351,1.0,,1.0,,h15,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,rho,scaffold,64,base,memory,whole,strict,all,12,0,1,0,1,0,11,-8.33333333,-42.67915231,41.61217351,1.0,,1.0,,h15,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,rho,scaffold,64,base,memory_minus_edge,coordinate,direct_probes,all,12,0,2,0,2,0,10,-16.66666667,-52.50810948,40.76693927,0.5,,1.0,,h05 h15,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,rho,scaffold,64,base,memory_minus_edge,dependency,strict,all,12,0,1,0,1,0,11,-8.33333333,-42.67915231,41.61217351,1.0,,1.0,,h15,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,rho,scaffold,64,base,memory_minus_edge,whole,both,all,12,0,1,0,1,0,11,-8.33333333,-42.67915231,41.61217351,1.0,,1.0,,h15,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,rho,scaffold,64,base,memory_minus_edge,whole,proofs_only,all,12,0,1,0,1,0,11,-8.33333333,-42.67915231,41.61217351,1.0,,1.0,,h15,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,rho,scaffold,64,base,memory_minus_edge,whole,single_block,all,12,0,1,0,1,0,11,-8.33333333,-42.67915231,41.61217351,1.0,,1.0,,h15,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,rho,scaffold,64,base,memory_minus_edge,whole,strict,all,12,0,1,0,1,0,11,-8.33333333,-42.67915231,41.61217351,1.0,,1.0,,h15,h00 h02 h04 h05 h06 h07 h08 h09 h10 h11 h13 h15
+moderate,rho,transfer,64,base,fixed,whole,single_block,all,12,5,3,4,2,1,5,16.66666667,-51.66783826,76.81938129,0.6875,,1.0,x14 x24 x26 x31,x18 x22,x00 x01 x07 x09 x10 x14 x18 x22 x24 x26 x30 x31
+moderate,rho,transfer,64,base,fixed,whole,single_block,no_literal,10,3,3,2,2,1,5,0.0,-69.91009437,69.91009437,1.0,,1.0,x14 x31,x18 x22,x00 x01 x07 x09 x10 x14 x18 x22 x30 x31
+moderate,rho,transfer,64,base,fixed,whole,single_block,has_exists,5,3,1,2,0,1,2,40.0,-68.76250817,88.56660256,0.5,,1.0,x14 x31,,x01 x10 x14 x30 x31
+moderate,rho,transfer,64,base,fixed,whole,strict,all,12,5,3,4,2,1,5,16.66666667,-51.66783826,76.81938129,0.6875,1.0,1.0,x14 x24 x26 x31,x18 x22,x00 x01 x07 x09 x10 x14 x18 x22 x24 x26 x30 x31
+moderate,rho,transfer,64,base,fixed,whole,strict,no_literal,10,3,3,2,2,1,5,0.0,-69.91009437,69.91009437,1.0,,1.0,x14 x31,x18 x22,x00 x01 x07 x09 x10 x14 x18 x22 x30 x31
+moderate,rho,transfer,64,base,fixed,whole,strict,has_exists,5,3,1,2,0,1,2,40.0,-68.76250817,88.56660256,0.5,,1.0,x14 x31,,x01 x10 x14 x30 x31
+moderate,rho,transfer,64,base,rolling,whole,single_block,all,5,0,0,0,0,0,5,0.0,-58.37233963,58.37233963,1.0,,1.0,,,x00 x09 x18 x24 x30
+moderate,rho,transfer,64,base,rolling,whole,single_block,no_literal,4,0,0,0,0,0,4,0.0,-66.56298476,66.56298476,1.0,,1.0,,,x00 x09 x18 x30
+moderate,rho,transfer,64,base,rolling,whole,single_block,has_exists,1,0,0,0,0,0,1,0.0,-98.75000001,98.75000001,1.0,,1.0,,,x30
+moderate,rho,transfer,64,base,rolling,whole,strict,all,5,0,0,0,0,0,5,0.0,-58.37233963,58.37233963,1.0,,1.0,,,x00 x09 x18 x24 x30
+moderate,rho,transfer,64,base,rolling,whole,strict,no_literal,4,0,0,0,0,0,4,0.0,-66.56298476,66.56298476,1.0,,1.0,,,x00 x09 x18 x30
+moderate,rho,transfer,64,base,rolling,whole,strict,has_exists,1,0,0,0,0,0,1,0.0,-98.75000001,98.75000001,1.0,,1.0,,,x30

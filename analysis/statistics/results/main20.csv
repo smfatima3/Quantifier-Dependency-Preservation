@@ -1,0 +1,21 @@
+archive,model,block,budget,variant,condition,axis,rule,subset,n,D,E,D_only,E_only,both,neither,delta_pp,ci95_low_pp,ci95_high_pp,p_exact,p_holm20,p_holm_full,D_only_ids,E_only_ids,source_ids
+moderate,deepseek,budget,64,base,injected,dependency,strict,all,8,0,1,0,1,0,7,-12.5,-57.54500197,56.10637692,1.0,1.0,1.0,,h04,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,deepseek,budget,64,base,injected,whole,strict,all,8,0,1,0,1,0,7,-12.5,-57.54500197,56.10637692,1.0,1.0,1.0,,h04,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,deepseek,budget,64,base,natural,dependency,strict,all,8,1,0,1,0,0,7,12.5,-56.10637692,57.54500197,1.0,1.0,1.0,h09,,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,deepseek,budget,64,base,natural,whole,strict,all,8,2,0,2,0,0,6,25.0,-53.89712627,69.4198843,0.5,1.0,1.0,h00 h09,,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,deepseek,transfer,64,base,fixed,whole,strict,all,12,8,3,5,0,3,4,41.66666667,-12.65455832,75.57360831,0.0625,1.0,1.0,x00 x14 x18 x22 x26,,x00 x01 x07 x09 x10 x14 x18 x22 x24 x26 x30 x31
+moderate,internlm,budget,64,base,injected,dependency,strict,all,8,0,0,0,0,0,8,0.0,-42.17525163,42.17525163,1.0,1.0,1.0,,,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,internlm,budget,64,base,injected,whole,strict,all,8,1,0,1,0,0,7,12.5,-56.10637692,57.54500197,1.0,1.0,1.0,h04,,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,internlm,budget,64,base,natural,dependency,strict,all,8,1,2,0,1,1,6,-12.5,-57.54500197,56.10637692,1.0,1.0,1.0,,h11,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,internlm,budget,64,base,natural,whole,strict,all,8,1,6,0,5,1,2,-62.5,-93.40257106,15.63996095,0.0625,1.0,1.0,,h05 h09 h10 h11 h15,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,internlm,transfer,64,base,fixed,whole,strict,all,12,2,1,1,0,1,10,8.33333333,-41.61217351,42.67915231,1.0,1.0,1.0,x31,,x00 x01 x07 x09 x10 x14 x18 x22 x24 x26 x30 x31
+moderate,qwen,budget,64,base,injected,dependency,strict,all,8,0,0,0,0,0,8,0.0,-42.17525163,42.17525163,1.0,1.0,1.0,,,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,qwen,budget,64,base,injected,whole,strict,all,8,0,0,0,0,0,8,0.0,-42.17525163,42.17525163,1.0,1.0,1.0,,,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,qwen,budget,64,base,natural,dependency,strict,all,8,5,6,2,3,3,0,-12.5,-86.54888056,72.04439671,1.0,1.0,1.0,h00 h05,h10 h11 h15,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,qwen,budget,64,base,natural,whole,strict,all,8,5,6,2,3,3,0,-12.5,-86.54888056,72.04439671,1.0,1.0,1.0,h00 h05,h10 h11 h15,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,qwen,transfer,64,base,fixed,whole,strict,all,12,7,2,5,0,2,5,41.66666667,-12.65455832,75.57360831,0.0625,1.0,1.0,x00 x10 x18 x22 x24,,x00 x01 x07 x09 x10 x14 x18 x22 x24 x26 x30 x31
+moderate,rho,budget,64,base,injected,dependency,strict,all,8,0,0,0,0,0,8,0.0,-42.17525163,42.17525163,1.0,1.0,1.0,,,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,rho,budget,64,base,injected,whole,strict,all,8,0,0,0,0,0,8,0.0,-42.17525163,42.17525163,1.0,1.0,1.0,,,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,rho,budget,64,base,natural,dependency,strict,all,8,2,2,1,1,1,5,0.0,-68.54940695,68.54940695,1.0,1.0,1.0,h09,h15,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,rho,budget,64,base,natural,whole,strict,all,8,4,6,0,2,4,2,-25.0,-69.4198843,53.89712627,0.5,1.0,1.0,,h10 h11,h00 h04 h05 h06 h09 h10 h11 h15
+moderate,rho,transfer,64,base,fixed,whole,strict,all,12,5,3,4,2,1,5,16.66666667,-51.66783826,76.81938129,0.6875,1.0,1.0,x14 x24 x26 x31,x18 x22,x00 x01 x07 x09 x10 x14 x18 x22 x24 x26 x30 x31

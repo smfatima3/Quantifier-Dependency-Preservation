@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Explore 32 Lean counterexamples, model results, and reproducible formal proofs for quantifier dependency checks in Lean–English round trips.">
+<title>Quantifier dependency preservation · Lean–English translation</title>
+<link rel="stylesheet" href="style.css">
+<script src="results.js" defer></script><script src="explore.js" defer></script>
+</head>
+<body>
+<header><div class="wrap top">
+<a class="brand" href="#top"><span aria-hidden="true">∀ ∃</span> Quantifier dependency</a>
+<nav aria-label="Page"><a href="#results">Results</a><a href="#cases">Cases</a><a href="#replay">Reproduce</a>
+<a class="repo" href="https://github.com/smfatima3/Quantifier-Dependency-Preservation">GitHub ↗</a></nav>
+</div></header>
+<main id="top">
+<section class="wrap hero">
+<div>
+<p class="eyebrow">Formal verification &nbsp; / &nbsp; Lean 4</p>
+<h1>Quantifier Dependency Preservation and Semantic Equivalence in <i>Lean–English Round&#8209;Trip Translation</i></h1>
+<p class="lead">A translation can preserve which inputs a witness may use and still change the theorem. How much can a small set of tests tell us?</p>
+<div class="actions">
+<a class="btn" href="https://github.com/smfatima3/Quantifier-Dependency-Preservation/blob/main/paper/paper.pdf">Read the paper <span>↗</span></a>
+<a class="textlink" href="#cases">Explore 32 cases ↓</a>
+</div>
+</div>
+<div class="demo">
+<div class="demotop"><div class="eyebrow">Try a witness</div><span>01 / 03</span></div>
+<p>Which inputs can <i>b</i> use?</p>
+<fieldset><legend class="sr">Inputs visible to the witness</legend>
+<label><input type="checkbox" value="k"> k</label>
+<label><input type="checkbox" value="h" checked> h</label>
+<label><input type="checkbox" value="y"> y</label></fieldset>
+<div aria-live="polite">
+<div class="formula" id="prefix">∀ h ∃ b ∀ k y</div>
+<div class="testlabels"><span>b = k</span><span>b = h</span><span>b = y</span></div>
+<div class="bits" id="word"></div>
+<p class="explain" id="why"></p>
+</div>
+</div>
+</section>
+<section class="soft" id="results"><div class="wrap inner">
+<div class="split"><div><div class="eyebrow">01 &nbsp; / &nbsp; Evaluation</div>
+<h2>What did the tests miss?</h2></div>
+<p class="context">For each input, a coordinate test asks whether the witness can copy that input. Within a fixed Boolean formula family, the answers determine the permitted inputs. A model can also change the formula itself.</p></div>
+<div class="selectrow"><label for="task">Evaluation set</label>
+<select id="task"><option value="roundtrip">All round trips</option><option value="natural">Correct start</option><option value="injected">Injected error</option><option value="reconstruction">Reconstruction</option><option value="pooled">All Boolean tasks</option></select></div>
+<div class="stats" id="numbers" aria-live="polite"></div>
+<div class="tablewrap" tabindex="0" aria-label="Results by model"><table><thead>
+<tr><th scope="col">Model</th><th scope="col">Typed<br>checkpoints</th><th scope="col">Equivalent<br>checkpoints</th><th scope="col">Distinct<br>differences</th><th scope="col">Missed by<br>coordinates</th></tr></thead>
+<tbody id="models"></tbody></table></div>
+<p class="note">Distinct items combine a source, its variant and a cleaned candidate. Some appear under several models. The pooled calculation counts each item once across models. Counts of equivalent checkpoints include the supplementary Lean proofs.</p>
+<div class="finding"><div><h3>Starting conditions matter</h3><p>When the first statement was correct, the tests missed <strong>20 of 34</strong> distinct differences. When the initial error deliberately moved a quantifier, the tests missed <strong>2 of 82</strong>.</p></div>
+<div><h3>What about memory?</h3><p>Compact records showed no consistent advantage over information-matched English. None of the 20 main paired comparisons reached significance after Holm correction. The small samples leave wide intervals.</p><a href="https://github.com/smfatima3/Quantifier-Dependency-Preservation/blob/main/analysis/statistics/results/main20.csv">Inspect paired estimates ↗</a></div></div>
+</div></section>
+<section id="cases" class="wrap inner">
+<div class="split"><div><div class="eyebrow">02 &nbsp; / &nbsp; Counterexamples</div>
+<h2>Compare the statements</h2></div>
+<p class="context">All 32 pairs agree on every coordinate. Two extra tests set the auxiliary predicate to false and the relation first to false, then to true. These retrospective checks expose 20 of the 32 differences. Lean proofs separate all 32.</p></div>
+<div class="filters"><label>Primary edit<select id="category"><option value="all">All five categories</option></select></label>
+<label>Model<select id="model"><option value="all">All four models</option></select></label>
+<label>Additional tests<select id="extra"><option value="all">All cases</option><option value="1">Detected</option><option value="0">Still missed</option></select></label>
+<button id="reset">Reset</button></div>
+<div class="casebar"><span id="count" aria-live="polite"></span><div class="paging"><button id="prev" aria-label="Previous case">←</button><button id="next" aria-label="Next case">→</button></div></div>
+<article id="case" aria-live="polite">
+<div class="eyebrow" id="caseid"></div>
+<h3 id="edit"></h3>
+<p id="reason"></p>
+<div class="pair"><div><h4>Source</h4><pre id="source"></pre></div><div><h4>Model output</h4><pre id="answer"></pre></div></div>
+<div class="compare"><span id="coordinate"></span><span id="constant"></span><b id="detected"></b></div>
+<details><summary>Separating interpretation</summary><pre id="separate"></pre><p class="note" id="declaration"></p></details>
+<a id="proof">Open the Lean proof ↗</a>
+</article>
+<p class="note">Edit categories are retrospective descriptions. Lean checks the mathematical difference. The two tasks overlap on one item. <a href="https://github.com/smfatima3/Quantifier-Dependency-Preservation/blob/main/analysis/taxonomy/coded_cases.csv">View the coding table ↗</a></p>
+</section>
+<section class="soft" id="replay"><div class="wrap inner"><div class="split">
+<div><div class="eyebrow">03 &nbsp; / &nbsp; Reproduction</div><h2>Verify on a CPU</h2><p>From the repository root, use Python 3.11 or newer. For the complete proof replay, add Lean 4.19.0 to your path. No GPU or model weights are needed to check the archived results.</p></div>
+<div><div class="commands"><span>Tables only</span><code>python analysis/reproduce.py --tables-only</code>
+<span>Tables and Lean proofs</span><code>python analysis/reproduce.py</code></div>
+<a href="https://github.com/smfatima3/Quantifier-Dependency-Preservation/tree/main/analysis">Reproduction guide ↗</a></div></div></div></section>
+<noscript><p>For the interactive examples enable JavaScript, or read the underlying tables on GitHub.</p></noscript>
+</main>
+<footer class="wrap"><span>Quantifier dependency preservation</span><a href="#top">Back to top ↑</a></footer>
+</body></html>
