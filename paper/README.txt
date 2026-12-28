@@ -19,5 +19,7 @@ Alternatively, run
 For a clean rebuild, start in a fresh directory with the supplied files.
 OpenReview.md contains the matching submission text. The source package
 includes the compiled PDF for comparison. The evidence is distributed as
-a separate supplement. The paper contains ten main-text pages and one
-references page in the tested build.
+a separate supplement. The paper contains ten main-text pages and three
+reference pages in the tested build. All 40 bibliography entries are cited.
+The manuscript cites 31 works published or first posted from January 2021
+through November 2026 and retains nine earlier sources.

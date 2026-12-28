@@ -55,36 +55,51 @@ English descriptions of the same facts.
 
 \section{Related work}
 \head{Witness dependencies}
-Dependency quantified Boolean formulas give each existential variable a set
-of universal variables available to its Skolem function \citep{dqbf}. We use
-this semantics for one or several simultaneous witnesses. Our identification problem asks what can be
-learned about a hidden permission set by observing truth values under chosen
-interpretations. It differs from deciding satisfiability of a given formula.
+In dependency quantified Boolean formulas, a Skolem function may use only
+the universal variables assigned to it \citep{dqbf}. Solvers can extract
+functions with prescribed dependencies \citep{threichl} or identify dependencies
+that a particular formula can dispense with \citep{thkattermann}. We vary the
+relation to identify hidden permissions. A permission unused by one solution
+can be indispensable under another interpretation.
 
-\head{Learning and checking}
-View each permission set as a concept whose members are the relations it can
-satisfy. Our queries are membership queries in this sense \citep{angluin}.
-A smallest set of labeled relations specifying a fixed target is a teaching set
-of minimum size \citep{teaching}. For deterministic checking, the answers along
-the target's path must exclude every alternative. Conversely, one can ask those
-questions in advance. Checking tests have also been studied for read-once
-functions \citep{checking}. Here the examples are entire predicate
-interpretations. Our contribution is to construct such tests for witness
-permissions and quantify the cost of restricting their form.
+\head{Identification and verification}
+A permission set defines a concept containing the relations it can satisfy.
+Evaluating a relation is a membership query \citep{angluin}. Labeled examples
+that isolate one target form a teaching set \citep{teaching}. Its minimum
+size is the target's specification number \citep{thlozin}.
+A deterministic verifier's path on the target must exclude
+every alternative, so those queries can be fixed in advance. Related checking
+tests isolate read-once functions \citep{checking}. Here each query specifies
+an entire predicate interpretation.
 
-\head{Evaluating formal statements}
-Lean checks a term against its type \citep{lean}. A well-typed proposition
-may nevertheless express a different claim. \citet{beq} evaluate automated
-equivalence judgments against annotated formalizations. \citet{semanteq}
-show why an unrestricted biconditional can be too permissive when two closed
-theorems can be proved independently. They restrict the derivations allowed
-to connect the two sides. Here we vary public relation parameters. A single
-interpretation can refute equivalence, and every positive Boolean certificate
-must work uniformly in those parameters. This checks extensional equivalence
-to a supplied formal reference. It does not establish that the reference
-itself captures an informal author's intention. \citet{surface} study
-formalization failures under paraphrase. We track changes in a particular
-proposition as a model translates its own previous output.
+\head{Scope and translation}
+Work on ambiguous English compares model and human scope preferences
+\citep{thkamath} and separates grammatical cues from world knowledge
+\citep{thkosterna}. Our Lean source fixes which reading to preserve.
+ProofNet pairs informal mathematics with formal statements \citep{afProof}.
+Paraphrases can change formalization outcomes \citep{afPara,surface}.
+\citet{afRound} use round trips through natural language to detect and
+repair errors in formalized statutes. We follow a Lean statement through
+successive translations and test what the witness may depend on.
+
+\head{Semantic evaluation}
+Lean checks a term against its type \citep{lean}. Semantic agreement requires
+a separate judgment \citep{evsignal}.
+\citet{beq} compare automatic equivalence judgments with human annotations.
+LeanEuclid uses domain-specific reasoning to check geometry statements
+\citep{afEuclid}. For two independently provable theorems, a biconditional
+alone can be uninformative. SemantEq restricts the connecting derivations
+\citep{semanteq}, while structure-aware equivalence preserves mathematical
+roles \citep{evsae}. We ask whether two propositions agree under every
+interpretation of their public predicates.
+
+\head{What a probe tests}
+\citet{afGap} derive implication probes from informal statements to detect
+changes such as quantifier inversion. \citet{evshadow} check implications
+from a candidate to auxiliary statements and back from their conjunction.
+Our probes assign concrete relations to the same public parameters on both
+sides. Within our family we prove exact query bounds. Outside it we find
+inequivalent translations that agree on every probe.
 
 \section{Identifying witness permissions}
 \label{sec:theory}
@@ -311,15 +326,15 @@ Section~\ref{sec:prospective} evaluates both sets of tests on new statements.
 We keep the denominators separate.
 
 \head{Sources and models}
-The four-model comparison uses eight Boolean sources for translation, with
-three or four inputs and two examples of each matrix in Table~\ref{tab:forms}.
-They cover empty, full and intermediate permission sets. Four sources also
-have renamed versions. A twelve-source set, containing the eight, supports
-single-step reconstruction. Twelve further statements adapted from Mathlib
-serve as transfer cases. We use Qwen2.5-Coder-7B-Instruct, DeepSeek-Math-7B-Instruct,
-Rho-Math-7B-v0.1 and InternLM2-Math-Plus-7B, abbreviated Qwen, DeepSeek,
-Rho and InternLM. We evaluate each model on the same statements. The supplement gives
-model revisions and prompt formats.
+Our eight Boolean sources have three or four inputs and cover empty, full
+and intermediate permission sets. Each matrix in Table~\ref{tab:forms}
+occurs twice. Four sources also have renamed versions. The twelve reconstruction sources
+include the eight. Twelve further statements adapted from Mathlib test
+transfer. We use the same sources for Qwen2.5-Coder-7B-Instruct
+\citep{qwencode}, DeepSeek-Math-7B-Instruct \citep{dsmath},
+Rho-Math-7B-v0.1 \citep{rho1} and InternLM2-Math-Plus-7B \citep{inmath}.
+We call these Qwen, DeepSeek, Rho and InternLM. The supplement gives
+revisions and prompt formats.
 
 \head{Translation and repair}
 A \emph{trajectory} follows one source, model and experimental condition.
@@ -352,29 +367,28 @@ This gives 1,048 translation checkpoints per model. We report results for
 Repeated inputs and successive rounds are correlated.
 
 \head{Whole-statement certification}
-The original response rule accepts a bare proposition or one enclosing code
-fence. We restrict the syntax before elaboration. A Lean proof of equivalence
-for the public parameters earns an equivalence verdict (F). A proof of inequivalence under a particular
-interpretation earns a difference verdict (W). Unsupported or unresolved answers receive U, and
-invalid or missing answers receive I. A failure to prove equivalence alone
-never earns W. The original checker left 87 typed Boolean checkpoints
-unresolved. In a retrospective audit we supplied explicit proofs for the
-19 distinct expressions involved, resolving 65 occurrences as equivalent and
-22 as different. All subsequent model inputs remained fixed. We use these
-extended judgments for the diagnostic analysis and preserve the original
-scores for the memory comparisons.
+We accept a bare proposition or one enclosing code fence and restrict syntax
+before elaboration. Lean certifies equivalence for all public parameters (F)
+or a difference under one interpretation (W). Unsupported or unresolved
+answers receive U. Invalid or missing answers receive I. Failure to prove
+equivalence alone never earns W. The original checker left 87 typed Boolean
+checkpoints unresolved.
+In a retrospective audit, proofs for the 19 distinct expressions resolved
+65 occurrences as equivalent and 22 as different. All model inputs remained
+fixed. We use the extended judgments for diagnostics and the original scores
+for memory comparisons.
 
 \head{Coordinate replay}
-We evaluate each typed Boolean candidate and its reference on the same
-source-specific interpretations. For the negative source matrix the archived
-test sets $R(x,y)$ to $y\ne x_j$, so that $\neg R$ reduces to equality.
-For the other forms it sets $R(x,y)$ to $y=x_j$ and $S$ true where present.
-The negative convention recovers the same membership bits as
-Table~\ref{tab:forms} within the family. We keep it unchanged on unrestricted
-outputs, where a change of interpretation could change the answer. Lean
-certifies either the instantiated proposition or its negation at every
-coordinate. A different bit refutes equivalence. Matching bits alone carry
-no whole-statement credit.
+Each typed Boolean candidate and its reference receive the same interpretations.
+For negative sources the archived test sets $R(x,y)$ to $y\ne x_j$, so
+$\neg R$ reduces to equality. Otherwise it sets $R(x,y)$ to $y=x_j$
+and $S$ true where present. The negative convention recovers the same
+membership bits as Table~\ref{tab:forms} within the family. We retain it
+because the two conventions may disagree outside the family. Lean certifies
+each instantiated proposition or its negation. A mismatch refutes equivalence.
+Matching bits alone earn no whole-statement credit. We count a miss only
+when all coordinate answers agree and a separate proof establishes that
+the two formulas differ. An unresolved case cannot enter this count.
 
 \head{Scope recognition}
 The parser reads permissions from explicitly typed binders when the witness
@@ -461,12 +475,10 @@ Distinct meaning &49&37&11&5\\
 \end{table}
 
 \head{What repetition changes}
-The two constants expose 13 of 22 missed texts and six of 11 missed meanings
-(Table~\ref{tab:units}). Nine of the 116 different texts and five of the 37
-different meanings still agree on every query. The effect persists under
-semantic grouping. The estimated increase in detection is $94/567$ at
-checkpoint level, $13/116$ by text and $6/37$ by meaning.
-We chose the extra tests after seeing these cases.
+The constants expose 13 of 22 missed texts and six of 11 missed meanings
+(Table~\ref{tab:units}). Nine texts and five meanings still agree on every
+query. The increase in detection is $94/567$ by checkpoint, $13/116$ by text
+and $6/37$ by meaning. We selected the extra tests after seeing these cases.
 
 \head{Matching the starting conditions}
 A deliberately displaced quantifier is visible to a coordinate test even if
@@ -602,15 +614,15 @@ expose this change. The supplement gives the exact return and the proof.
 
 \section{A secondary test of memory representations}
 \label{sec:memory}
-Could an explicit record prevent these changes? Work on context management
-suggests that the answer may depend on budget \citep{budget}. In the
-retrospective trajectories, we paired compact dependency clauses (D) with
-explicit English (E). Both list the same selected facts about permissions,
-roles and matrix. For each tokenizer, we included a fact only when it fit
-both formats under the cap, giving priority to the manipulated dependency.
-This matches information at the fact level while leaving wording and length
-free to vary. For example, \emph{$b$ independent of $h$} becomes
-\emph{the witness $b$ must be independent of $h$}.
+Could an explicit record prevent these changes? Compression can allocate
+a token budget across a prompt \citep{jiangcompress} or learn which tokens
+to retain \citep{pancompress}. Memory performance also depends on the
+budget \citep{budget}. To compare formats, we paired compact dependency
+clauses (D) with explicit English (E) in the archived trajectories. For each
+tokenizer, we included a fact about permissions, roles or matrix only if it
+fit both formats, prioritizing the manipulated dependency. Thus the selected
+facts match even if the lengths differ. For example, \emph{$b$ independent
+of $h$} becomes \emph{the witness $b$ must be independent of $h$}.
 
 We retained the original certification policy for these paired outcomes.
 A preservation success requires six equivalent returns. A repair success
@@ -618,7 +630,8 @@ requires an equivalent return in at least one of two rounds after injection.
 Every scheduled source enters the denominator, including unsupported responses.
 A parallel scope measure reads the binders and matrix of recognized formulas.
 It can abstain on valid Lean. At 64 tokens we also adapted four controls.
-Ordered takes a prefix of complete clauses \citep{tc}. State packs a generated
+Ordered keeps a prefix of complete clauses and flags omissions, adapting
+the order and omission cues of \citet{tc}. State packs a generated
 list of constraints and hypotheses \citep{sch}. Ranked selects clauses using
 a frozen selector trained on synthetic clauses \citep{effcomp}. Frequency
 removes the most frequent English words first \citep{frequency}. These
@@ -674,9 +687,12 @@ percentage points has interval $[-93.4,15.6]$. Even this largest contrast
 is compatible with a small advantage for D under that model.
 
 \head{Repair and response format}
-At 64 tokens, Qwen and Rho repaired no source under either record.
-DeepSeek repaired one with E and InternLM one with D. An uncapped control
-supplied the complete source alongside a shuffled binder inventory.
+FormalRx distinguishes locating a semantic error from correcting it
+\citep{afRx}. We score repair by the resulting proposition. At 64 tokens,
+Qwen and Rho repaired no source under either record.
+DeepSeek repaired one with E and InternLM one with D. To separate difficulties with output format from those with
+reconstructing the target, an uncapped control supplied the complete source
+alongside a shuffled binder inventory.
 When the reader allowed prose around one fenced block, InternLM's score on
 this control rose from zero to ten of twelve. With only the compact record and
 scaffold, the same reader certified none of the twelve returns as equivalent
@@ -727,7 +743,11 @@ a particular input involved in a discrepancy. We have no evidence of a
 runtime saving.
 
 \head{Limits of inference}
-The new bank exhausts the 128 design labels at five inputs. It samples
+Audits of benchmarks \citep{evfaults} and research formalizations
+\citep{evproject} document changes to hypotheses and definitions. Our
+certificates compare two formal statements. They cannot establish that
+the reference captures an author's intent. The new bank exhausts the 128
+design labels at five inputs. It samples
 neither unrestricted mathematics nor arbitrary Lean syntax. Witness position
 and form vary together, and pretraining overlap is unknown. One clean round
 trip per model and source tests a change in arity within familiar templates.
@@ -739,20 +759,17 @@ errors, especially for Rho. We therefore report coverage and refrain from
 generalizing the pooled detection rate to all scheduled translations.
 
 \head{How the two studies relate}
-The archived six of eleven and the prospective four of seven count
-rescued misses under different units of analysis. The former groups
-meanings within source and variant across repeated conditions. The latter
-counts a single attempt for each model and source. Both studies contain
-changes that only the constants detect, and both contain changes that
-survive every test. The small denominators make the proportions poor
-predictors of how much the constants will help on a new task.
+The constants exposed six of eleven missed meanings in the archive and
+four of seven missed returns on new sources. The archive groups meanings
+within source and variant across repeated conditions. The new study counts
+one attempt per model and source. Both sets contain changes that survive
+every test. With only eleven and seven misses, respectively, these samples
+give little basis for predicting how often the constants will help on a new task.
 
 \head{Reproducibility}
-The supplement provides the source banks, prompts, revisions, raw responses,
-case-level tables and Lean files. A local digest binds the new records to
-their generating protocol. The primary reader and the exact comparison
-are separate from the proof tactics. Supplementary proof work and alternate
-readers do not alter the generated trajectories.
+The supplement includes source banks, prompts, revisions, raw responses,
+case tables and Lean files. A local digest binds the new records to their
+protocol. Alternative readers and proof tactics leave the outputs unchanged.
 
 \section{Conclusion}
 Identification and verification can have different query costs, even for a
