@@ -100,6 +100,8 @@ def historical(bank):
                   (a["coordinate"], a["target"], "F" if a["equivalent"] == "1" else "W"))
             selected["pooled"].append(ident)
         if r["block"] not in ("budget", "robustness"):
+            if ident:
+                selected["reconstruction"].append(ident)
             continue
         condition = r["condition"]
         selected["roundtrip"].append(ident)
@@ -119,6 +121,10 @@ def historical(bank):
         return (len(ids), len(errors), sum(int(r["missed"]) for r in errors),
                 sum(int(r["residual"]) for r in errors))
 
+    reconstruction = set(selected["reconstruction"])
+    shared = set(selected["roundtrip"]) & reconstruction
+    check("reconstruction texts", count(reconstruction), (122, 100, 11, 3))
+    check("shared texts, changes, coordinate misses, residuals", count(shared), (25, 13, 1, 0))
     starts = {(r["task"], r["unit"]): r for r in rows(ANALYSIS / "probe_starts.csv")}
     expected = {
         "natural": ((129, 34, 20, 8), (32, 20, 10, 5)),
