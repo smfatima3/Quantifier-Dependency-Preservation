@@ -1,0 +1,72 @@
+{
+  "new_bank": "0a91c3baeb77bb24f1ba6639cce46708c5357a14bea53f6e66628951592d1549",
+  "new_count": 128,
+  "permission_masks_per_form": 32,
+  "prior_banks": [
+    {
+      "archive": "math4-rho-corrected-2ee266b403e2.zip",
+      "member": "assets/bank.json",
+      "bank_sha256": "15823437ae77c6afd0ce43caaeb638bd56a093eecd75a41d7e2e32f19c5739f8",
+      "core": 32,
+      "renamed": 4,
+      "external": 33,
+      "boolean_arity_histogram": {
+        "3": 18,
+        "4": 18
+      },
+      "exact_overlap": 0
+    },
+    {
+      "archive": "quantifier-L4-0ea8b6a3e798-complete.zip",
+      "member": "assets/bank.json",
+      "bank_sha256": "15823437ae77c6afd0ce43caaeb638bd56a093eecd75a41d7e2e32f19c5739f8",
+      "core": 32,
+      "renamed": 4,
+      "external": 33,
+      "boolean_arity_histogram": {
+        "3": 18,
+        "4": 18
+      },
+      "exact_overlap": 0
+    },
+    {
+      "archive": "math4-L4-0cae14527c78-complete.zip",
+      "member": "assets/bank.json",
+      "bank_sha256": "15823437ae77c6afd0ce43caaeb638bd56a093eecd75a41d7e2e32f19c5739f8",
+      "core": 32,
+      "renamed": 4,
+      "external": 33,
+      "boolean_arity_histogram": {
+        "3": 18,
+        "4": 18
+      },
+      "exact_overlap": 0
+    },
+    {
+      "archive": "quantifier_colab_inputs.zip",
+      "member": "bank.json",
+      "bank_sha256": "15823437ae77c6afd0ce43caaeb638bd56a093eecd75a41d7e2e32f19c5739f8",
+      "core": 32,
+      "renamed": 4,
+      "external": 33,
+      "boolean_arity_histogram": {
+        "3": 18,
+        "4": 18
+      },
+      "exact_overlap": 0
+    },
+    {
+      "archive": "RhoMath_HF_CPU_ZeroGPU.zip",
+      "member": "stage/assets/bank.json",
+      "bank_sha256": "15823437ae77c6afd0ce43caaeb638bd56a093eecd75a41d7e2e32f19c5739f8",
+      "core": 32,
+      "renamed": 4,
+      "external": 33,
+      "boolean_arity_histogram": {
+        "3": 18,
+        "4": 18
+      },
+      "exact_overlap": 0
+    }
+  ]
+}

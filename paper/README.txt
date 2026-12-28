@@ -1,24 +1,23 @@
-Quantifier Dependency Preservation and Semantic Equivalence in Lean-English Round-Trip Translation
+Quantifier Dependency Preservation and Semantic Equivalence in Lean–English Round-Trip Translation
 
-Anonymous review version
+Anonymous review manuscript for MathAI 2027
 
-Open main.tex as the root document. Use XeLaTeX and BibTeX with the
-standard natbib and fancyhdr packages installed. The two conference style
-files are unchanged from the MathAI 2027 template. The two vector figures
-must be in the same folder as main.tex.
-
-Local build commands
+Use main.tex as the root document. The conference style and bibliography
+style match the official template. Leave the final-copy switch commented.
+Compile with XeLaTeX and BibTeX, or Tectonic. On Overleaf set the compiler
+to XeLaTeX. The vector figure must remain in the same directory.
 
     xelatex main.tex
     bibtex main
     xelatex main.tex
     xelatex main.tex
 
-Alternatively, run the following with Tectonic.
+Alternatively, run
 
     tectonic -X compile main.tex
 
-For Overleaf, upload the source files as one project and set the compiler
-to XeLaTeX. Leave the final-copy switch commented for anonymous review.
-The manuscript uses internal cross-references and plain bibliographic
-identifiers. No link to an external resource appears in the paper.
+For a clean rebuild, start in a fresh directory with the supplied files.
+OpenReview.md contains the matching submission text. The source package
+includes the compiled PDF for comparison. The evidence is distributed as
+a separate supplement. The paper contains ten main-text pages and one
+references page in the tested build.

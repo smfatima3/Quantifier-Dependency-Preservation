@@ -1,0 +1,20 @@
+model,id,verdict,gold,english,returned
+deepseek,v013,no_verdict,"∀ r : Bool, ∀ v : Bool, ∀ l : Bool, ∃ f : Bool, ∀ x : Bool, ∀ y : Bool, R f x r l y v","∀ r : Bool, ∀ v : Bool, ∀ l : Bool, ∃ f : Bool, ∀ x : Bool, ∀ y : Bool, R f x r l y v
+
+This proposition states that for all boolean values r, v, and l, there exists a boolean value f such that for all boolean values x and y, the relation R holds between f, x, r, l, y, and v.","proposition : Prop :=
+  ∀ (r : Bool) (v : Bool) (l : Bool), ∃ (f : Bool), ∀ (x : Bool) (y : Bool), R f x r l y v"
+deepseek,v031,equivalent,"∀ x : Bool, ∀ p : Bool, ∀ l : Bool, ∀ d : Bool, ∀ k : Bool, ∃ a : Bool, R a l p d x k","∀ x : Bool, ∀ p : Bool, ∀ l : Bool, ∀ d : Bool, ∀ k : Bool, ∃ a : Bool, R a l p d x k
+
+For all x, p, l, d, k of type Bool, there exists an a of type Bool such that R a l p d x k.","∀ (x p l d k : Bool), ∃ a, R a l p d x k"
+deepseek,v059,equivalent,"∀ r : Bool, ∀ l : Bool, ∀ f : Bool, ∀ w : Bool, ∃ x : Bool, ∀ p : Bool, ¬ (R l r p w f x)","∀ r : Bool, ∀ l : Bool, ∀ f : Bool, ∀ w : Bool, ∃ x : Bool, ∀ p : Bool, ¬ (R l r p w f x)
+
+For all values of r, l, f, w, there exists a value of x such that for all values of p, it is not the case that R holds for the given values of l, r, p, w, f, and x.","∀ r : Bool, ∀ l : Bool, ∀ f : Bool, ∀ w : Bool, ∃ x : Bool, ∀ p : Bool, ¬ (R l r p w f x)"
+deepseek,v034,equivalent,"∀ r : Bool, ∃ h : Bool, ∀ z : Bool, ∀ a : Bool, ∀ m : Bool, ∀ f : Bool, ¬ (R z m a r f h)","∀ r : Bool, ∃ h : Bool, ∀ z : Bool, ∀ a : Bool, ∀ m : Bool, ∀ f : Bool, ¬ (R z m a r f h)
+
+For all boolean values r, there exists a boolean value h such that for all boolean values z, a, m, and f, it is not the case that R holds for z, m, a, r, f, and h.","∀ r : Bool, ∃ h : Bool, ∀ z : Bool, ∀ a : Bool, ∀ m : Bool, ∀ f : Bool, ¬ (R z m a r f h)"
+deepseek,v028,equivalent,"∀ h : Bool, ∀ w : Bool, ∀ f : Bool, ∃ q : Bool, ∀ z : Bool, ∀ u : Bool, R q f w h u z","∀ h : Bool, ∀ w : Bool, ∀ f : Bool, ∃ q : Bool, ∀ z : Bool, ∀ u : Bool, R q f w h u z
+
+This proposition states that for all values of h, w, f, and z, there exists a value of q and u such that the relation R holds between q, f, w, h, u, and z.","∀ h : Bool, ∀ w : Bool, ∀ f : Bool, ∃ q : Bool, ∀ z : Bool, ∀ u : Bool, R q f w h u z"
+deepseek,v063,equivalent,"∀ l : Bool, ∀ k : Bool, ∀ h : Bool, ∀ r : Bool, ∀ n : Bool, ∃ g : Bool, ¬ (R n l k h r g)","∀ l : Bool, ∀ k : Bool, ∀ h : Bool, ∀ r : Bool, ∀ n : Bool, ∃ g : Bool, ¬ (R n l k h r g)
+
+For all values of l, k, h, r, and n, there exists a value of g such that the proposition R n l k h r g is false.","∀ l : Bool, ∀ k : Bool, ∀ h : Bool, ∀ r : Bool, ∀ n : Bool, ∃ g : Bool, ¬ (R n l k h r g)"

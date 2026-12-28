@@ -1,0 +1,6 @@
+model,scheduled,adjudicated,equivalent,different,no_verdict,miss5,miss7,additional,delta_detection_pp,certificate_equivalent,certificate_different,certified_miss5,certified_miss7,distinct_error_sources,distinct_miss5_sources,distinct_miss7_sources
+qwen,128,112,110,2,16,1,0,1,50.0,110,2,1,0,2,1,0
+deepseek,128,115,63,52,13,4,2,2,3.85,63,52,4,2,52,4,2
+rho,128,1,0,1,127,0,0,0,0.0,0,1,0,0,1,0,0
+internlm,128,75,69,6,53,2,1,1,16.67,69,6,2,1,6,2,1
+micro,512,303,242,61,209,7,3,4,6.56,242,61,7,3,57,7,3

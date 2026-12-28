@@ -1,0 +1,5 @@
+model,n,recovered,new_equivalent,new_different,new_lean_certificates,equivalent,different,no_verdict,miss5,miss7
+qwen,128,0,0,0,0,110,2,16,1,0
+deepseek,128,0,0,0,0,63,52,13,4,2
+rho,128,30,26,4,30,26,5,97,1,0
+internlm,128,0,0,0,0,69,6,53,2,1

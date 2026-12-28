@@ -1,0 +1,9 @@
+model,phase,scheduled,actual,empty,skipped,eos,header,at_limit,cap,limit_percent,median_recorded_tokens,total_recorded_tokens
+qwen,english,128,128,0,0,128,0,0,160,0.0,71.0,8892
+qwen,lean,128,128,0,0,128,0,0,256,0.0,38.0,5185
+deepseek,english,128,128,0,0,128,0,0,160,0.0,50.0,6513
+deepseek,lean,128,128,0,0,128,0,0,256,0.0,39.0,5003
+rho,english,128,128,0,0,0,21,107,160,83.59,160.0,18045
+rho,lean,128,128,0,0,4,57,67,256,52.34,256.0,25398
+internlm,english,128,128,0,0,126,0,2,160,1.56,54.5,7498
+internlm,lean,128,128,0,0,125,0,3,256,2.34,39.0,6259

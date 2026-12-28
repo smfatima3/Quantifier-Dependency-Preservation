@@ -1,0 +1,99 @@
+% Optional anonymous insertion after Theorem 2. Uses existing manuscript macros.
+\subsection{Verification against a known reference}
+\label{sec:target}
+A translator starts with a reference. Its verifier need only decide whether
+a candidate agrees with that reference. We charge one query for the truth
+of the entire formula at a chosen interpretation. The cost of representing
+the interpretation and computing its truth is separate. Throughout this
+subsection, the candidate belongs to the stated family.
+
+\head{Theorem 3 (exact reference verification)}
+Fix $D\subseteq[m]$ in the positive one-witness family. Given oracle access
+to $P\mapsto\form{E}{P}$, the minimum worst-case number of deterministic
+binary queries deciding equality with the reference is
+\[
+ q(D)=
+ \begin{cases}
+ 0 & m=0,\\
+ 1 & m>0\text{ and }D\in\{\varnothing,[m]\},\\
+ 2 & \varnothing\subsetneq D\subsetneq[m].
+ \end{cases}
+\]
+The optimum is attained by fixed queries.
+
+\emph{Proof.} Take the two relations
+\[
+ P_D^+(x,y)\equiv\Bigl(y=\bigoplus_{j\in D} x_j\Bigr),\qquad
+ P_D^-(x,y)\equiv\bigl(\exists j\notin D,\ y=x_j\bigr),
+\]
+where the empty parity is zero. The first answer is yes exactly when
+$D\subseteq E$. Parity uses all of its arguments, so flipping a missing
+one defeats any proposed witness. The second answer is yes exactly when
+$E\setminus D\ne\varnothing$. Any such input supplies a projection. If
+there is none, fix the visible inputs and set all inputs outside $D$
+opposite to the witness bit. Hence the answer pair $(1,0)$ singles out $D$.
+At either extreme one test suffices, and a constant decision fails when
+$m>0$. For an interior reference each query has an upward-closed yes set
+by Theorem~1. A yes answer at $D$ is shared by $[m]$ and a no answer by
+$\varnothing$. One question therefore cannot isolate $D$. For $m=0$
+only one permission set exists.\stopproof
+
+\subsection{Several witnesses with overlapping permissions}
+\label{sec:joint}
+Let $D\subseteq[k]\times[m]$ and $D_a=\{i:(a,i)\in D\}$.
+Write $\Psi_D(P)$ when functions $f_a:\BB^m\to\BB$ exist, each constant
+on inputs agreeing on $D_a$, such that
+$P(x,f_1(x),\ldots,f_k(x))$ holds for every $x$.
+The outputs are simultaneous. The relation may couple them, but each
+function sees only its own designated inputs. This allows incomparable
+permission sets, which a single linear prefix need not express.
+
+\head{Theorem 4 (identification and a restricted verification scheme)}
+Universal entailment from $\Psi_D$ to $\Psi_E$ holds exactly when
+$D\subseteq E$. The optimal worst-case deterministic identification cost
+is $km$. To verify a given $D$, ask one joint parity query requiring
+$y_a=\bigoplus_{i\in D_a}x_i$ for every $a$. Also ask one query per
+chosen rectangle $B\times F$, with relation
+\[
+ T_{B,F}(x,y)\equiv
+ \exists j\in F,\quad \Bigl(\bigvee_{a\in B} y_a\Bigr)=x_j .
+\]
+Accept a positive parity answer and negative rectangle answers. This
+scheme is exact if and only if the rectangles have union
+$([k]\times[m])\setminus D$. In particular $1+\min(k,m)$ queries suffice.
+
+\emph{Proof.} Enlarging permissions preserves every feasible tuple.
+The relation $y_a=x_i$ tests precisely edge $(a,i)$, since the other
+outputs can be constant. This proves necessity for entailment and
+recovers all $km$ entries. The $2^{km}$ distinct possibilities give
+the matching decision-tree lower bound.
+
+By Theorem~3's parity argument, the first answer checks $D\subseteq E$.
+A rectangle answers yes precisely when it meets $E$. Project along an
+available edge and set the other outputs to zero. Conversely, if no edge
+is available, fixing inputs outside $F$ fixes all outputs in $B$. Assign
+every bit in $F$ opposite to their disjunction. Thus a cover of exactly
+the forbidden entries suffices. A rectangle containing a permitted entry
+rejects $D$ itself. An uncovered forbidden entry can be added without
+changing acceptance. Covering row by row or column by column gives the
+bound.\stopproof
+
+\head{A separation for unrestricted relations}
+Take $k=m=n\ge2$ and $D=\{(a,i):a\ne i\}$. Every rectangle of forbidden
+entries contains at most one diagonal entry. The specified scheme costs
+$n+1$ queries, including its mandatory parity query. Two unrestricted
+queries suffice. Keep joint parity and replace all rectangles by
+\[
+ \bigoplus_{a=1}^n y_a=\bigwedge_{i=1}^n x_i .
+\]
+This second relation is infeasible at $D$. Summing modulo two over the
+Boolean cube, the values of each $f_a$ cancel in pairs differing only at
+$a$, whereas the conjunction is true once. Each strict superset of $D$
+has a full row, which can compute the conjunction with all other outputs
+zero. Thus $(1,0)$ verifies $D$. The monotonicity argument in Theorem~3
+gives the matching two-query lower bound for this interior matrix.
+
+These guarantees require the candidate to remain in the specified
+semantic family. A translation may change an argument role or its matrix.
+For such outputs the tests give evidence of a difference when they
+disagree, while agreement alone need not establish equivalence.

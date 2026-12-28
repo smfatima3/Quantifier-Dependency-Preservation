@@ -1,0 +1,9 @@
+{
+  "prior_rows_crosschecked": 72,
+  "source_pairs": 156,
+  "memory_records": 1872,
+  "comparisons": 256,
+  "nonempty_comparisons": 244,
+  "initial_compact_additions": 0,
+  "any_round_compact_additions": 19
+}

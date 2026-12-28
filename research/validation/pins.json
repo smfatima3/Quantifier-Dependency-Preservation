@@ -1,0 +1,114 @@
+{
+  "metadata": {
+    "deepseek": {
+      "config.json": "e659937a8435b099bf0778c1cf14e4bf4e01dc3a26b5213a3463c0fc3ec65c4c",
+      "generation_config.json": "f95ae1c1a3518c924cc3b093a2fc97a5ef0a52a0b65b78505f1107fca598a17b",
+      "pytorch_model.bin.index.json": "bbcc3c9995867aba35987f43cb4deeb37684c985a2e01cdbafd2b14e03575de4",
+      "tokenizer.json": "41f3bf64213da8c012d8bd0871a58a1fdf70463e8f08f110ddbb1082f529f669",
+      "tokenizer_config.json": "817d717e2186963a45e34ec520e5b9799be9a6eb88e8f21d823ba1f4d7551dfc"
+    },
+    "internlm": {
+      "config.json": "156efe4c0cd5f42e3ab2451d0a54ae89b979045e2e0045d9596d2143e1f83c74",
+      "configuration_internlm2.py": "bd507289e9307cd1cec8e44eb483cff2b47d786111cb4070bd82e10c55563f25",
+      "generation_config.json": "86538bbf6be87415dc6b2898310f0b735d63d4bd7cbca0b5842dd5e50762b89e",
+      "model.safetensors.index.json": "69085dc91c7f0e02360d9b5a928fc1c75a8c3dfe3ff0e3be7d7ff6d9812a84cc",
+      "modeling_internlm2.py": "415a9cb54262d0c4616b6ce2c75f39ab209acb2e33fbc05445661c7015a1b2df",
+      "special_tokens_map.json": "833c7a70faf348f64bc7e62aa070b575205b5acc47201e109ec37a3516e0eba8",
+      "tokenization_internlm2.py": "444d4c2b0da158e61c34b3c727943f0ad454770c74b307f4d881f03603335eef",
+      "tokenizer.model": "f868398fc4e05ee1e8aeba95ddf18ddcc45b8bce55d5093bead5bbf80429b48b",
+      "tokenizer_config.json": "f8df653a9594afa1b74281f039d9d23a7899a6e4ea03d4ad92a87d51560861ea"
+    },
+    "qwen": {
+      "config.json": "c0242402ad6a13b331ea320feea8c7e3776ffb7a4eff0757b9cd667e116d9a28",
+      "generation_config.json": "1a628a5775bc69cde01c6749a531150ca4d3189652c618a174f7077923acf3b1",
+      "model.safetensors.index.json": "998a078123ffc97763690de7f2a677eb89168af5eaf8a5e12e6bc24d18e25bdb",
+      "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+      "tokenizer_config.json": "959e7f1d9a1b7641a6d6ce05ca97b75c7894fcb66cbe5a040406458fb1128ee4"
+    },
+    "rho": {
+      "config.json": "9e828a70ef1578df40528c10b511ed37d376c67d7d88f6c58ebde6e53a31b33a",
+      "generation_config.json": "79d9e7b0cc44b60b14c3a6a7b1f5103e124b85ed524e9c80098a1c48aa6eca2d",
+      "model.safetensors.index.json": "a84fdfb94dda41f43767e02136d30bd102ef33c2d996218628cbd906b33e7dfb",
+      "special_tokens_map.json": "6fa06efa2785e450051989a6f8fb4416b10149ded485ddd3f127a40734f5cfd0",
+      "tokenizer.json": "fc4f0bd70b3709312d9d1d9e5ba674794b6bc5abc17429897a540f93882f25fc",
+      "tokenizer.model": "dadfd56d766715c61d2ef780a525ab43b8e6da4de6865bda3d95fdef5e134055",
+      "tokenizer_config.json": "747ec99bae3fd9d7bf9c3b9172e5ca0d82ca0d23d64a58ef1752b612f196817b"
+    }
+  },
+  "models": {
+    "deepseek": [
+      "deepseek-ai/deepseek-math-7b-instruct",
+      "0a5828f800a36df0fd7f0ed581b983246c0677ff"
+    ],
+    "internlm": [
+      "internlm/internlm2-math-plus-7b",
+      "2565e424cc6f83358e7a5aa19b639205fcdd173d"
+    ],
+    "qwen": [
+      "Qwen/Qwen2.5-Coder-7B-Instruct",
+      "c03e6d358207e414f1eca0bb1891e29f1db0e242"
+    ],
+    "rho": [
+      "microsoft/rho-math-7b-v0.1",
+      "2a5cde912e9d19b54399a86e5e788a7c13531299"
+    ]
+  },
+  "weights": {
+    "deepseek": {
+      "pytorch_model-00001-of-00002.bin": {
+        "sha256": "39c17130070f8eaacb24720d135ef4855540287df8d6ac08a6e46604739a1834",
+        "size": 9968194327
+      },
+      "pytorch_model-00002-of-00002.bin": {
+        "sha256": "f53ea9e9dee921353bf38f845407010f27a70913aaeb1419efef4e64cc207a19",
+        "size": 3852630633
+      }
+    },
+    "internlm": {
+      "model-00001-of-00004.safetensors": {
+        "sha256": "b2242495fede146907af2aff7bc4ec7ed21c564af612407bedc3527e0028e19d"
+      },
+      "model-00002-of-00004.safetensors": {
+        "sha256": "2e3ea4c7452fd124433c063797c710a2d6a335097f579a4762ad915f08ccbb39"
+      },
+      "model-00003-of-00004.safetensors": {
+        "sha256": "8818168be86316f3cb7c5df06172d529da8ea77c1ab2ee431f134f753fa7cf85"
+      },
+      "model-00004-of-00004.safetensors": {
+        "sha256": "48516c22a2ebb491e6fb5707e5880903500819b2d96f47113947eb2963c0da7d"
+      }
+    },
+    "qwen": {
+      "model-00001-of-00004.safetensors": {
+        "sha256": "0b6f069918b07c064cbba8ae4f00f529aa9bbf84b7cdfcb7fc2694a40f6aa8ef",
+        "size": 4877660776
+      },
+      "model-00002-of-00004.safetensors": {
+        "sha256": "c3d46733e7aa054ea7b063fbccd0a5a08446e7bd1814bef26936c5aa1331da62",
+        "size": 4932751008
+      },
+      "model-00003-of-00004.safetensors": {
+        "sha256": "9fe45dacee087385b3d2d6dd27a7413a8a56d95f145772facc148fa86fc73446",
+        "size": 4330865200
+      },
+      "model-00004-of-00004.safetensors": {
+        "sha256": "5aa6e5cbe642377fd441fb4e60e83cca96b2bcd9820e245b9ea06d94653f17f2",
+        "size": 1089994880
+      }
+    },
+    "rho": {
+      "model-00001-of-00003.safetensors": {
+        "sha256": "b247cb22cd965dce0ee6fb046bd7aac24dbba587f88edea096a4d9cbc95688d2",
+        "size": 4943162336
+      },
+      "model-00002-of-00003.safetensors": {
+        "sha256": "c3e6ef6c9def23509a59be8c2b75d0434ee85afffb2721f2365ea4a7502fbf7f",
+        "size": 4999819336
+      },
+      "model-00003-of-00003.safetensors": {
+        "sha256": "aca2969537169a7571caf90505b6fd01f1397bed300287ce76d459388d94fbcd",
+        "size": 4540516344
+      }
+    }
+  }
+}

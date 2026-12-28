@@ -1,0 +1,13 @@
+round,position,route,wall_seconds
+1,0,empty,5.812098
+1,1,whole,50.723053
+1,2,coordinate,41.496031
+1,3,staged,161.30634
+2,0,empty,2.86866
+2,1,coordinate,110.757205
+2,2,staged,114.382835
+2,3,whole,42.491657
+3,0,empty,1.193377
+3,1,staged,101.685396
+3,2,whole,41.889168
+3,3,coordinate,76.948271

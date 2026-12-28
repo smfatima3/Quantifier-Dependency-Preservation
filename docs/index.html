@@ -3,15 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Explore 32 Lean counterexamples, model results, and reproducible formal proofs for quantifier dependency checks in Lean–English round trips.">
+<meta name="description" content="When does preserving witness dependencies preserve meaning? Examine four Lean proofs, 512 new round trips, seven missed changes and an earlier archive of 32 counterexamples.">
 <title>Quantifier dependency preservation · Lean–English translation</title>
 <link rel="stylesheet" href="style.css">
-<script src="results.js" defer></script><script src="explore.js" defer></script>
+<script src="results.js" defer></script><script src="validation.js" defer></script><script src="explore.js" defer></script>
 </head>
 <body>
+<a class="skip" href="#top">Skip to main content</a>
 <header><div class="wrap top">
 <a class="brand" href="#top"><span aria-hidden="true">∀ ∃</span> Quantifier dependency</a>
-<nav aria-label="Page"><a href="#results">Results</a><a href="#cases">Cases</a><a href="#replay">Reproduce</a>
+<nav aria-label="Page"><a href="#validation">Results</a><a href="#example">Cases</a><a href="#theory">Theory</a><a href="#results">Archive</a><a href="#replay">Reproduce</a>
 <a class="repo" href="https://github.com/smfatima3/Quantifier-Dependency-Preservation">GitHub ↗</a></nav>
 </div></header>
 <main id="top">
@@ -19,10 +20,11 @@
 <div>
 <p class="eyebrow">Formal verification &nbsp; / &nbsp; Lean 4</p>
 <h1>Quantifier Dependency Preservation and Semantic Equivalence in <i>Lean–English Round&#8209;Trip Translation</i></h1>
-<p class="lead">A translation can preserve which inputs a witness may use and still change the theorem. How much can a small set of tests tell us?</p>
+<p class="lead">A translation can pass every dependency test and still change a theorem. On 128 new statements, two extra tests caught four of the seven changes the first five tests missed.</p>
 <div class="actions">
-<a class="btn" href="https://github.com/smfatima3/Quantifier-Dependency-Preservation/blob/main/paper/paper.pdf">Read the paper <span>↗</span></a>
-<a class="textlink" href="#cases">Explore 32 cases ↓</a>
+<a class="btn" href="https://github.com/smfatima3/Quantifier-Dependency-Preservation/blob/main/paper/main.pdf">Read the paper <span aria-hidden="true">↗</span></a>
+<a class="textlink" href="https://github.com/smfatima3/Quantifier-Dependency-Preservation/raw/refs/heads/main/paper/MathAI_2027_Anonymous_LaTeX.zip">LaTeX source ↓</a>
+<a class="textlink" href="#example">Explore the seven cases ↓</a>
 </div>
 </div>
 <div class="demo">
@@ -40,9 +42,77 @@
 </div>
 </div>
 </section>
+<section class="soft" id="validation"><div class="wrap inner">
+<div class="split"><div><div class="eyebrow">01 &nbsp; / &nbsp; Five-input validation</div>
+<h2>Where do the tests fail?</h2></div>
+<p class="context">Four models each translated the same 128 Lean statements into English and back once. We fixed the seven tests before generation. A separate Boolean comparison established each verdict, which we then verified in Lean.</p></div>
+<figure class="chart">
+<figcaption>How the tests handled 61 verified changes in meaning</figcaption>
+<div class="strip" aria-hidden="true"><span></span><span></span><span></span></div>
+<ul class="legend">
+<li><strong>54</strong> detected by the five coordinates</li>
+<li><strong>4</strong> more detected by the constants</li>
+<li><strong>3</strong> passed all seven tests</li>
+</ul>
+</figure>
+<div class="tablewrap" tabindex="0" role="region" aria-label="Strict evaluation by model, scroll horizontally if needed">
+<table class="newtable">
+<caption>Each model completed 128 round trips. Only verified changes can count as misses.</caption>
+<thead><tr><th scope="col">Model</th><th scope="col">Equivalent</th><th scope="col">Changed</th><th scope="col">No verdict</th><th scope="col">Missed by 5</th><th scope="col">Missed by 7</th></tr></thead>
+<tbody id="validated">
+<tr><th scope="row">Qwen</th><td>110</td><td>2</td><td>16</td><td>1</td><td>0</td></tr>
+<tr><th scope="row">DeepSeek</th><td>63</td><td>52</td><td>13</td><td>4</td><td>2</td></tr>
+<tr><th scope="row">Rho</th><td>0</td><td>1</td><td>127</td><td>0</td><td>0</td></tr>
+<tr><th scope="row">InternLM</th><td>69</td><td>6</td><td>53</td><td>2</td><td>1</td></tr>
+<tr><th scope="row">Pooled</th><td>242</td><td>61</td><td>209</td><td>7</td><td>3</td></tr>
+</tbody></table></div>
+<p class="note"><strong>Coverage matters.</strong> The strict reader yielded 303 verdicts from 512 returns. Rho yielded just one, and DeepSeek contributed 52 of the 61 changes. The pooled detection rate rose from 88.5% to 95.1% among verified changes. The four models share the same sources, and the missing verdicts limit comparisons between models.</p>
+<div class="links">
+<a href="https://github.com/smfatima3/Quantifier-Dependency-Preservation/blob/main/validation/QDP128_Results.md">Read the analysis ↗</a>
+<a href="https://github.com/smfatima3/Quantifier-Dependency-Preservation/raw/refs/heads/main/validation/QDP128_Primary.csv">Results CSV ↓</a>
+<a href="https://github.com/smfatima3/Quantifier-Dependency-Preservation/raw/refs/heads/main/validation/QDP128_Results_and_Evidence.zip">Evidence and proofs ↓</a>
+</div>
+</div></section>
+<section class="wrap inner" id="example">
+<div class="split"><div><div class="eyebrow">02 &nbsp; / &nbsp; Seven counterexamples</div>
+<h2>Find the change in meaning</h2></div>
+<p class="context">Each coordinate tests whether the witness can track one input. The final two tests set the relation first to false, then to true, with the guard false where present. Select a pair to see a predicate that proves the statements differ.</p></div>
+<div id="buttons" class="picker" role="group" aria-label="Select a five-input counterexample"></div>
+<article id="selected" aria-live="polite" hidden>
+<div class="eyebrow" id="trial"></div><h3 id="change"></h3>
+<div class="pair"><div><h4>Source</h4><pre id="original"></pre></div><div><h4>Returned Lean</h4><pre id="returned"></pre></div></div>
+<div class="comparison">
+<div>
+<div class="probehead"><span></span><span>Inputs</span><span>Extra</span></div>
+<div class="probeword" id="before"></div><div class="probeword" id="after"></div>
+</div>
+<div><h4 id="outcome"></h4><p id="separation"></p><p class="truth" id="truth"></p></div>
+</div>
+<details><summary>Intermediate English from the model</summary><pre id="translation"></pre></details>
+<a id="certificate" download>Download the Lean proof ↓</a>
+</article>
+<p class="note">The first five bits agree in every pair. Each proof checks the bits and a separate interpretation that gives different truth values. A bit of 1 means the proposition is true under that test.</p>
+</section>
+<section class="theory" id="theory"><div class="wrap inner">
+<div class="split"><div><div class="eyebrow">03 &nbsp; / &nbsp; Formal results</div>
+<h2>Identifying a witness’s permissions</h2></div>
+<p class="context">In this family, a witness can depend only on a designated subset of the Boolean inputs. One query returns the truth of the entire proposition for a chosen interpretation. These bounds count binary answers, independent of the time to compute them.</p></div>
+<div class="theorems">
+<div><h3>Identifying an unknown set</h3>
+<p>With one witness, <i>m</i> inputs and a known positive form, exactly <strong><i>m</i> queries</strong> suffice in the worst case. With fixed argument roles, <strong><i>m</i> + 2 queries</strong> identify the permissions and one of four possible formula forms. Both bounds are optimal.</p>
+<a href="https://github.com/smfatima3/Quantifier-Dependency-Preservation/tree/main/analysis/extension">Theorems 1 and 2 ↗</a></div>
+<div><h3>Checking a known set</h3>
+<p>For one positive-form witness, equality with an interior reference needs exactly <strong>two queries</strong>. One checks for missing permissions and one for forbidden permissions. An empty or full reference needs just one query when <i>m</i> is positive, and zero when <i>m</i> is zero.</p>
+<a href="https://github.com/smfatima3/Quantifier-Dependency-Preservation/blob/main/research/lean/Verification.lean">Theorem 3 ↗</a></div>
+<div><h3>Checking several witnesses</h3>
+<p>For <i>k</i> witnesses, identifying the permission matrix costs <strong><i>km</i> queries</strong>. Suppose each of <i>n</i> witnesses sees all inputs except its own, with <i>n</i> ≥ 2. Checking this reference takes <strong><i>n</i> + 1</strong> queries with the specified parity and rectangle scheme, and just <strong>two</strong> with unrestricted relations.</p>
+<a href="https://github.com/smfatima3/Quantifier-Dependency-Preservation/tree/main/research/lean">Theorem 4 and separation ↗</a></div>
+</div>
+<p class="note">The validation tests a single witness across four familiar forms. The multi-witness result is a mathematical guarantee under its stated assumptions. A translation can leave the family by moving a guard or changing an argument role.</p>
+</div></section>
 <section class="soft" id="results"><div class="wrap inner">
-<div class="split"><div><div class="eyebrow">01 &nbsp; / &nbsp; Evaluation</div>
-<h2>What did the tests miss?</h2></div>
+<div class="split"><div><div class="eyebrow">04 &nbsp; / &nbsp; Original study</div>
+<h2>What did the earlier runs reveal?</h2></div>
 <p class="context">For each input, a coordinate test asks whether the witness can copy that input. Within a fixed Boolean formula family, the answers determine the permitted inputs. A model can also change the formula itself.</p></div>
 <div class="selectrow"><label for="task">Evaluation set</label>
 <select id="task"><option value="roundtrip">All round trips</option><option value="natural">Correct start</option><option value="injected">Injected error</option><option value="reconstruction">Reconstruction</option><option value="pooled">All Boolean tasks</option></select></div>
@@ -50,13 +120,14 @@
 <div class="tablewrap" tabindex="0" aria-label="Results by model"><table><thead>
 <tr><th scope="col">Model</th><th scope="col">Typed<br>checkpoints</th><th scope="col">Equivalent<br>checkpoints</th><th scope="col">Distinct<br>differences</th><th scope="col">Missed by<br>coordinates</th></tr></thead>
 <tbody id="models"></tbody></table></div>
-<p class="note">Distinct items combine a source, its variant and a cleaned candidate. Some appear under several models. The pooled calculation counts each item once across models. Counts of equivalent checkpoints include the supplementary Lean proofs.</p>
+<p class="note">These earlier repeated runs count each distinct source, variant and cleaned candidate once across models when pooling. Counts of equivalent checkpoints include the supplementary Lean proofs. The two extra tests were chosen after inspecting these runs.</p>
+<p class="note">After grouping equivalent rewrites within each source and variant, coordinates missed 11 of 37 changed round-trip meanings. The constants caught six of those 11. <a href="https://github.com/smfatima3/Quantifier-Dependency-Preservation/blob/main/research/CPU_REPORT.md">Review the CPU analysis ↗</a></p>
 <div class="finding"><div><h3>Starting conditions matter</h3><p>When the first statement was correct, the tests missed <strong>20 of 34</strong> distinct differences. When the initial error deliberately moved a quantifier, the tests missed <strong>2 of 82</strong>.</p></div>
 <div><h3>What about memory?</h3><p>Compact records showed no consistent advantage over information-matched English. None of the 20 main paired comparisons reached significance after Holm correction. The small samples leave wide intervals.</p><a href="https://github.com/smfatima3/Quantifier-Dependency-Preservation/blob/main/analysis/statistics/results/main20.csv">Inspect paired estimates ↗</a></div></div>
 </div></section>
 <section id="cases" class="wrap inner">
-<div class="split"><div><div class="eyebrow">02 &nbsp; / &nbsp; Counterexamples</div>
-<h2>Compare the statements</h2></div>
+<div class="split"><div><div class="eyebrow">05 &nbsp; / &nbsp; Original counterexamples</div>
+<h2>Explore the original 32 pairs</h2></div>
 <p class="context">All 32 pairs agree on every coordinate. Two extra tests set the auxiliary predicate to false and the relation first to false, then to true. These retrospective checks expose 20 of the 32 differences. Lean proofs separate all 32.</p></div>
 <div class="filters"><label>Primary edit<select id="category"><option value="all">All five categories</option></select></label>
 <label>Model<select id="model"><option value="all">All four models</option></select></label>
@@ -75,10 +146,16 @@
 <p class="note">Edit categories are retrospective descriptions. Lean checks the mathematical difference. The two tasks overlap on one item. <a href="https://github.com/smfatima3/Quantifier-Dependency-Preservation/blob/main/analysis/taxonomy/coded_cases.csv">View the coding table ↗</a></p>
 </section>
 <section class="soft" id="replay"><div class="wrap inner"><div class="split">
-<div><div class="eyebrow">03 &nbsp; / &nbsp; Reproduction</div><h2>Verify on a CPU</h2><p>From the repository root, use Python 3.11 or newer. For the complete proof replay, add Lean 4.19.0 to your path. No GPU or model weights are needed to check the archived results.</p></div>
-<div><div class="commands"><span>Tables only</span><code>python analysis/reproduce.py --tables-only</code>
-<span>Tables and Lean proofs</span><code>python analysis/reproduce.py</code></div>
-<a href="https://github.com/smfatima3/Quantifier-Dependency-Preservation/tree/main/analysis">Reproduction guide ↗</a></div></div></div></section>
+<div><div class="eyebrow">06 &nbsp; / &nbsp; Reproduction</div><h2>Verify on a CPU</h2><p>Use Python 3.11 or newer and put Lean 4.19.0 on your path. For the validation, extract the evidence archive and run the checks from its root. To reproduce the earlier study, use the repository root.</p>
+<p>Both checks work offline without a GPU or model weights.</p>
+<a href="https://github.com/smfatima3/Quantifier-Dependency-Preservation/raw/refs/heads/main/validation/QDP128_Results_and_Evidence.zip">Download validation archive ↓</a><br>
+<a href="https://github.com/smfatima3/Quantifier-Dependency-Preservation/raw/refs/heads/main/paper/MathAI_2027_Supplement.zip">Anonymous supplement ↓</a></div>
+<div><div class="commands"><span>Inside the extracted validation archive</span><code>python -B verify.py</code>
+<code>python -B verify.py --lean</code>
+<span>From the repository root</span><code>python -B check_paper_counts.py</code>
+<code>python -B research/lean/check.py</code>
+<code>python analysis/reproduce.py</code></div>
+<a href="https://github.com/smfatima3/Quantifier-Dependency-Preservation/tree/main/analysis">Original reproduction guide ↗</a></div></div></div></section>
 <noscript><p>For the interactive examples enable JavaScript, or read the underlying tables on GitHub.</p></noscript>
 </main>
 <footer class="wrap"><span>Quantifier dependency preservation</span><a href="#top">Back to top ↑</a></footer>

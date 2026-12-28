@@ -1,0 +1,20 @@
+{
+  "method": "subprocess wall clock, one thread, a single Lean file per route and repetition",
+  "python": "3.13.3",
+  "platform": "Windows 10",
+  "architecture": "AMD64",
+  "items": 214,
+  "rounds": 3,
+  "full_certificates": 214,
+  "all_candidate_coordinates": 752,
+  "staged_candidate_coordinates": 655,
+  "staged_full_certificates": 120,
+  "source_sha256": {
+    "whole": "3e05a2fd1c6f06800a59c07ae9a81b36ce7c64c5a6ac3b0d27af96fbc92c11b7",
+    "coordinate": "8655be6de0086cbd9ec40c2d8053796b139f288bfaf5ec62c411660f0d73abf4",
+    "staged": "366cf8578c522e101489240acee27d1891a703486f69ab649d9e88aaf8c0defb",
+    "empty": "b8173f8469e2deb9d515d7e28e06c4b8905947aec91021fe44b9c7338539a749"
+  },
+  "lean": "Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)",
+  "warmup_import_seconds": 1.9644131
+}

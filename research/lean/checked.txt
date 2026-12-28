@@ -1,0 +1,28 @@
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+PASS Permission.lean 63f9424e90a0512b336fc7628321e91f21e1fce6940e24f0ad9cc6a839477283
+PASS ProbeBound.lean f2d16a2d756423b22c58809fd2132e3dcd344275a95a11400b009ad0b838656e
+PASS Verification.lean fdb558c939dcce0ab9c36618244db878de8d550c2d6ff8ddf1406e4e3e6c734b
+PASS MultiWitness.lean e31908b10d1b139fbd332088b6e8ffa0074c606cfa55be1a14f2e62248db4e71
+PASS Identification.lean eebcdcb7539d3c72eb592b764f2fdcf46aa0c213f6a3eb5574c8a39b99ab96a2
+PASS Diagonal.lean acfac103f4e9e521ed59d14d0ba90ae3d9430749355cd9b148733f481d57bf07
+'WitnessPermission.Reference.verify_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WitnessPermission.Reference.verify_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WitnessPermission.Reference.interior_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WitnessPermission.Reference.empty_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WitnessPermission.Reference.full_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WitnessPermission.Reference.zero_input_optimum' depends on axioms: [Quot.sound]
+'WitnessPermission.Multi.single_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WitnessPermission.Multi.entails_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WitnessPermission.Multi.identify_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WitnessPermission.Multi.equivalence_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WitnessPermission.Multi.identification_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WitnessPermission.Multi.required_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WitnessPermission.Multi.rectangle_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WitnessPermission.Multi.characterization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WitnessPermission.Multi.reference_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WitnessPermission.Multi.diagonal_cover_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WitnessPermission.Multi.diagonal_rectangle_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WitnessPermission.Multi.diagonal_two_queries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WitnessPermission.Multi.Square.diagonal_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PASS 19 conclusions, only standard Lean axioms.

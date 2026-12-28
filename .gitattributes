@@ -8,3 +8,7 @@ generation/** -text
 proofs/** -text
 paper/** -text
 results/** -text
+
+research/** -text
+validation/** -text
+docs/** -text

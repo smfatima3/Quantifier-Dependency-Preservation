@@ -89,3 +89,62 @@ for (const [id,step] of [['prev',-1],['next',1]]) byId(id).onclick = () => {
   if (chosen.length) { index = (index + step + chosen.length) % chosen.length; displayCase(); }
 };
 filterCases();
+
+// The witness interpretation in each explanation is the one in the archived
+// proof. Slot numbers follow the predicate argument order, starting at one.
+const edits = {
+  v016: ['A witness trades places with a universal input',
+    'Let R return its second argument. The source must handle g = false. The return can choose e = true for every g.'],
+  v122: ['The guard moves outside the existential',
+    'Set R to false and let S hold only on true. The source can choose a false witness. The return must handle a true guard before choosing its witness.'],
+  v032: ['The witness moves from the final slot to the first',
+    'Let R hold exactly when its last five arguments are all true. A false witness keeps R false in the source. In the return, the five universal inputs can all be true.'],
+  v052: ['A negation disappears',
+    'Set R to false. The source asks for its negation and succeeds. The return requires R itself and fails.'],
+  v095: ['The required conjunction becomes a premise',
+    'Set R and S to false. The source requires the conjunction to hold. The return is true because the premise of its implication is always false.'],
+  v009: ['An implication weakens the claim',
+    'Set R to false. The source cannot find a witness. The return adds a false premise, making the implication true.'],
+  v120: ['A guard becomes a conjunction',
+    'Set R and S to false. A false guard makes the source implication true. The return requires both predicates to hold.']
+};
+const examples = new Map(validation.cases.map(x => [x.id,x]));
+const controls = new Map();
+function wordLine(id,label,bits,reference) {
+  const tiles = [...bits].map((bit,j) => {
+    const tile = node('span',bit);
+    if (reference[j] !== bit) tile.className='changed';
+    return tile;
+  });
+  byId(id).replaceChildren(node('b',label),...tiles);
+}
+function choose(id) {
+  const r = examples.get(id);
+  for (const [key,button] of controls) button.setAttribute('aria-pressed', String(id===key));
+  byId('selected').hidden = false;
+  put('trial',[names[r.model],id,r.form].join('  /  '));
+  put('change',edits[id][0]);
+  put('original',r.gold);
+  put('returned',r.candidate);
+  put('translation',r.english);
+  wordLine('before','Source',r.target,r.target);
+  wordLine('after','Return',r.observed,r.target);
+  const same = r.target===r.observed;
+  put('outcome',same ? 'All seven tests missed this change' : 'The constants caught this change');
+  byId('outcome').className = same ? 'missed' : '';
+  put('separation',edits[id][1]);
+  const flag = bit => bit==='1' ? 'true' : 'false';
+  put('truth','Source = ' + flag(r.gold_truth) + '    ·    Return = ' + flag(r.candidate_truth));
+  byId('selected').querySelector('details').open = false;
+  byId('certificate').href = 'probes/' + r.file;
+  byId('certificate').download = r.file;
+}
+for (const id of Object.keys(edits)) {
+  const r = examples.get(id);
+  const control = node('button',names[r.model] + ' ' + id);
+  control.setAttribute('aria-controls','selected');
+  control.onclick = () => choose(id);
+  controls.set(id,control);
+  byId('buttons').append(control);
+}
+choose('v016');

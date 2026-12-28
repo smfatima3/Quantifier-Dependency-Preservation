@@ -18,22 +18,8 @@ Semantic Equivalence in Lean--English\\ Round-Trip Translation}
 \begin{document}
 \maketitle
 \begin{abstract}
-Moving an existential quantifier can change which inputs a witness may use.
-Can a translation pass every test for this dependency and still change the theorem?
-For one Boolean witness and $m$ inputs with fixed argument roles, we give
-$m$ binary tests that determine the permitted inputs within a fixed formula
-form. Two further tests identify the form among four alternatives. We prove
-both query counts optimal and formalize the identification results in Lean~4.
-We evaluate four 7B language models on repeated Lean--English translation.
-Of 4,192 scheduled Boolean translation checkpoints, 2,432 yielded well-typed
-propositions. After deduplication, Lean certified 116 of 214 source--candidate
-combinations as inequivalent. Of these, 22 agreed with the source on every
-coordinate test.
-In a retrospective analysis the two additional tests exposed 13 of those 22
-differences. Across eight paired sources, compact dependency records showed
-no consistent advantage over explicit English at the same token budget.
-The results delineate when scope tests suffice and when a separate check of
-the proposition is necessary.
+Can a translation preserve every tested quantifier dependency and still change a theorem?
+For one Boolean witness with $m$ inputs and fixed argument roles, we prove that $m$ binary queries identify its permitted inputs and $m+2$ identify both the inputs and one of four logical forms. In the positive family, verifying a known permission set takes at most two queries. For $n$ simultaneous witnesses, restricting the verifier to a parity test and rectangle tests can raise the optimum from two to $n+1$. We give Lean~4 proofs and study the limits of the single-witness tests in Lean--English round trips. In an initial archive, coordinate tests missed 11 of 37 distinct inequivalent meanings. Two constant tests detected six of those misses. We then fixed the tests and evaluated four models on 128 new five-input statements. Of 512 returns, 303 received a certified verdict. Coordinates missed seven of 61 verified changes. The constants caught four, leaving three Lean-certified counterexamples to the sufficiency of these tests for unrestricted outputs.
 \end{abstract}
 
 \section{Introduction}
@@ -58,22 +44,34 @@ input with a single constant bit. They agree on all three tests. When $R$ is
 always true, however, the original holds and the translation fails. No fixed
 bit differs from every Boolean value.
 
-We ask two questions. Which interpretations suffice to identify what an
-existential witness may depend on? How often do these tests miss changes in
-model-generated propositions, where the relation, guard or witness role can
-also change? We give exact answers for a restricted family, then check the
-boundary of that result on model outputs. A paired memory experiment asks
-whether compact clauses help preserve the statement over successive translations.
-We separate failures of the mathematics from failures to produce a response
-that an automatic checker can read.
+We distinguish three tasks. \emph{Identification} asks which inputs a witness may see.
+\emph{Verification} asks whether those permissions equal a known reference.
+\emph{Semantic evaluation} asks whether the returned proposition agrees with the source
+under every interpretation of the public predicates. The first two admit sharp query
+bounds when the formula family is known. For unrestricted translations, we exhibit
+actual returns that pass every test despite a change in argument order or guard scope.
+We evaluate the tests first on an archive of repeated translations and then, with the
+tests fixed, on a new bank. A secondary experiment compares compact records with
+English descriptions of the same facts.
 
 \section{Related work}
 \head{Witness dependencies}
 Dependency quantified Boolean formulas give each existential variable a set
 of universal variables available to its Skolem function \citep{dqbf}. We use
-this semantics for one witness. Our identification problem asks what can be
+this semantics for one or several simultaneous witnesses. Our identification problem asks what can be
 learned about a hidden permission set by observing truth values under chosen
 interpretations. It differs from deciding satisfiability of a given formula.
+
+\head{Learning and checking}
+View each permission set as a concept whose members are the relations it can
+satisfy. Our queries are membership queries in this sense \citep{angluin}.
+A smallest set of labeled relations specifying a fixed target is a teaching set
+of minimum size \citep{teaching}. For deterministic checking, the answers along
+the target's path must exclude every alternative. Conversely, one can ask those
+questions in advance. Checking tests have also been studied for read-once
+functions \citep{checking}. Here the examples are entire predicate
+interpretations. Our contribution is to construct such tests for witness
+permissions and quantify the cost of restricting their form.
 
 \head{Evaluating formal statements}
 Lean checks a term against its type \citep{lean}. A well-typed proposition
@@ -89,16 +87,9 @@ itself captures an informal author's intention. \citet{surface} study
 formalization failures under paraphrase. We track changes in a particular
 proposition as a model translates its own previous output.
 
-\head{Memory under a token budget}
-\citet{budget} compare retaining and consolidating information under different
-budgets. A summary can lose a constraint before a translator sees it. To
-distinguish omission from presentation, our main comparison keeps the same
-facts in the two records for a given model. Section~\ref{sec:design} describes
-four additional controls where the selected facts can differ.
-
 \section{Identifying witness permissions}
 \label{sec:theory}
-Let $B=\BB$, $I=\{1,\ldots,m\}$, $m\geq1$, and $D\subseteq I$. An input
+Let $B=\BB$, $I=[m]=\{1,\ldots,m\}$, $m\geq0$, and $D\subseteq I$. An input
 $x\in B^I$ has named coordinates. The relation $P(x,y)$ is an open parameter.
 For the restriction $x|_D$ of $x$ to $D$, define
 \begin{equation}
@@ -159,7 +150,7 @@ turning off $S$ and then recover the dependencies by turning it back on.
 \caption{Truth values of three kinds of query. In $Q_j$, set $S$ true and
 $R(x,y)$ to $y=x_j$. In $C_b$, set $S$ false and $R$ constantly $b$.}
 \label{tab:forms}
-\begin{center}
+\centering
 \begin{tabular}{@{}lccc@{}}
 \toprule
 Matrix & $C_0$ & $C_1$ & $Q_j$ holds exactly when\\
@@ -170,7 +161,7 @@ $R(x,y)\land S(y)$ & 0 & 0 & $j\in D$\\
 $S(y)\Rightarrow R(x,y)$ & 1 & 1 & $j\in D$\\
 \bottomrule
 \end{tabular}
-\end{center}
+
 \end{table}
 
 \head{Theorem 2 (four possible matrices)}
@@ -197,16 +188,128 @@ the witness first in the positive family and last otherwise. We align these
 roles before applying the result. An answer that changes the roles lies outside
 the guarantee.
 
-\head{What the proofs cover}
-Lean~4.19.0 checks Lemma~1, the permission order, the coordinate tests,
-the decision-tree bound for arbitrary membership words, and the joint
-identification and equivalence assertions in Theorem~2. The $m+2$ counting
-step above applies the binary-tree argument to the two matrix bits and $m$
-membership bits. The proof files use the standard library. The general proofs
-and the checks of particular model outputs are separate.
+\subsection{Verification against a known reference}
+\label{sec:target}
+A translator starts with a reference. Its verifier need only decide whether
+a candidate agrees with that reference. We charge one query for the truth
+of the entire formula at a chosen interpretation. The cost of representing
+the interpretation and computing its truth is separate. Throughout this
+subsection, the candidate belongs to the stated family.
 
-\section{Experimental design}
+\head{Theorem 3 (exact reference verification)}
+Fix $D\subseteq[m]$ in the positive one-witness family. Given oracle access
+to $P\mapsto\form{E}{P}$, the minimum worst-case number of deterministic
+binary queries deciding equality with the reference is
+\[
+ q(D)=
+ \begin{cases}
+ 0 & m=0,\\
+ 1 & m>0\text{ and }D\in\{\varnothing,[m]\},\\
+ 2 & \varnothing\subsetneq D\subsetneq[m].
+ \end{cases}
+\]
+The optimum is attained by fixed queries. Here $P$ itself is the matrix in Eq.~\eqref{eq:perm}.
+
+\emph{Proof.} Take the two relations
+\[
+ P_D^+(x,y)\equiv\Bigl(y=\bigoplus_{j\in D} x_j\Bigr),\qquad
+ P_D^-(x,y)\equiv\bigl(\exists j\notin D,\ y=x_j\bigr),
+\]
+where the empty parity is zero. The first answer is yes exactly when
+$D\subseteq E$. Parity uses all of its arguments, so flipping a missing
+one defeats any proposed witness. The second answer is yes exactly when
+$E\setminus D\ne\varnothing$. Any such input supplies a projection. If
+there is none, fix the visible inputs and set all inputs outside $D$
+opposite to the witness bit. Hence the answer pair $(1,0)$ singles out $D$.
+At either extreme one test suffices, and a constant decision fails when
+$m>0$. For an interior reference each query has an upward-closed yes set
+by Theorem~1. A yes answer at $D$ is shared by $[m]$ and a no answer by
+$\varnothing$. One question therefore cannot isolate $D$. For $m=0$
+only one permission set exists.\stopproof
+
+\head{An example}
+Let $m=5$ and $D=\{1,3\}$. To verify this reference, ask whether the
+candidate can compute $x_1\oplus x_3$ and whether it can always equal at
+least one of $x_2,x_4,x_5$. A candidate with permission set $\{1\}$ fails
+the first test. A candidate with $\{1,3,4\}$ passes both and is rejected
+by the second answer. Only the reference gives yes followed by no.
+Recovering an unknown set from scratch requires five answers.
+
+\subsection{Several witnesses with overlapping permissions}
+\label{sec:joint}
+Let $k,m\ge 1$, $D\subseteq[k]\times[m]$ and $D_a=\{i:(a,i)\in D\}$.
+Write $\Psi_D(P)$ when functions $f_a:\BB^m\to\BB$ exist, each constant
+on inputs agreeing on $D_a$, such that
+$P(x,f_1(x),\ldots,f_k(x))$ holds for every $x$.
+The outputs are simultaneous. The relation may couple them, but each
+function sees only its own designated inputs. This allows incomparable
+permission sets, which a single linear prefix need not express.
+
+\head{Theorem 4 (identification and a restricted verification scheme)}
+Universal entailment from $\Psi_D$ to $\Psi_E$ holds exactly when
+$D\subseteq E$. The optimal worst-case deterministic identification cost
+is $km$. To verify a given $D$, ask one joint parity query requiring
+$y_a=\bigoplus_{i\in D_a}x_i$ for every $a$. Also ask one query per
+chosen rectangle $B\times F$ of witness indices and input indices, with relation
+\[
+ T_{B,F}(x,y)\equiv
+ \exists j\in F,\quad \Bigl(\bigvee_{a\in B} y_a\Bigr)=x_j .
+\]
+Accept a positive parity answer and negative rectangle answers. This
+scheme is exact if and only if the rectangles have union
+$([k]\times[m])\setminus D$. In particular $1+\min(k,m)$ queries suffice.
+
+\emph{Proof.} Enlarging permissions preserves every feasible tuple.
+The relation $y_a=x_i$ tests precisely edge $(a,i)$, since the other
+outputs can be constant. This proves necessity for entailment and
+recovers all $km$ entries. The $2^{km}$ distinct possibilities give
+the matching decision-tree lower bound.
+
+By Theorem~3's parity argument, the first answer checks $D\subseteq E$.
+A rectangle answers yes precisely when it meets $E$. Project along an
+available edge and set the other outputs to zero. Conversely, if no edge
+is available, fixing inputs outside $F$ fixes all outputs in $B$. Assign
+every bit in $F$ opposite to their disjunction. Thus a cover of exactly
+the forbidden entries suffices. A rectangle containing a permitted entry
+rejects $D$ itself. An uncovered forbidden entry can be added without
+changing acceptance. Each all-forbidden rectangle is a biclique in the bipartite graph
+of forbidden entries. The fewest additional tests in this scheme equal its
+biclique cover number. Covering by rows or columns gives the bound.\stopproof
+
+\head{A separation for unrestricted relations}
+The information pattern below is familiar from simultaneous
+number-on-forehead communication \citep{nof}. We count truth queries to a
+hidden permission matrix, with no charge for communicating bits.
+Take $k=m=n\ge2$ and $D=\{(a,i):a\ne i\}$. Every rectangle of forbidden
+entries contains at most one diagonal entry. The specified scheme costs
+$n+1$ queries, including its mandatory parity query. Two unrestricted
+queries suffice. Keep joint parity and replace all rectangles by
+\[
+ \bigoplus_{a=1}^n y_a=\bigwedge_{i=1}^n x_i .
+\]
+This second relation is infeasible at $D$. Summing modulo two over the
+Boolean cube, the values of each $f_a$ cancel in pairs differing only at
+$a$, whereas the conjunction is true once. Each strict superset of $D$
+has a full row, which can compute the conjunction with all other outputs
+zero. Thus $(1,0)$ verifies $D$. The monotonicity argument in Theorem~3
+gives the matching two-query lower bound for this interior matrix.
+
+\head{Proof scope}
+Lean~4.19.0 checks the single-witness characterizations, the decision-tree
+bound for membership words and the joint identification and equivalence
+statements. The $m+2$ lower bound applies the counting argument to the two
+form bits and $m$ permission bits. The reference optima, rectangle criterion
+and diagonal separation have separate Lean proofs. The experiments below
+test the coordinate and constant queries of Theorems~1 and~2 on single-witness
+sources. They do not test Theorem~4 empirically.
+
+\section{Retrospective study design}
 \label{sec:design}
+We first examined an archive of repeated translations to find changes
+that escape coordinate tests. These cases motivated the constant tests.
+Section~\ref{sec:prospective} evaluates both sets of tests on new statements.
+We keep the denominators separate.
+
 \head{Sources and models}
 The four-model comparison uses eight Boolean sources for translation, with
 three or four inputs and two examples of each matrix in Table~\ref{tab:forms}.
@@ -222,7 +325,7 @@ model revisions and prompt formats.
 A \emph{trajectory} follows one source, model and experimental condition.
 At each round the model translates the working Lean statement into English
 and then formalizes its English in Lean. Both steps see the public parameter
-types and the record. A typed answer becomes the next working statement,
+types and a memory record (Section~\ref{sec:memory}). A typed answer becomes the next working statement,
 even if later proved wrong. Otherwise the previous statement remains.
 A \emph{checkpoint} is the scheduled outcome of one such round. The
 translation prompts have no access to semantic grades.
@@ -234,40 +337,6 @@ different sets of spontaneous errors. The common start is shared across arms
 for a given source. The model can still learn about the target from the
 remaining input. This measures repair under a specified intervention.
 
-\head{Records and controls}
-The compact record (D) and explicit English (E) encode facts about the matrix,
-roles and permitted inputs. For example, the compact clause \emph{$b$ independent
-of $h$} corresponds to \emph{the witness $b$ must be independent of $h$}.
-For each tokenizer we add the same fact to both records only if both will
-fit, prioritizing the manipulated dependency. This pairing matches fact
-identifiers, while wording, position and token lengths may differ. We test
-32, 64 and 128 tokens, including the record header. A literal Lean control
-keeps the longest available prefix of complete comma-delimited units.
-
-At 64 tokens we also adapt four memory mechanisms. \emph{Ordered} keeps a
-prefix of complete English clauses and marks omissions, following the trace
-ordering idea of \citet{tc}. \emph{State} asks the model for constraints,
-facts and hypotheses \citep{sch} and packs its response without later retrieval.
-\emph{Ranked} uses an independently trained BERT-tiny selector inspired by
-\citet{effcomp}. After supervised training on synthetic clauses and a sampled
-coverage and length reward, we freeze its clause scores and restore source
-order after selection. \emph{Frequency} deterministically deletes words
-with the highest English Zipf frequencies first. This simplifies the
-frequency-stratified deletion of \citet{frequency}. These are comparisons
-of specific encoders. The published end-to-end systems have different tasks
-and access to context.
-
-\head{Other conditions}
-On four sources we vary one factor at a time by renaming variables, changing
-presentation order or rephrasing the prompt. Direct reconstruction asks for
-Lean without an English step, using only a record or a record and a conflicting
-statement. A scaffold adds a shuffled inventory of typed binders. In each case
-we also remove the selected dependency clause as an ablation. A separate
-scaffold control supplies the entire reference, exempt from the token cap.
-For transfer we compare symbolic and English descriptions with a fixed record
-on twelve sources and an updated record on five. Only five of the twelve
-contain an explicit existential. Transfer measures whole-statement preservation.
-
 \head{Execution}
 We use greedy decoding, reusing identical prompts at the same generation
 limit within a model. English and Lean steps allow 112 and 160 new tokens,
@@ -277,42 +346,17 @@ question-completion interface. We reran it with a corrected stopping rule at
 repeated prompt headers after the original completion continued into additional
 fields. The four-model analysis uses this rerun throughout.
 
-\begin{table}[ht]
-\caption{Scheduled observations per model. The 1,468 checkpoints per model
-include repeated outputs. The separate, larger two-model data overlap these sources.}
-\label{tab:design}
-\begin{center}
-\begin{tabular}{@{}lrrr@{}}
-\toprule
-Condition & Trajectories & Rounds & Checkpoints\\
-\midrule
-Boolean translation, natural &104&6&624\\
-Boolean translation, injected &104&2&208\\
-Boolean translation, variants &36&6&216\\
-Direct and scaffold reconstruction &216&1&216\\
-Transfer, fixed and updated &34&6&204\\
-\midrule
-Total &494& &1,468\\
-\bottomrule
-\end{tabular}
-\end{center}
-\end{table}
-
-\subsection{Three complementary checks}
-\label{sec:checks}
-\head{Scope recognition}
-The original parser requires explicitly typed Boolean binders, identifies
-the witness by its argument slot and aligns input names using the relation.
-It compares matrix tokens ignoring parentheses and reads which universal
-binders precede the existential. A missing type annotation or an unfamiliar
-matrix can cause abstention even when Lean accepts the expression. We report
-this parser's scope score as an operational measure. Its coverage matters.
+Each model has 104 natural trajectories, 104 injected trajectories and
+36 six-round variants involving renaming, reordering or prompt changes.
+This gives 1,048 translation checkpoints per model. We report the 216
+one-step reconstruction and 204 transfer checkpoints per model separately.
+Repeated inputs and successive rounds are correlated.
 
 \head{Whole-statement certification}
 The original response rule accepts a bare proposition or one enclosing code
 fence. We restrict the syntax before elaboration. A Lean proof of equivalence
-for the public parameters earns F. A proof of inequivalence under a particular
-interpretation earns W. Unsupported or unresolved answers receive U, and
+for the public parameters earns an equivalence verdict (F). A proof of inequivalence under a particular
+interpretation earns a difference verdict (W). Unsupported or unresolved answers receive U, and
 invalid or missing answers receive I. A failure to prove equivalence alone
 never earns W. The original checker left 87 typed Boolean checkpoints
 unresolved. In a retrospective audit we supplied explicit proofs for the
@@ -333,6 +377,14 @@ certifies either the instantiated proposition or its negation at every
 coordinate. A different bit refutes equivalence. Matching bits alone carry
 no whole-statement credit.
 
+\head{Scope recognition}
+An additional parser reads the permissions directly when the binders
+are explicitly typed, a witness occupies its expected argument slot
+and the matrix is recognizable. An unfamiliar matrix can make the parser
+abstain on a well-typed formula. We retain this coverage information
+separately because the coordinate tests also apply to typed expressions
+outside the parser's grammar.
+
 \head{Counting}
 We report scheduled checkpoints for system performance. To describe the
 variety of errors we count each triple of source identifier, source variant
@@ -342,7 +394,7 @@ parentheses or binder groupings can survive as distinct items. We deduplicate
 separately within each model or task and again across their union. Counts
 from overlapping subsets need not sum to the pooled count.
 
-\section{Which differences escape detection?}
+\section{When coordinate answers conceal a change}
 \label{sec:fail}
 \head{Round trips}
 Of 4,192 scheduled Boolean translation checkpoints across the four models,
@@ -353,22 +405,20 @@ are provably different. The coordinate tests flag 94 of the 116 and
 a time gives miss fractions from 15.3\% to 22.0\%. This range describes
 sensitivity to the eight chosen sources.
 
-The starting condition changes the mix of errors. With a correct start,
-20 of 34 distinct differences match every coordinate. With an injected
-error, only 2 of 82 do. An injected error already differs on a designated
-input, so a model that repeats it is easy to detect. In the correct-start
-runs the restricted scope parser reports no definite changed permission
-among 1,389 recognized checkpoints. Yet the full audit finds 141 incorrect
-typed checkpoints, all outside that parser's recognized set.
+Table~\ref{tab:models} shows the effect of counting repeated responses.
+Among the 2,432 typed checkpoints, 1,990 matched all coordinate answers,
+including 125 with a verified semantic change. The scope parser classified
+1,728 checkpoints. Its 1,426 matches leave many of the coordinate matches
+outside its coverage. Typed outputs are a selected subset of the original
+schedule for every model.
 
-\begin{table}[ht]
-\caption{Boolean round trips by model. Each model has 1,048 scheduled
-checkpoints. The first five columns count checkpoints. Scope counts recognized
-permissions equal to the source, bits counts complete coordinate matches,
-and whole counts equivalent propositions after the proof audit. The last
-three columns count distinct items within each model.}
+\begin{table}[htbp]
+\caption{Archived Boolean translation. Each model has 1,048 scheduled
+checkpoints. Bits counts complete coordinate agreement. Whole counts
+certified equivalence. The right group counts each text once per source
+and variant. Shared items are deduplicated again in the pooled row.}
 \label{tab:models}
-\begin{center}
+\centering
 \begin{tabular}{@{}lrrrrrrrr@{}}
 \toprule
  &\multicolumn{5}{c}{Checkpoints}&\multicolumn{3}{c}{Distinct items}\\
@@ -383,163 +433,202 @@ InternLM &447&229&187&372&357&73&33&5\\
 Pooled &2,432&1,728&1,426&1,990&1,865&214&116&22\\
 \bottomrule
 \end{tabular}
-\end{center}
 \end{table}
 
-\head{Recognition and equivalence}
-A parser can undercount successes while a probe can overcount them.
-For InternLM, the parser recognizes 229 of 447 typed answers and credits
-187. Lean proves another 170 equivalent outside the parser's coverage.
-Among 372 InternLM coordinate matches, 15 are provably different from
-the source. For Qwen the corresponding count is 48 of 647. The denominators
-in Table~\ref{tab:models} make both discrepancies visible.
-
-\head{Including reconstruction}
-The additional 864 one-step checkpoints yield 447 typed answers and
-100 distinct differences, of which 11 pass all coordinates. One such item
-also appears in translation. Pooling tasks gives 2,879 typed checkpoints
-out of 5,056, with 1,918 equivalent and 961 different. The other 2,177
-comprise 1,775 unsupported or unresolved responses at the validity stage
-and 402 invalid or missing answers. The original parser decided 2,107
-typed cases and agreed with coordinate replay on every one of them.
-The 311 distinct items include 203 verified differences. Of these, 32
-(15.8\%) pass every coordinate, accounting for 138 checkpoints.
-
-\begin{figure}[ht]
+A repeated expression and two different expressions with the same meaning
+pose different counting problems. Within each source and naming variant,
+we grouped elaborated expressions by their complete Boolean truth functions
+using reduced ordered binary decision diagrams \citep{bryant}. We then
+proved equivalence to the representative of each class in Lean and separated
+distinct classes by explicit predicate interpretations. Across translation and
+reconstruction, 214 equivalence proofs and 281 truth judgments distinguish
+97 classes among 311 items, covering 308 within-group pairs of representatives.
+This procedure keeps identical texts on different sources separate.
+\begin{table}[htbp]
+\caption{The same archived round trips counted three ways. The last two
+columns count verified changes that pass all coordinates or also pass both
+constants. Each row reuses the same evidence.}
+\label{tab:units}
 \centering
-\includegraphics[width=\linewidth]{semantic_checks.pdf}
-\caption{Audit of distinct typed Boolean items across both tasks. The
-coordinate tests leave 32 verified differences undetected. The two constant
-tests expose 20 of these, leaving 12 that require other interpretations.}
-\label{fig:funnel}
-\end{figure}
-
-\subsection{A taxonomy of the missed differences}
-We compared the source and candidate of each missed item and assigned
-the first applicable structural edit in Table~\ref{tab:taxonomy}. We gave
-predicate binding priority over witness binding, then examined negation,
-conditionals and additional value constraints. Thus a candidate that deletes
-$R$ and adds equalities counts under predicate loss. Lean certifies the
-differences. The supplement gives each example and its rationale. No independent
-reviewer validated the retrospective labels.
-
-\begin{table}[ht]
-\caption{First applicable edit among the 32 distinct differences that passed
-every coordinate. RT denotes round trips and Rec denotes reconstruction.
-The two subsets share one item. The final column counts additional detections
-using $C_0,C_1$ on the pooled set.}
-\label{tab:taxonomy}
-\begin{center}
-\begin{tabular}{@{}lrrrrr@{}}
+\begin{tabular}{@{}lrrrr@{}}
 \toprule
-Primary edit & RT & Rec & Pooled & Checkpoints & Extra detections\\
+Unit & Typed & Changed & Coordinates miss & Still missed\\
 \midrule
-Public predicate lost or rebound &2&4&6&15&6\\
-Witness lost or reassigned &3&3&6&11&1\\
-Negation omitted &1&2&3&7&3\\
-Conditional altered &6&2&7&51&6\\
-Value constraint added &10&0&10&54&4\\
-\midrule
-Total &22&11&32&138&20\\
+Checkpoint &2,432&567&125&31\\
+Distinct text &214&116&22&9\\
+Distinct meaning &49&37&11&5\\
 \bottomrule
 \end{tabular}
-\end{center}
 \end{table}
 
-\head{Concentration by source}
-The 32 missed items occur on seven source identifiers. Among distinct
-differences, the tests miss 22 of 90 when the witness sees no inputs,
-9 of 36 when it sees every input and 1 of 77 when it sees a proper nonempty
-subset. A candidate that is false on all tests can match an all-zero target
-without reproducing its quantifiers. A corresponding ambiguity holds for
-all-one targets. All seven conditional edits come from one source, and the
-three missing negations from another. The counts characterize this collection
-of expressions, with no claim that each is an independent failure mechanism.
+\head{What repetition changes}
+The two constants expose 13 of 22 missed texts and six of 11 missed meanings
+(Table~\ref{tab:units}). Nine of the 116 different texts and five of the 37
+different meanings still agree on every query. The effect persists under
+semantic grouping. The estimated increase in detection is $94/567$ at
+checkpoint level, $13/116$ by text and $6/37$ by meaning.
+We chose the extra tests after seeing these cases.
 
-\head{Two further tests}
-We applied $C_0,C_1$ retrospectively to the missed candidates and their
-references. For absent $S$ the assignment to $S$ is immaterial. Lean checked
-80 truth values for the 32 candidates and eight reference instances,
-including renamed versions. The constants expose 13 of 22 missed translation
-items and 20 of 32 missed items overall. Cumulative detection therefore rises
-from 94 to 107 of 116 translation differences and from 171 to 191 of 203
-pooled differences. This analysis reuses the errors that motivated the
-extension. Its empirical coverage requires evaluation on new sources.
+\head{Matching the starting conditions}
+A deliberately displaced quantifier is visible to a coordinate test even if
+the model merely copies the error. We therefore matched the first two rounds
+on model, source, record, token budget and base variant. The 832 positions
+per starting condition yielded 20 distinct inequivalent texts from correct
+starts and 82 from injected starts. Coordinates missed 15 and two respectively.
+The constants reduced these counts to six and one. Removing exact copies
+of the injected error leaves two misses among 75 differences. The experiment
+shows how the mix of observed errors changes with the starting procedure.
+The two conditions need not produce equally difficult errors.
 
-\head{Why one role swap survives}
-The only missed item with a mixed permission set came from a scaffold.
-Write $x=(b,v,e)$. The reference and candidate reduce to
-\begin{align*}
- G &= \forall u\,\exists l\,\forall x\ [R(x,u,l)\land S(l)],\\
- A &= \forall x\,\forall l\,\exists u\ [R(x,u,l)\land S(l)].
-\end{align*}
-With $S$ true, equality between $l$ and $u$ works in either direction.
-Neither sentence can force $l$ to match an arbitrary component of $x$ on
-the other three tests. Both signatures are $0001$, and both constant tests
-fail because $S$ is false. Now set $S$ true and $R(x,u,l)$ to $l=0$.
-The source can choose zero whereas the candidate quantifies universally
-over $l$. Theorem~2 assumes the same witness role, precisely the condition
-violated here.
+\head{Beyond round trips}
+An additional 864 one-step reconstructions yielded 447 typed answers.
+Of 100 distinct inequivalent items, 11 matched every coordinate and three
+also passed the constants. One difference appears in both tasks. Across
+the union, 32 of 203 distinct inequivalent items matched every coordinate.
+Of these 32, 22 arose when the witness saw no inputs and nine when it saw
+all inputs. For example, a candidate false under every coordinate
+interpretation matches the all-zero signature regardless of its prefix.
 
-\section{Do compact records preserve the intended statement?}
-\label{sec:memory}
-\subsection{Paired estimates and uncertainty}
-A source succeeds on preservation when all six rounds receive F, and on
-injected repair when at least one of the two rounds receives F. We apply
-each definition separately to recognized scope and certified whole-statement
-equivalence. All scheduled sources enter the denominator. A zero includes
-failure to obtain a certificate, so the estimates describe the complete
-translation and checking procedure.
+\section{Prospective validation on five-input statements}
+\label{sec:prospective}
+Would the two constants still detect errors if we chose the probes before
+seeing any translations? We fixed the protocol and a new bank of 128
+statements before generation. A local digest records the design, without
+an independent registration timestamp. We crossed all 32 permission sets
+for five inputs with each of the four matrices. This increases the number
+of inputs from three or four to five while retaining the same templates.
+Each model translated each source once into English and back, starting
+from the correct statement. The return prompt supplied the public signature
+and the model's own English, with no auxiliary record or feedback. We used
+greedy BF16 decoding in batches of four on 48\,GB GPU partitions, with
+160 new tokens for English and 256 for Lean. The endpoint was the increase
+in detection among strict returns with a verified change of meaning.
 
-For $n$ source pairs let $b$ count D-only successes and $c$ E-only successes.
-The estimated difference is $(b-c)/n$. Under the null of exchangeable
-discordant directions across independent source pairs, we use the two-sided
-exact conditional test of paired proportions \citep{mcnemar}, doubling the
-smaller binomial tail through $\min(b,c)$ under $\mathrm{Bin}(b+c,1/2)$,
-capped at one. With no discordances we set $p=1$.
+\head{Reference judgments}
+The strict reader accepts a bare expression or one fenced Lean expression
+without surrounding prose. For terms in the supported grammar that Lean
+elaborated, we compared the full Boolean truth functions using reduced
+ordered binary decision diagrams. This judgment is independent of the
+probe answers. Each difference yields a separating interpretation.
+Lean checked all 303 strict verdicts and the individual probe answers
+for all seven coordinate misses. After a proof tactic timed out, we
+substituted shorter proofs and checked that the declarations and theorem
+statements were identical. These certificates establish the verdicts.
+They do not measure the original tactic's success rate.
 
-For pointwise uncertainty let $d$ be the discordance probability and $q$
-the conditional probability of a D-only success given discordance. The
-population contrast is $d(2q-1)$. We form two 97.5\% exact binomial intervals
-\citep{clopper}, for $d$ using $b+c$ of $n$ and for $q$ using $b$ of $b+c$.
-If $b+c=0$ we use $[0,1]$ for $q$. A union bound gives at least 95\%
-coverage of the two parameters jointly for this comparison. The extrema
-over the four corners give a conservative interval for the contrast.
-These reference calculations assume independent, identically distributed
-source pairs. Our curated, related statements give no sampling guarantee.
-
-\begin{figure}[ht]
+\begin{table}[htbp]
+\caption{One round trip per model and source. Among $W$ verified changes,
+$A$ match all five coordinates and $B$ match all seven probes. The gain
+is $100(A-B)/W$ percentage points. Each model attempted 128 statements.}
+\label{tab:prospective}
 \centering
-\includegraphics[width=\linewidth]{paired_effects.pdf}
-\caption{Original six-round successes at 64 tokens, compact (D) versus
-English (E). Squares show paired differences in percentage points (pp).
-Lines are pointwise 95\% reference intervals. Positive values favor D.
-The last group uses fixed transfer records and scores the whole statement.}
-\label{fig:paired}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Model & Equivalent & Changed $W$ & No verdict & $A/W$ & $B/W$ & Gain\\
+\midrule
+Qwen     &110& 2& 16& $1/2$ & $0/2$ &50.00\\
+DeepSeek & 63&52& 13& $4/52$& $2/52$& 3.85\\
+Rho      &  0& 1&127& $0/1$ & $0/1$ & 0.00\\
+InternLM & 69& 6& 53& $2/6$ & $1/6$ &16.67\\
+\midrule
+Pooled   &242&61&209& $7/61$& $3/61$& 6.56\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\head{What the constants detect}
+The 61 changes in Table~\ref{tab:prospective} span 57 sources. Coordinates
+detected 54 changes. The constants caught four more, one in each matrix
+form, bringing detection from $88.5\%$ to $95.1\%$ among verified changes.
+The seven misses came from seven different sources. Only cases already
+missed by coordinates can benefit from the constants, since the seven-test
+suite includes all five earlier tests. Thus four of seven is the recovered
+share among misses, whereas four of 61 is the incremental detection rate.
+Using equality throughout
+instead of disequality for the negative form left both miss counts unchanged.
+Six DeepSeek English responses contained the entire source after whitespace
+normalization. Five yielded equivalent returns and one had no verdict.
+Excluding them leaves all 61 changes.
+
+\head{Why seven answers can still agree}
+In DeepSeek case \texttt{v016}, the source and return share the prefix
+$\forall g\,\exists e\,\forall k,p,a,v$. Their matrices are, respectively,
+$R(e,g,k,a,p,v)$ and $R(g,e,k,p,a,v)$. Both give the word
+$\mathtt{1000001}$ in coordinate order followed by the constants.
+The first test equates the first two arguments, so interchanging them
+leaves that test unchanged. Yet if $R$ holds exactly when its first argument
+is true, the source can choose $e=1$ while the return fails at $g=0$.
+The return changes the witness's argument position, violating the fixed
+roles required by Theorem~2.
+
+\head{Coverage and sensitivity}
+All 1,024 responses were nonempty, but only 303 of 512 round trips
+($59.2\%$) received strict verdicts. Allowing prose around a single fenced
+block added 13 InternLM verdicts, including four changes. The resulting
+miss counts were $7/65$ and $3/65$. Rho reached the token limit on 107
+English and 67 Lean responses. In a separate post hoc check, reading only
+the first paragraph recovered 30 Rho expressions followed by notes.
+Lean certified 26 equivalent and four inequivalent prefixes. These
+judgments apply only to those prefixes. No source received strict verdicts
+from all four models, and DeepSeek supplied 52 of the 61 changes.
+Across all four models, 130 returns had at least one stage reach its token
+cap. Only one of these received a strict verdict, an equivalence. Among
+the 382 pairs with neither cap reached, 302 received a verdict. Reaching
+the cap is associated with missingness, but an unsupported answer also
+occurs without truncation. The pooled gain describes the observed errors on shared sources.
+It cannot support a model ranking or an estimate for unrestricted mathematics.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{probe_outcomes.pdf}
+\caption{The seven verified changes missed by the five coordinates on new
+sources. Each pair shows the source and return answers to the two constant
+tests. The bottom three pairs match despite inequivalence. Identifiers refer
+to the archived sources.}
+\label{fig:misses}
 \end{figure}
 
-\head{Multiplicity}
-We defined a retrospective family of 20 comparisons, crossing four models
-with five endpoints at 64 tokens (scope and whole preservation, scope and
-whole repair, and fixed transfer). We adjust the original scores' tests
-by the step-down procedure of \citet{holm}. The smallest raw $p$ is 0.0625.
-All adjusted values are 1. This leaves substantial uncertainty in both
-directions (Figure~\ref{fig:paired}). It does not establish equivalent
-performance.
+\head{Why scope is insufficient}
+Figure~\ref{fig:misses} separates changes the constants expose from ones they
+cannot detect. In Qwen \texttt{v052}, dropping a negation reverses the two
+constant answers. In DeepSeek \texttt{v122}, the source allows the witness
+$a$ to make a guard $S(a)$ false. The return places that guard under a
+universal quantifier and chooses a new witness in the consequent. With
+$R$ always false and $S(a)$ true exactly at $a=1$, the source can choose
+zero. The return fails at one. Setting $S$ uniformly true or false cannot
+expose this change. The supplement gives the exact return and the proof.
 
-\subsection{Budgets, controls and repair}
-At 64 tokens only DeepSeek favored D on six-round recognized scope. Rho tied,
-and Qwen and InternLM favored E. The largest whole-statement contrast was
-InternLM's one success with D and six with E. Five sources succeeded only
-with E, none only with D. The estimated difference was $-62.5$ percentage
-points with interval $[-93.4,15.6]$. Additional equivalence proofs leave
-these two counts unchanged and raise Qwen's E count from six to seven.
+\section{A secondary test of memory representations}
+\label{sec:memory}
+Could an explicit record prevent these changes? Work on context management
+suggests that the answer may depend on budget \citep{budget}. In the
+retrospective trajectories, we paired compact dependency clauses (D) with
+explicit English (E). Both list the same selected facts about permissions,
+roles and matrix. For each tokenizer, we included a fact only when it fit
+both formats under the cap, giving priority to the manipulated dependency.
+This matches information at the fact level while leaving wording and length
+free to vary. For example, \emph{$b$ independent of $h$} becomes
+\emph{the witness $b$ must be independent of $h$}.
+
+We retained the original certification policy for these paired outcomes.
+A preservation success requires six equivalent returns. A repair success
+requires an equivalent return in at least one of two rounds after injection.
+Every scheduled source enters the denominator, including unsupported responses.
+A parallel scope measure reads the binders and matrix of recognized formulas.
+It can abstain on valid Lean. At 64 tokens we also adapted four controls.
+Ordered takes a prefix of complete clauses \citep{tc}. State packs a generated
+list of constraints and hypotheses \citep{sch}. Ranked selects clauses using
+a frozen selector trained on synthetic clauses \citep{effcomp}. Frequency
+removes the most frequent English words first \citep{frequency}. These
+implement individual mechanisms from systems built for different tasks.
 
 \begin{table}[ht]
 \caption{Original six-round whole-statement successes out of eight. Entries
 with a slash give D / E counts. The last five columns use a 64-token cap.}
 \label{tab:baselines}
-\begin{center}
+\centering
 \begin{tabular}{@{}lcccccccc@{}}
 \toprule
 &\multicolumn{3}{c}{Paired records}&\multicolumn{5}{c}{Other records}\\
@@ -552,207 +641,124 @@ Rho&\pair55&\pair46&\pair46&6&6&3&6&6\\
 InternLM&\pair14&\pair16&\pair15&3&5&1&5&5\\
 \bottomrule
 \end{tabular}
-\end{center}
+
 \end{table}
 
-Two observations constrain baseline interpretation. At 64 tokens the entire
-Lean source fit in all 32 model--source pairs. Ordered, Ranked and Frequency
-each produced byte-identical records to E on the same 22 of 32 pairs. Thus
-many comparisons exercised the same input. The median compact record used
-38--39 tokens across tokenizers, versus 50--52.5 for E. Among the four
-sources used for robustness, changing presentation order gave D / E counts
-of \pair11 for Qwen, \pair40 for DeepSeek, \pair31 for Rho and \pair10 for
-InternLM. Under renaming they were \pair23, \pair20, \pair20 and \pair02.
-Under a rephrased prompt they were \pair01, \pair31, \pair22 and \pair10.
-These small subsets show the dependence of apparent rankings on presentation.
+\head{Paired interpretation}
+At 64 tokens D used a median of 38--39 tokens across tokenizers and E used
+50--52.5. Only DeepSeek had more successes with D in Table~\ref{tab:baselines}.
+The literal Lean control fit all 32 references. Ordered, Ranked and Frequency
+each gave exactly the E record on the same 22 of 32 model--source pairs.
+These overlaps limit what a baseline comparison can establish.
+The largest contrast was InternLM, with five E-only successes and none
+unique to D. Under exchangeable independent discordant pairs, a two-sided
+exact paired test \citep{mcnemar} gives $p=0.0625$. For the retrospective
+family of 20 contrasts (four models by scope and whole preservation, scope
+and whole repair, and fixed transfer), all Holm-adjusted values equal one
+\citep{holm}. Related, curated sources limit this sampling interpretation.
+The absence of a reliable advantage leaves open meaningful effects in either
+direction.
 
-\head{Injected repair}
-Across eight matched starts at 64 tokens, original whole-statement repairs
-were \pair00 for Qwen, \pair01 for DeepSeek, \pair00 for Rho and \pair10
-for InternLM. Recognized scope repairs had the same counts except for
-InternLM, which had \pair00. An additional proof verified a function-valued
-InternLM answer by choosing a witness for each input. Both formats then
-repaired the same single source. Even zero discordances in eight pairs
-give an interval of approximately $[-42.2,42.2]$ percentage points.
+\head{Uncertainty from eight pairs}
+If $d$ is the probability of discordance and $q$ the probability that D
+alone succeeds given discordance, the contrast is $d(2q-1)$. We took
+97.5\% exact binomial intervals \citep{clopper} for $d$ and $q$ separately,
+using $[0,1]$ for $q$ when no pairs disagree. A union bound and evaluation
+at the four corners give a conservative 95\% interval under independent,
+identically distributed pairs. For InternLM the difference of $-62.5$
+percentage points has interval $[-93.4,15.6]$. Even this largest contrast
+is compatible with a small advantage for D under that model.
 
-\head{What a repair score can establish}
-If $N$ equiprobable targets share \emph{all} other visible information,
-a record with $C$ possible values permits success in at most
-$\min(1,KC/N)$ of cases on average for a decoder with $K$ guesses and no
-target-specific feedback. Indeed, fix its independent random tape. Each
-message $a$ induces a list $G(a)$ of at most $K$ classes. For encoder
-probabilities $p(a\mid i)$, success is
-$N^{-1}\sum_a\sum_{i\in G(a)}p(a\mid i)\le KC/N$. Average over tapes.
-Our corrupted statements differ across sources. Consequently this bound
-does not give a numerical ceiling for the experiment or explain the low
-repair scores.
+\head{Repair and response format}
+At 64 tokens, Qwen and Rho repaired no source under either record.
+DeepSeek repaired one with E and InternLM one with D. An uncapped control
+supplied the complete source alongside a shuffled binder inventory.
+InternLM's original score of zero out of twelve rose to ten when a reader
+accepted one fenced block surrounded by prose. With only the compact
+record and scaffold, zero verified under this reader and eight were provably
+different. All 1,887 distinct archived InternLM prompts matched the pinned
+chat builder's token IDs under the same instruction. The evidence shows
+format sensitivity and residual errors. It cannot isolate an architectural
+cause.
 
-\subsection{Transfer beyond the Boolean family}
-With fixed records, all four models had more original whole-statement
-successes under D than E (Figure~\ref{fig:paired}). However, two of twelve
-compact records contained the entire target Lean expression. For instance,
-one gave $\forall x:\mathbb Z,\ r(x,x)$ verbatim while E described reflexivity.
-Both arms also saw the same initial working claim. Dropping both sources
-from both arms leaves \pair51 for Qwen, \pair62 for DeepSeek, \pair33 for
-Rho and \pair10 for InternLM. The first two have four D-only wins and no
-E-only wins each ($p=0.125$). In five rolling-record cases, scores were
-\pair40, \pair10, \pair00 and \pair10 respectively. They share sources
-with the fixed-record comparison.
-
-In an overlapping larger evaluation, Qwen scored \pair{20}3 and InternLM
-\pair85 on 33 fixed sources. Removing six verbatim targets leaves
-\pair{14}1 and \pair34 on 27 sources. For Qwen the 13 discordances all
-favor D, a difference of 48.1 percentage points with pointwise interval
-$[11.3,70.4]$ and unadjusted $p=0.000244$. A conservative Holm sensitivity
-analysis across all 504 reported contrasts, including different scoring
-rules on overlapping data, gives $p=0.123$ for this subset. The full
-33-source Qwen comparison survives that adjustment ($p=0.0077$) but includes
-verbatim targets. The lexical overlap and different source composition
-limit any inference about witness dependencies.
-
-\section{Response format and reconstruction}
-\label{sec:intern}
-How much does a complete statement help when a model must reconstruct
-Lean from a list of typed binders? Table~\ref{tab:copy} compares three
-sources of information. The complete reference let DeepSeek and Rho
-recover 11 of 12 statements each. Adding a conflicting statement reduced
-their counts to three and one. Qwen recovered six in both conditions.
-Record-only reconstruction without a scaffold had zero successes with D
-or E for every model under the original response rule.
-
-\begin{table}[ht]
-\caption{Certified reconstructions out of twelve with a binder scaffold
-under the original rule. Copy supplies the full source. D and E supply a
-record. For D and E the left count uses the intact record and the right
-count removes the selected permission.}
-\label{tab:copy}
-\begin{center}
-\begin{tabular}{@{}lcccccc@{}}
-\toprule
-&\multicolumn{3}{c}{No competing statement}&\multicolumn{3}{c}{Conflicting statement}\\
-\cmidrule(lr){2-4}\cmidrule(l){5-7}
-Model&Copy&D&E&Copy&D&E\\
-\midrule
-Qwen &6&\pair20&\pair11&6&\pair10&\pair00\\
-DeepSeek &11&\pair00&\pair11&3&\pair00&\pair00\\
-Rho &11&\pair00&\pair11&1&\pair00&\pair00\\
-InternLM &0&\pair00&\pair00&0&\pair00&\pair00\\
-\bottomrule
-\end{tabular}
-\end{center}
-\end{table}
-
-InternLM scored zero even when given the full source. We checked whether
-its answers contained usable Lean. In a secondary analysis we admitted
-one complete Lean or unlabeled code block inside an otherwise unsupported
-response with surrounding prose. Multiple blocks were ineligible. We used
-the same syntax restrictions and verifier, without selecting candidates by
-reference agreement. Later rounds retained their archived inputs.
-
-\begin{table}[ht]
-\caption{InternLM on the same 1,468 scheduled checkpoints across all tasks.
-The two retrospective changes act on disjoint sets of responses.}
-\label{tab:intern}
-\begin{center}
-\begin{tabular}{@{}lrrrr@{}}
-\toprule
-Reading and proof policy & Equivalent & Different & Unresolved & Invalid\\
-\midrule
-Original &381&97&960&30\\
-Additional proofs only &397&108&933&30\\
-Single block only &591&251&568&58\\
-Both changes &607&262&541&58\\
-\bottomrule
-\end{tabular}
-\end{center}
-\end{table}
-
-With the single-block rule, 10 of 12 complete-reference scaffold answers
-verified. In the corresponding compact-record condition zero verified and
-eight were provably different. E improved from zero to one. Qwen was the
-only model whose count fell when we deleted the selected permission
-from D. The low base rates leave little evidence about the causal
-contribution of that permission.
-
-For the source in Eq.~\eqref{eq:h00}, InternLM furnished $T_0$ inside a block
-surrounded by prose on the first compact natural round. Lean inferred the
-omitted types. In the first English-record round starting from $T_1$, the
-model returned a well-typed $T_1$, retaining the incorrect permission.
-Format recovery addresses only the first case. Under the secondary reader,
-InternLM's fixed transfer counts also change, from \pair21 to \pair33.
-
-\head{Implementation audit}
-We retokenized archived prompts with the study tokenizer and compared
-the input IDs with those from the pinned InternLM chat builder under the
-same system instruction. All 1,887 distinct prompts in the larger run agreed. We replayed
-5,802 request links and 2,984 checkpoint memories. The four-model subset
-reuses 864 calls. Of its 1,468 final Lean responses, 330 reached the output
-limit without a stop and all were initially unresolved. Another 630
-unresolved responses stopped normally. The archive lacks original generated
-token IDs and logits. This evidence identifies an interaction with the
-response rule and confirms residual mathematical errors. It cannot isolate
-a causal effect of architecture, training or response length.
+\head{Transfer and copying}
+On twelve statements adapted from Mathlib, two compact records contained
+the entire target. Removing these two sources from both arms left six-round
+D/E counts of \pair51 for Qwen, \pair62 for DeepSeek, \pair33 for Rho and
+\pair10 for InternLM. Also removing full body copies left eight pairs and
+counts of \pair41, \pair41, \pair12 and \pair10 respectively. The direction
+changes for Rho. Only five of the twelve sources contained an explicit
+existential. These descriptive contrasts concern certification of whole
+statements. The overlapping expanded samples, rolling records and all
+exclusion rules appear in the supplement.
 
 \section{Discussion and limitations}
-A permission is information available at the moment of choosing a witness.
-An inequality restricts the value chosen. The ten added constraints
-in Table~\ref{tab:taxonomy} show why a translator needs to keep these concepts
-separate. Conversely, a scope parser may reject equivalent syntax. For
-evaluation, we recommend recording a role-specific counterexample whenever
-one exists, using the constant interpretations as additional checks and
-reserving a claim of full preservation for a certificate covering the
-entire proposition.
+\head{What a verifier can conclude}
+A failed probe supplies a concrete interpretation on which the source
+and return differ. Agreement supports a claim of equivalence only after
+checking membership in a family for which the probes are complete.
+In particular, the four reference forms fix the argument roles. A model
+can change a role while preserving every recorded bit. When the family
+assumption is unavailable, we recommend reporting the counterexample if
+one is found and seeking a separate certificate before declaring success.
 
-\head{Why the starting condition matters}
-An evaluation dominated by injected errors can make coordinate checks
-appear nearly complete. In the correct-start runs, these checks missed
-121 of 141 inequivalent typed checkpoints. In the injected runs they
-missed only 4 of 426. Repeated translations amplify the difference, but
-it persists when counting distinct items once. For example, all six
-distinct Qwen errors from a correct start matched the coordinates,
-as did both Rho errors. A benchmark that tests only the deliberate
-movement of a quantifier would miss this failure mode.
+\head{The third remaining counterexample}
+The other seven-test miss, InternLM \texttt{v032}, illustrates a failure
+at the boundary $D=\varnothing$. Both statements begin with $\exists q$
+followed by five universal binders and negate the relation. The source
+puts $q$ last in $R$, the return first. All five coordinate answers are
+zero, and both constant pairs are $10$. If $R$ holds exactly when its
+last argument is true, the source chooses $q=0$ and succeeds. The return
+must allow the last argument to take the value one. Even an unchanged
+quantifier prefix and polarity can conceal this error.
 
-\head{What a record should preserve}
-The three omitted negations illustrate a limitation of recording only
-the dependency set. The same witness can be permitted to use the same
-inputs whether a relation is required or forbidden. A record that will
-support checking should identify the witness argument, its permitted inputs
-and the logical operations applied to the predicates. The paired comparison
-holds the selected facts fixed and varies their expression. At 64 tokens
-the compact record has a lower median length for each model, but the
-experiment does not establish which wording preserves meaning more reliably.
+\head{Query cost and runtime}
+One bit may summarize a large relation and a costly computation.
+On 214 archived typed round-trip items, three single-threaded CPU replays
+gave median times of 42.49 seconds for existing whole proofs, 76.95 for
+all coordinates and 114.38 for stopping at the first mismatch and replaying
+a whole proof otherwise. These timings exclude proof search and use a
+shared host. The advantage of a coordinate witness here is that it identifies
+a particular input involved in a discrepancy. We have no evidence of a
+runtime saving.
 
-\head{Limits of the evidence}
-First, the Boolean tasks have one witness, short
-prefixes and a small set of source templates. Reuse of deterministic outputs
-and spelling variants can amplify individual items. The comparisons concern
-the tested records and models. Second, the diagnosis conditions on a typed
-answer. For translation, 1,760 of 4,192 checkpoints lacked one under the
-original interface. This selection differs across models and restricts the
-interpretation of conditional error rates. Third, the taxonomy, supplemental
-proofs, added probes, response extraction and literal-target exclusions are
-retrospective. New sources with multiple witnesses, controlled predicate
-roles and no literal targets would test generalization. A prospective reader
-change would also require regenerating subsequent rounds.
+\head{Limits of inference}
+The new bank exhausts the 128 design labels at five inputs. It samples
+neither unrestricted mathematics nor arbitrary Lean syntax. Witness position
+and form vary together, and pretraining overlap is unknown. One clean round
+trip per model and source tests a change in arity within familiar templates.
+It cannot validate repeated repair or multiple-witness behavior. The original
+eight sources support much less variation than their 4,192 checkpoints
+suggest. In both studies, a response without a verdict may conceal either
+outcome. Conditioning on the supported fragment changes the population of
+errors, especially for Rho. We therefore report coverage and refrain from
+generalizing the pooled detection rate to all scheduled translations.
+
+\head{How the two studies relate}
+The archived six of eleven and the prospective four of seven count
+rescued misses under different units of analysis. The former groups
+meanings within source and variant across repeated conditions. The latter
+counts a single attempt for each model and source. Both studies contain
+changes that only the constants detect, and both contain changes that
+survive every test. The small denominators make the proportions poor
+predictors of how much the constants will help on a new task.
 
 \head{Reproducibility}
-The accompanying material includes the source-paired outcomes, model-wise
-tables, item-level coding, certificate identifiers, Lean files and CPU
-analysis scripts. The paired comparisons reuse archived generations.
-No supplementary proof or response rule changes the original labels.
+The supplement provides the source banks, prompts, revisions, raw responses,
+case-level tables and Lean files. A local digest binds the new records to
+their generating protocol. The primary reader and the exact comparison
+are separate from the proof tactics. Supplementary proof work and alternate
+readers do not alter the generated trajectories.
 
 \section{Conclusion}
-For a Boolean witness with known argument roles, $m$ coordinate queries
-recover the permitted inputs and two constant queries distinguish four
-matrix forms. Unrestricted translation exposes the limit of this guarantee.
-Of 116 distinct inequivalent round-trip items, 22 matched every coordinate.
-The two constants detected 13 of these, leaving nine. The distinction
-between a permission test and a proof of equivalence is therefore both
-formal and observable in translation. A failed probe supplies a concrete
-counterexample. A passing result warrants an equivalence claim only within
-the family for which the tests are complete.
-
+Identification and verification have different query costs, even for a
+single Boolean witness. With several witnesses, the allowed form of a query
+can change the optimum from two to a quantity growing with the number of
+witnesses. For generated propositions, the crucial question is whether
+the formula still belongs to the family the tests identify. On new
+five-input statements, two constant interpretations detected four of seven
+changes that passed every coordinate. The three remaining counterexamples
+show exactly where a verifier must look beyond the permission set.
 
 \clearpage
 \bibliography{references}

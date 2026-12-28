@@ -1,8 +1,35 @@
 # Quantifier Dependency Preservation and Semantic Equivalence in Lean–English Round-Trip Translation
 
-[Read the paper](paper/paper.pdf) · [Explore the counterexamples](https://smfatima3.github.io/Quantifier-Dependency-Preservation/) · [Check the proofs](analysis/extension/) · [Download the data](analysis/data/) · [Edit the LaTeX](paper/main.tex)
+[Read the paper](paper/paper.pdf) · [Explore the counterexamples](https://smfatima3.github.io/Quantifier-Dependency-Preservation/) · [Check the proofs](research/lean/) · [Download the data](validation/) · [Edit the LaTeX](paper/main.tex)
 
 Can a translation preserve which inputs a witness may use and still change the statement? This repository contains the Lean proofs, four-model experiment, archived responses and CPU analyses used to answer that question.
+
+## What the tests can guarantee
+
+For a known positive-form reference, deciding whether one witness has exactly the specified permissions takes at most two binary queries. With multiple witnesses the allowed tests matter. For an off-diagonal permission matrix on *n* witnesses and *n* inputs, the specified parity-and-rectangle scheme needs *n* + 1 queries while two unrestricted queries suffice. See the [Lean proofs](research/lean/) and [CPU analyses](research/CPU_REPORT.md).
+
+## Validation on 128 new statements
+
+Four models each translated the same 128 five-input statements from Lean to English and back once. **Of 61 certified changes, five coordinate tests missed seven. Two additional constant tests caught four of those seven.** The [interactive cases](https://smfatima3.github.io/Quantifier-Dependency-Preservation/#example) show all seven answers and their Lean counterexamples.
+
+| Model | Equivalent | Changed | No verdict | Missed by five | Missed by seven |
+|---|---:|---:|---:|---:|---:|
+| Qwen | 110 | 2 | 16 | 1 | 0 |
+| DeepSeek | 63 | 52 | 13 | 4 | 2 |
+| Rho | 0 | 1 | 127 | 0 | 0 |
+| InternLM | 69 | 6 | 53 | 2 | 1 |
+| **Total** | **242** | **61** | **209** | **7** | **3** |
+
+The strict reader reached a verdict on 303 of 512 returns. Only one Rho response received a strict verdict. The gain of 6.56 percentage points describes the observed changes. It cannot establish a model ranking.
+
+[Read the new analysis](validation/QDP128_Results.md) · [Results CSV](validation/QDP128_Primary.csv) · [Download all validation records and proofs](validation/QDP128_Results_and_Evidence.zip) · [LaTeX package](paper/MathAI_2027_Anonymous_LaTeX.zip) · [Anonymous supplement](paper/MathAI_2027_Supplement.zip)
+
+To check the published numbers across both studies, run the following in a full checkout with Python 3.11 or newer. See the [CPU guide](research/) and [validation guide](validation/) to replay the Lean proofs.
+
+~~~sh
+python -B check_paper_counts.py
+python -B research/lean/check.py
+~~~
 
 ## A small example
 
@@ -19,7 +46,7 @@ Now keep the first prefix and change the body to its negation. Under the equalit
 
 For one Boolean witness and *m* inputs, *m* binary queries identify any permitted input set when the matrix is fixed. With fixed argument roles and four possible matrix forms, *m* + 2 queries suffice and are optimal in the worst case. The [matrix proof](analysis/extension/Matrix.lean) formalizes the identification and equivalence results. The paper gives the counting argument.
 
-## What the models produced
+## Original archive of repeated translations
 
 We used Qwen2.5-Coder-7B-Instruct, DeepSeek-Math-7B-Instruct, Rho-Math-7B-v0.1 and InternLM2-Math-Plus-7B. The Boolean round trips used eight matched source statements. Single-step reconstruction used twelve. The full matched study also includes transfer, giving 5,872 scheduled checkpoints across the four models.
 
@@ -31,9 +58,11 @@ We used Qwen2.5-Coder-7B-Instruct, DeepSeek-Math-7B-Instruct, Rho-Math-7B-v0.1 a
 
 Each distinct item is a source, variant and cleaned candidate. Overlap across tasks and models is removed when pooling. The extra tests were applied retrospectively. They have a completeness guarantee only within the fixed-role family in the paper.
 
+Grouping equivalent rewrites within each source and variant leaves 37 inequivalent round-trip meanings. Coordinates missed 11 and the constants caught six. These are retrospective results on repeated outputs.
+
 The coordinate tests missed 20 of 34 distinct differences after correct starts and 2 of 82 after injected errors. Compact dependency records showed no consistent advantage over information-matched English. The [20 main paired comparisons](analysis/statistics/results/main20.csv) all have Holm-adjusted p-values above 0.05. The small samples leave wide intervals.
 
-## Reproduce from the archived outputs
+## Reproduce the original archive
 
 Run from the repository root with **Python 3.11 or newer**. The first command uses only the standard library.
 
@@ -72,10 +101,11 @@ Open [docs/index.html](docs/index.html) locally in a browser or visit the [inter
 python build_site.py
 ~~~
 
-The optional figure generator uses ReportLab 5.0.0. Running it writes the two vector figures to the analysis/paper directory.
+The current figure is generated by the first command with ReportLab. The second command regenerates the two historical vector figures in analysis/paper.
 
 ~~~sh
-python analysis/figures.py
+python -B validation/draw_probes.py
+python -B analysis/figures.py
 ~~~
 
 ## License
