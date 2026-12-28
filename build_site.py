@@ -119,6 +119,21 @@ with zipfile.ZipFile(bundle) as z:
         case['english'] = json.loads(checked('run/calls/' + r['model'] + '/' + r['id'] + '-english.json'))['data']['answer']
         cases.append(case)
     assert {x['id'] for x in cases} == {'v052','v122','v095','v009','v016','v120','v032'}
+    follow = base / 'validation' / 'followup'
+    def follow_rows(name):
+        with (follow / name).open(encoding='utf-8', newline='') as f:
+            return list(csv.DictReader(f))
+    uniform = {(x['model'], x['id']): x for x in follow_rows('uniform_pairs.csv')}
+    grid = follow_rows('literal_cases.csv')
+    assert len(uniform) == 7 and len(grid) == 168
+    for case in cases:
+        key = (case['model'], case['id'])
+        tests = [x for x in grid if (x['model'], x['id']) == key]
+        assert len({(x['argument'], x['guard']) for x in tests}) == 24
+        assert int(uniform[key]['constants']) == (case['target'] != case['observed'])
+        case['pairProbability'] = float(uniform[key]['pair_decimal'])
+        case['projectionCount'] = sum(int(x['detected']) for x in tests)
+    assert sum(x['projectionCount'] for x in cases) == 75
     payload = json.dumps({'cases':cases}, ensure_ascii=False, indent=1)
     write_if_changed(site/'validation.js', ('const validation = ' + payload + ';\n').encode())
     print('Verified',len(outcomes),'validation outcomes and exported',len(cases),'probe proofs.')

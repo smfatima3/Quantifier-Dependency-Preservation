@@ -1,0 +1,35 @@
+{
+  "archive_sha256": "7f31d0000ecbb9f5d16bf3a595022c4bcbb6fb7f27e81610c39842240de94152",
+  "certified": 303,
+  "changed": 61,
+  "commute": {
+    "inside": 226,
+    "matrix": 11,
+    "other_domain": 2,
+    "prefix": 45,
+    "witness_slot": 19
+  },
+  "constant_minus_uniform_pp": 2.1516393528495734,
+  "constants_added": 4,
+  "coordinates": 54,
+  "projection_histogram": {
+    "1": 2,
+    "2": 5,
+    "3": 7,
+    "4": 8,
+    "5": 2
+  },
+  "projection_mean_extra": 3.125,
+  "representable": 253,
+  "screen": {
+    "inside": 225,
+    "matrix": 12,
+    "other_domain": 2,
+    "prefix": 45,
+    "witness_slot": 19
+  },
+  "total_with_constants": 58,
+  "uniform_expected_extra": 2.6874999947617604,
+  "uniform_expected_extra_exact": "14632141749080664514331480463384841719979/5444517870735015415413993718908291383296",
+  "uniform_total_percent": 92.93032786026518
+}

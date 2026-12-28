@@ -13,7 +13,9 @@ const validation = {
    "R": "0000000000000000000000000000000000000000000000000000000000000000",
    "S": "",
    "file": "qwen_v052.lean",
-   "english": "For all boolean values \\( x \\), \\( k \\), and \\( v \\), there exists a boolean value \\( v \\) such that for all boolean values \\( t \\), \\( j \\), and \\( d \\), the statement \\( R(k, d, x, t, j, v) \\) is false."
+   "english": "For all boolean values \\( x \\), \\( k \\), and \\( v \\), there exists a boolean value \\( v \\) such that for all boolean values \\( t \\), \\( j \\), and \\( d \\), the statement \\( R(k, d, x, t, j, v) \\) is false.",
+   "pairProbability": 1.4785086430542e-08,
+   "projectionCount": 0
   },
   {
    "id": "v122",
@@ -28,7 +30,9 @@ const validation = {
    "R": "0000000000000000000000000000000000000000000000000000000000000000",
    "S": "01",
    "file": "deepseek_v122.lean",
-   "english": "For all values of d, q, l, and a, if S holds for a, then there exists a value of a such that for all values of p and x, R q l x d p a holds."
+   "english": "For all values of d, q, l, and a, if S holds for a, then there exists a value of a such that for all values of p and x, R q l x d p a holds.",
+   "pairProbability": 0.74999997688234,
+   "projectionCount": 10
   },
   {
    "id": "v095",
@@ -43,7 +47,9 @@ const validation = {
    "R": "0000000000000000000000000000000000000000000000000000000000000000",
    "S": "00",
    "file": "deepseek_v095.lean",
-   "english": "For all boolean values b, j, z, g, x, and e, if R holds for j, b, x, g, z, and e, and S holds for e, then there exists a boolean value e such that R holds for j, b, x, g, z, and e, and S holds for e."
+   "english": "For all boolean values b, j, z, g, x, and e, if R holds for j, b, x, g, z, and e, and S holds for e, then there exists a boolean value e such that R holds for j, b, x, g, z, and e, and S holds for e.",
+   "pairProbability": 0.99999999936933,
+   "projectionCount": 23
   },
   {
    "id": "v009",
@@ -58,7 +64,9 @@ const validation = {
    "R": "0000000000000000000000000000000000000000000000000000000000000000",
    "S": "",
    "file": "deepseek_v009.lean",
-   "english": "For all boolean values b, k, q, p, v, and f, if R holds for q, f, k, v, p, and b, then there exists a boolean value q such that for all boolean values p, v, and f, R holds for q, f, k, v, p, and b."
+   "english": "For all boolean values b, k, q, p, v, and f, if R holds for q, f, k, v, p, and b, then there exists a boolean value q such that for all boolean values p, v, and f, R holds for q, f, k, v, p, and b.",
+   "pairProbability": 5.8037352592228e-11,
+   "projectionCount": 8
   },
   {
    "id": "v016",
@@ -73,7 +81,9 @@ const validation = {
    "R": "0000000000000000111111111111111100000000000000001111111111111111",
    "S": "",
    "file": "deepseek_v016.lean",
-   "english": "For all boolean values g, there exists a boolean value e such that for all boolean values k, p, a, and v, the proposition R holds."
+   "english": "For all boolean values g, there exists a boolean value e such that for all boolean values k, p, a, and v, the proposition R holds.",
+   "pairProbability": 1.8625883053785e-09,
+   "projectionCount": 8
   },
   {
    "id": "v120",
@@ -88,7 +98,9 @@ const validation = {
    "R": "0000000000000000000000000000000000000000000000000000000000000000",
    "S": "00",
    "file": "internlm_v120.lean",
-   "english": "For any two booleans g and p, there exists a boolean v such that for any two booleans h and u, and for any two booleans q, the statement S v holds true, and the relation R p g u h q v is satisfied."
+   "english": "For any two booleans g and p, there exists a boolean v such that for any two booleans h and u, and for any two booleans q, the statement S v holds true, and the relation R p g u h q v is satisfied.",
+   "pairProbability": 0.93749999994179,
+   "projectionCount": 18
   },
   {
    "id": "v032",
@@ -103,7 +115,9 @@ const validation = {
    "R": "0000000000000000000000000000000100000000000000000000000000000001",
    "S": "",
    "file": "internlm_v032.lean",
-   "english": "There exists a value q such that for all values v, n, c, k, and y, the relation R is not true."
+   "english": "There exists a value q such that for all values v, n, c, k, and y, the relation R is not true.",
+   "pairProbability": 1.8625883053785e-09,
+   "projectionCount": 8
   }
  ]
 };

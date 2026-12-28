@@ -22,12 +22,19 @@ Four models each translated the same 128 five-input statements from Lean to Engl
 
 The strict reader reached a verdict on 303 of 512 returns. Only one Rho response received a strict verdict. The gain of 6.56 percentage points describes the observed changes. It cannot establish a model ranking.
 
+### Two follow-up analyses on the same returns
+
+The strict fixed-role grammar of Theorem 2 covered **225 of 303** certified returns. Coordinates caught all six changes in that group. Among the other 78 returns, 55 changed meaning. Seven passed the five coordinates, and three also passed the constants. The 209 unresolved attempts remain unclassified.
+
+For the same two extra queries, the constants caught **4 of 7** misses. Two uniform random truth tables would catch **2.69 in expectation**. Across 24 pairs that test one argument and its complement, the mean was 3.125, with two pairs catching five. Those two pairs found all three misses left by the constants but lost two other cases. Both analyses are retrospective. [Read the methods and inspect the cases](validation/followup/README.md).
+
 [Read the new analysis](validation/QDP128_Results.md) · [Results CSV](validation/QDP128_Primary.csv) · [Download all validation records and proofs](validation/QDP128_Results_and_Evidence.zip) · [LaTeX package](paper/MathAI_2027_Anonymous_LaTeX.zip) · [Anonymous supplement](paper/MathAI_2027_Supplement.zip)
 
 To check the published numbers across both studies, run the following in a full checkout with Python 3.11 or newer. See the [CPU guide](research/) and [validation guide](validation/) to replay the Lean proofs.
 
 ~~~sh
 python -B check_paper_counts.py
+python -B validation/followup.py
 python -B research/lean/check.py
 ~~~
 

@@ -1,5 +1,7 @@
 # Validation on five-input statements
 
+The [two retrospective analyses](followup/README.md) check how often the fixed-role grammar applies and compare pairs of extra queries. Run `python -B validation/followup.py` at the root of a full checkout or the extracted anonymous supplement. Leave the original evidence ZIP intact for this command.
+
 Read [the results](QDP128_Results.md) and [primary table](QDP128_Primary.csv). Download **QDP128_Results_and_Evidence.zip** to reproduce the completed study. Extract it into an empty directory. With Python 3.11 or newer and Lean 4.19.0 on PATH, run these commands inside the extracted directory.
 
 ~~~sh

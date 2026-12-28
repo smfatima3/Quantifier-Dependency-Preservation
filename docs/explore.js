@@ -127,6 +127,11 @@ function choose(id) {
   put('original',r.gold);
   put('returned',r.candidate);
   put('translation',r.english);
+  const p = r.pairProbability;
+  const chance = p < 0.0001 ? 'less than 0.01%' : p > 0.9999 ? 'over 99.99%' : (100*p).toFixed(2)+'%';
+  put('extra-tests','Two uniform random truth tables have '+chance+
+      ' probability of exposing this change. Of the 24 pairs that test an argument and its complement, '+
+      r.projectionCount+' caught it.');
   wordLine('before','Source',r.target,r.target);
   wordLine('after','Return',r.observed,r.target);
   const same = r.target===r.observed;

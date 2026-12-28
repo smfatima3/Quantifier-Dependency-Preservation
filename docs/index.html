@@ -72,6 +72,25 @@
 <a href="https://github.com/smfatima3/Quantifier-Dependency-Preservation/raw/refs/heads/main/validation/QDP128_Primary.csv">Results CSV ↓</a>
 <a href="https://github.com/smfatima3/Quantifier-Dependency-Preservation/raw/refs/heads/main/validation/QDP128_Results_and_Evidence.zip">Evidence and proofs ↓</a>
 </div>
+<div id="followup">
+<div class="eyebrow">Follow-up &nbsp; / &nbsp; Same 303 verified returns</div>
+<h2>Where did the tests miss a change?</h2>
+<div class="followup-grid">
+<article><h3>Inside the theorem’s scope</h3>
+<p><strong>225 of 303</strong> returns kept the required binder roles and fit the four allowed forms. The five coordinate tests caught all six changes in this group.</p>
+<p>Of the 78 outside that grammar, 23 were equivalent and 55 changed meaning. Seven changes passed all five tests. Three also passed the constants.</p></article>
+<article><h3>Two more tests</h3>
+<p>We kept the five coordinates and compared how often two extra tests exposed the seven remaining changes.</p>
+<dl class="query-results">
+<div><dt>Two constants</dt><dd>4 caught</dd></div>
+<div><dt>Two random truth tables</dt><dd>2.69 expected</dd></div>
+<div><dt>24 pairs testing an argument and its complement</dt><dd>3.125 mean</dd></div>
+</dl></article>
+</div>
+<p class="note"><strong>Different tests caught different errors.</strong> Two of the 24 pairs caught five changes. Both found all three that the constants missed, but missed two others. We designed both analyses after seeing the seven cases. The 209 returns without a verdict are excluded.</p>
+<div class="links"><a href="#example">Explore the seven cases ↓</a>
+<a href="https://github.com/smfatima3/Quantifier-Dependency-Preservation/tree/main/validation/followup">Methods and case tables ↗</a></div>
+</div>
 </div></section>
 <section class="wrap inner" id="example">
 <div class="split"><div><div class="eyebrow">02 &nbsp; / &nbsp; Seven counterexamples</div>
@@ -88,6 +107,7 @@
 </div>
 <div><h4 id="outcome"></h4><p id="separation"></p><p class="truth" id="truth"></p></div>
 </div>
+<p id="extra-tests"></p>
 <details><summary>Intermediate English from the model</summary><pre id="translation"></pre></details>
 <a id="certificate" download>Download the Lean proof ↓</a>
 </article>
@@ -153,6 +173,7 @@
 <div><div class="commands"><span>Inside the extracted validation archive</span><code>python -B verify.py</code>
 <code>python -B verify.py --lean</code>
 <span>From the repository root</span><code>python -B check_paper_counts.py</code>
+<code>python -B validation/followup.py</code>
 <code>python -B research/lean/check.py</code>
 <code>python analysis/reproduce.py</code></div>
 <a href="https://github.com/smfatima3/Quantifier-Dependency-Preservation/tree/main/analysis">Original reproduction guide ↗</a></div></div></div></section>

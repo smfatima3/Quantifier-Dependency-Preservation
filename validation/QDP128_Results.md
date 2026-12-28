@@ -57,6 +57,14 @@ All 1,024 requests produced nonempty answers. Each model returned 128 English re
 - **Exploratory Rho check.** After inspection, we tried reading only the first paragraph before a blank line on ungraded outputs, separately from the fenced-block check. This produced 30 additional Rho verdicts, comprising 26 equivalent and four changed. Each of the 30 had an appended note. All 30 prefixes have separate Lean certificates. Rho then has 31/128 verdicts, with five changes. One passes the coordinates and the constants catch it. The other models gain no verdicts under this rule. The check certifies the parsed prefix only. It does not repair or validate the entire answer.
 - **InternLM.** The pinned model and tokenizer used Transformers 4.48.3 and the model’s end-of-turn token. That token ended 251 of 256 requests. The other five reached the cap. A total of 53 Lean responses have no strict verdict. For example, v008 contains a type placeholder, and v013 gives a function where the relation requires a Boolean. The study does not identify an architectural cause.
 
+## Follow-up analyses on the frozen returns
+
+We classified Lean syntax after collecting the results. The strict fixed-role grammar admitted 225 of 303 certified returns. Coordinates caught all six changes in that group. Of the other 78 returns, 23 were equivalent and 55 changed meaning. The five coordinates missed seven of these changes, and three also passed the two constants. The 209 returns without a verdict are outside this analysis.
+
+We then kept the five coordinates and compared ways to spend two additional queries on the seven misses. The constants caught four. Two independent uniform truth tables would catch 2.69 in expectation. Among 24 pairs testing an argument and its complement under a fixed guard, 14 caught fewer than four, eight caught four and two caught five. Both leading pairs found v016, v032 and v122 but missed v009 and v052. Selecting a pair on these seven cases would give an optimistic estimate of its performance on new cases.
+
+See the [post hoc analysis and reproducible tables](followup/README.md). Neither comparison changes the original protocol or verdicts.
+
 ## Verification and reproducibility
 
 Hugging Face ZeroGPU reported an NVIDIA RTX PRO 6000 Blackwell Server Edition, MIG 2g.48gb, for every saved request. We used greedy BF16 inference in batches of four. We verified the model and protocol identifiers, checkpoint hashes, fixed prompt checks, archive checksums, and the link from each return to its English parent. All 128 sources elaborated in Lean 4.19.0. Both probe conventions reproduced every one of the 896 expected source answers.

@@ -11,6 +11,7 @@ import json
 import math
 import re
 from collections import Counter, defaultdict
+from fractions import Fraction
 from itertools import combinations
 from pathlib import Path
 from statistics import median
@@ -276,9 +277,70 @@ def validation(bank):
         check("Rho extra certified prefixes", sum(int(r["certificate_new"]) for r in rho), 30)
 
 
+def followup():
+    """Check the published splits and count separating tables without BDDs."""
+    base = ROOT / "validation" / "followup"
+    data = rows(base / "family_cases.csv")
+    summary = json.loads((base / "summary.json").read_bytes())
+    with ZipFile(BUNDLE) as z:
+        certified = {(x["model"], x["id"]): x for x in rows(z.read("run/analysis/cases.csv"))
+                     if x["reader"] == "strict" and x["label"] in ("equivalent", "different")}
+    check("certified cases", (len(data), len(certified)), (303, 303))
+    check("case keys", {(x["model"], x["id"]) for x in data}, set(certified))
+    for x in data:
+        original = certified[x["model"], x["id"]]
+        for field in ("label", "target", "observed"):
+            check(x["id"] + " " + field, x[field], original[field])
+        # The archive stores agreement even on equivalents. Only a change can be missed.
+        for field in ("miss5", "miss7"):
+            check(x["id"] + " " + field, x[field], original[field] if x["label"] == "different" else "0")
+    def totals(group):
+        return (len(group), sum(x["label"] == "different" for x in group),
+                sum(int(x["miss5"]) for x in group), sum(int(x["miss7"]) for x in group))
+    for key, value, expected in [
+        ("structural", "inside", (225, 6, 0, 0)), ("commute", "inside", (226, 7, 1, 0)),
+        ("representable", "1", (253, 11, 2, 0)), ("representable", "0", (50, 50, 5, 3))]:
+        check(key + " " + value, totals([x for x in data if x[key] == value]), expected)
+    check("outside", totals([x for x in data if x["structural"] != "inside"]), (78, 55, 7, 3))
+    # Direct combinatorial derivations for these seven formulas are in validation/followup.
+    counts = {"v052": 2*(511**4-2**4), "v122": 2*(2**64-31**8),
+              "v095": 2**66-2*2**32-3**32, "v009": 512**4-511**4,
+              "v016": 4*65535**2, "v032": 4*65535**2, "v120": 3*2**64-2*2**32}
+    random_rows = rows(base / "uniform_pairs.csv")
+    check("seven misses", sorted(x["id"] for x in data if x["miss5"] == "1"), sorted(counts))
+    check("random rows", sorted(x["id"] for x in random_rows), sorted(counts))
+    check("constant detections", {x["id"] for x in random_rows if x["constants"] == "1"},
+          {"v052", "v009", "v095", "v120"})
+    expected = Fraction()
+    for x in random_rows:
+        key = x["id"]
+        n = 2**(66 if key in ("v122", "v095", "v120") else 64)
+        check(key + " counts", (int(x["separating"]), int(x["interpretations"])), (counts[key], n))
+        p = Fraction(counts[key], n)
+        check(key + " probabilities", (Fraction(x["single_exact"]), Fraction(x["pair_exact"])),
+              (p, 1-(1-p)**2))
+        expected += 1-(1-p)**2
+    check("uniform expectation", expected, Fraction(summary["uniform_expected_extra_exact"]))
+    detail = rows(base / "literal_cases.csv")
+    grid = {(str(j), s) for j in range(1, 7) for s in ("00", "01", "10", "11")}
+    check("grid", sorted((x["argument"], x["guard"], x["id"]) for x in detail),
+          sorted((j, s, k) for j, s in grid for k in counts))
+    hits = {pair: set() for pair in grid}
+    for x in detail:
+        check("projection bit", int(x["detected"]), int(x["gold"] != x["candidate"]))
+        if x["detected"] == "1":
+            hits[x["argument"], x["guard"]].add(x["id"])
+    check("projection histogram", Counter(map(len, hits.values())), {1: 2, 2: 5, 3: 7, 4: 8, 5: 2})
+    check("leading pairs", {k: v for k, v in hits.items() if len(v) == 5},
+          {("1", s): {"v016", "v032", "v095", "v120", "v122"} for s in ("01", "10")})
+    print(f"Fixed roles 225/303. Additional changes: constants 4, uniform {float(expected):.6f}, "
+          f"projections {sum(map(len, hits.values()))/len(grid):.3f}.")
+
+
 if __name__ == "__main__":
     old = archived_bank()
     historical(old)
     transfer()
     validation(old)
+    followup()
     print("All count checks passed.")

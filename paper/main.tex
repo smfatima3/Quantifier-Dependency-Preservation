@@ -19,7 +19,8 @@ Semantic Equivalence in Lean--English\\ Round-Trip Translation}
 \maketitle
 \begin{abstract}
 Can a translation preserve every tested quantifier dependency and still change a theorem?
-For a Boolean witness with $m$ inputs and fixed argument roles, identifying its permitted inputs takes exactly $m$ binary queries in the worst case when the logical form is known. Identifying both the permissions and one of four forms takes $m+2$. In the positive family, verifying a known permission set takes at most two queries. For $n\ge 2$ witnesses and $n$ inputs, a scheme restricted to one joint parity query and rectangle tests can require $n+1$ queries where two unrestricted queries suffice. We give Lean~4 proofs and test single-witness probes in Lean--English round trips. In an initial archive, coordinate tests missed 11 of 37 distinct inequivalent meanings. Two constant tests detected six of those misses. We then fixed the tests and evaluated four models on 128 new five-input statements. Of 512 returns, 303 received a certified verdict. Coordinates missed seven of 61 verified changes. The constants caught four. Three Lean-certified counterexamples show that all seven answers can agree despite a change in meaning.
+For one Boolean witness with $m$ inputs and fixed argument roles, exact identification takes $m$ binary queries for a known form and $m+2$ for one of four forms. Checking a known permission set in the positive family takes at most two. For $n\ge 2$ witnesses and $n$ inputs, a joint parity query and rectangle tests can require $n+1$ queries where two unrestricted queries suffice. We give Lean~4 proofs and test single-witness probes in Lean--English round trips. In an archive, coordinates missed 11 of 37 inequivalent meanings. Two constant tests caught six. With the probes fixed, four models translated 128 new statements each. Of 512 returns, 303 received certified verdicts. Coordinates caught 54 of 61 changes. Constants caught four more, compared with 2.69 expected for two random interpretations in a post hoc analysis. Two of 24 structured alternatives caught five. All three Lean-certified counterexamples that passed the original seven probes fell outside the fixed-role family.
+
 \end{abstract}
 
 \section{Introduction}
@@ -553,17 +554,12 @@ Pooled   &242&61&209& $7/61$& $3/61$& 6.56\\
 
 \head{What the constants detect}
 The 61 changes in Table~\ref{tab:prospective} span 57 sources. Coordinates
-detected 54 changes. The constants caught four more, one in each matrix
-form, bringing detection from $88.5\%$ to $95.1\%$ among verified changes.
-The seven misses came from seven different sources. Only cases already
-missed by coordinates can benefit from the constants, since the seven-test
-suite includes all five earlier tests. Thus four of seven is the recovered
-share among misses, whereas four of 61 is the incremental detection rate.
-Using equality throughout
-instead of disequality for the negative form left both miss counts unchanged.
-Six DeepSeek English responses contained the entire source after whitespace
-normalization. Five yielded equivalent returns and one had no verdict.
-Excluding them leaves all 61 changes.
+caught 54. The seven misses came from different sources. Constants detected
+four more, one per matrix form, raising detection from $88.5\%$ to $95.1\%$
+among verified changes. Using equality also for negative sources preserved
+every observed bit. Six DeepSeek English responses included the entire
+source after whitespace normalization. Five led to equivalent returns and
+one had no verdict. Removing them leaves all 61 changes.
 
 \head{Why seven answers can still agree}
 In DeepSeek case \texttt{v016}, the source and return share the prefix
@@ -577,21 +573,15 @@ The return changes the witness's argument position, violating the fixed
 roles required by Theorem~2.
 
 \head{Coverage and sensitivity}
-All 1,024 responses were nonempty, but only 303 of 512 round trips
-($59.2\%$) received strict verdicts. Allowing prose around a single fenced
-block added 13 InternLM verdicts, including four changes. The resulting
-miss counts were $7/65$ and $3/65$. Rho reached the token limit on 107
-English and 67 Lean responses. In a separate post hoc check, reading only
-the first paragraph recovered 30 Rho expressions followed by notes.
-Lean certified 26 equivalent and four inequivalent prefixes. These
-judgments apply only to those prefixes. No source received strict verdicts
-from all four models, and DeepSeek supplied 52 of the 61 changes.
-Across all four models, 130 round trips had at least one stage reach its token
-cap. Only one of these received a strict verdict, an equivalence. Among
-the 382 round trips in which neither stage reached its limit, 302 received
-a verdict and 80 remained unresolved. The pooled gain describes the observed errors
-on shared sources and cannot support a model ranking or an estimate for
-unrestricted mathematics.
+All 1,024 responses were nonempty. Only 303 of 512 round trips ($59.2\%$)
+received strict verdicts. DeepSeek supplied 52 of the 61 changes. No source
+received verdicts from all four models. Just one of 130 round trips that
+reached either token cap received a verdict, compared with 302 of the other
+382. Rho hit the cap on 107 English and 67 Lean responses. In a post hoc
+check, Lean certified 26 equivalent and four inequivalent Rho first
+paragraphs followed by notes. These judgments apply only to those prefixes.
+Allowing prose around a single fenced block added 13 InternLM verdicts,
+including four changes. The miss counts became $7/65$ and $3/65$.
 
 \begin{figure}[htbp]
 \centering
@@ -603,14 +593,50 @@ The bottom three cases agree on all seven probes despite a change in meaning.}
 \end{figure}
 
 \head{Why scope is insufficient}
-Figure~\ref{fig:misses} separates changes the constants expose from ones they
-cannot detect. In Qwen \texttt{v052}, dropping a negation reverses the two
-constant answers. In DeepSeek \texttt{v122}, the source allows the witness
-$a$ to make a guard $S(a)$ false. The return places that guard under a
-universal quantifier and chooses a new witness in the consequent. With
-$R$ always false and $S(a)$ true exactly at $a=1$, the source can choose
-zero. The return fails at one. Setting $S$ uniformly true or false cannot
-expose this change. The supplement gives the exact return and the proof.
+In Qwen \texttt{v052}, dropping negation reverses the constant answers
+(Figure~\ref{fig:misses}). In DeepSeek \texttt{v122}, the source can choose
+a witness $a$ making $S(a)$ false. The return quantifies $a$ universally
+and chooses a new witness in the consequent. With $R$ false and $S(a)$
+true exactly at $a=1$, the source succeeds at zero and the return fails at
+one. Neither constant guard exposes this change.
+
+\head{Where Theorem~2 applies}
+We classified the 303 certified returns post hoc by their Lean syntax alone.
+The prefix had to bind five universal Boolean inputs and one existential
+Boolean witness. We accepted any matrix in Table~\ref{tab:forms} permitted
+by the signature. Each variable had to occur once in $R$, with the witness
+in its designated slot. Any occurrence of $S$ had to take the witness as
+its argument. We allowed renaming and binder regrouping. The grammar
+matched 225 returns ($74.3\%$). Of these, 219 were equivalent and coordinates
+caught all six changes. Of the other 78, 23 were equivalent.
+Among the 55 changes outside the grammar, seven passed the coordinates and
+three passed all probes. Allowing reversed conjuncts admits one more case,
+\texttt{v120}. The return replaces implication with conjunction, a change
+the constants detect.
+
+\head{Two extra queries}
+We also compared probe pairs post hoc on the seven coordinate misses.
+For each pair of statements, let $p$ be the fraction of all public truth
+tables on which they differ. We counted these tables exactly with decision
+diagrams over the 64 entries of $R$ and the two entries of $S$ when declared.
+Two independent uniform interpretations detect a change with probability
+$1-(1-p)^2$. Summing gives 2.69 expected detections versus four for the
+constants, or $92.93\%$ versus $95.08\%$ including the 54 earlier detections.
+For \texttt{v122}, the random pair succeeds with probability about $0.75$.
+For \texttt{v009}, it succeeds with probability below $10^{-9}$, yet the
+all-false interpretation immediately exposes the change.
+
+We also tested $R(z)=z_j$ and $R(z)=\neg z_j$ for each of six argument
+positions. We paired each position with each of the four unary predicates
+for $S$, holding it fixed across the two queries and ignoring it when the
+signature omitted $S$. Across the 24 pairs the mean was 3.125 detections
+out of seven. Fourteen caught fewer changes than the constants, eight tied,
+and two caught five. Both of those pairs used the first argument and a
+nonconstant guard.
+They caught all three residual misses but missed \texttt{v009} and
+\texttt{v052}. Choosing the best pair on these cases would give an optimistic
+estimate of its performance on new statements. Theorem~2 guarantees
+identification within its family. Detection outside it depends on the errors.
 
 \section{A secondary test of memory representations}
 \label{sec:memory}
@@ -625,19 +651,16 @@ facts match even if the lengths differ. For example, \emph{$b$ independent
 of $h$} becomes \emph{the witness $b$ must be independent of $h$}.
 
 We retained the original certification policy for these paired outcomes.
-A preservation success requires six equivalent returns. A repair success
-requires an equivalent return in at least one of two rounds after injection.
-Every scheduled source enters the denominator, including unsupported responses.
-A parallel scope measure reads the binders and matrix of recognized formulas.
-It can abstain on valid Lean. At 64 tokens we also adapted four controls.
-Ordered keeps a prefix of complete clauses and flags omissions, adapting
-the order and omission cues of \citet{tc}. State packs a generated
-list of constraints and hypotheses \citep{sch}. Ranked selects clauses using
-a frozen selector trained on synthetic clauses \citep{effcomp}. Frequency
-removes the most frequent English words first \citep{frequency}. These
-implement individual mechanisms from systems built for different tasks.
-We also supplied the original Lean statement as a copy control. When it
-fits the token cap, this control makes the entire target available.
+Preservation requires six equivalent returns. Repair requires an equivalent
+return in at least one of two rounds after injection. Every scheduled source
+counts, including unsupported answers. The separate scope parser can
+abstain on valid Lean. At 64 tokens, Ordered keeps
+a prefix of complete clauses and flags omissions \citep{tc}. State packs
+generated constraints and hypotheses \citep{sch}. Ranked uses a frozen
+selector trained on synthetic clauses \citep{effcomp}. Frequency removes
+frequent English words first \citep{frequency}. These adapt individual
+mechanisms from systems designed for different tasks. A copy control
+supplies the original Lean statement whenever it fits the cap.
 
 \begin{table}[ht]
 \caption{Six-round successes out of eight sources. Paired columns show D / E counts
@@ -714,13 +737,14 @@ exclusion rules appear in the supplement.
 
 \section{Discussion and limitations}
 \head{What a verifier can conclude}
-A failed probe supplies a concrete interpretation on which the source
-and return differ. Agreement supports a claim of equivalence only after
-checking membership in a family for which the probes are complete.
-In particular, the four reference forms fix the argument roles. A model
-can change a role while preserving every recorded bit. When the family
-assumption is unavailable, we recommend reporting the counterexample if
-one is found and seeking a separate certificate before declaring success.
+One differing answer refutes equivalence. To accept a match, first establish
+membership in a family for which the tests are complete or obtain a separate
+certificate. Failure to match the grammar leaves the question open.
+By Theorem~2 the seven uniform answers identify at most one possible family
+representative. We checked agreement with that representative over \emph{all}
+interpretations. This admitted 28 more returns, taking the total to 253 of
+303. The three residual misses had no equivalent family representative.
+This second check uses the answers and serves only to describe the boundary.
 
 \head{The third remaining counterexample}
 The other seven-test miss, InternLM \texttt{v032}, illustrates a failure
@@ -733,43 +757,29 @@ must allow the last argument to take the value one. Even an unchanged
 quantifier prefix and polarity can conceal this error.
 
 \head{Query cost and runtime}
-One bit may summarize a large relation and a costly computation.
-On 214 archived typed round-trip items, three single-threaded CPU replays
-gave median times of 42.49 seconds for existing whole proofs, 76.95 for
-all coordinates and 114.38 for stopping at the first mismatch and replaying
-a whole proof otherwise. These timings exclude proof search and use a
-shared host. The advantage of a coordinate witness here is that it identifies
-a particular input involved in a discrepancy. We have no evidence of a
-runtime saving.
+On 214 archived round-trip items, three single-threaded CPU replays took
+median times of 42.49 seconds for existing whole proofs, 76.95 for all
+coordinates and 114.38 for stopping at the first mismatch and otherwise
+replaying a whole proof. These times exclude proof search and use a shared
+host. A coordinate can identify a particular input at issue. The data show
+no runtime saving.
 
 \head{Limits of inference}
-Audits of benchmarks \citep{evfaults} and research formalizations
-\citep{evproject} document changes to hypotheses and definitions. Our
-certificates compare two formal statements. They cannot establish that
-the reference captures an author's intent. The new bank exhausts the 128
-design labels at five inputs. It samples
-neither unrestricted mathematics nor arbitrary Lean syntax. Witness position
-and form vary together, and pretraining overlap is unknown. One clean round
-trip per model and source tests a change in arity within familiar templates.
-It cannot validate repeated repair or multiple-witness behavior. The original
-eight sources support much less variation than their 4,192 checkpoints
-suggest. In both studies, a response without a verdict may conceal either
-outcome. Conditioning on the supported fragment changes the population of
-errors, especially for Rho. We therefore report coverage and refrain from
-generalizing the pooled detection rate to all scheduled translations.
-
-\head{How the two studies relate}
-The constants exposed six of eleven missed meanings in the archive and
-four of seven missed returns on new sources. The archive groups meanings
-within source and variant across repeated conditions. The new study counts
-one attempt per model and source. Both sets contain changes that survive
-every test. With only eleven and seven misses, respectively, these samples
-give little basis for predicting how often the constants will help on a new task.
+Benchmarks \citep{evfaults} and research formalizations \citep{evproject}
+can change definitions or hypotheses. Equivalence to a formal reference
+cannot establish fidelity to the author's intent. The 128 new sources
+exhaust five-input design labels within four templates. Witness position
+and form covary, and pretraining overlap is unknown. One round trip per
+model and source cannot validate repeated repair or multiple witnesses.
+The 4,192 archived checkpoints reuse eight sources. The archive groups
+meanings, while the new study counts returns. Neither study identifies
+the outcomes of ungraded responses. Coverage varies sharply by model, so
+pooled detection rates describe only verified changes.
 
 \head{Reproducibility}
-The supplement includes source banks, prompts, revisions, raw responses,
-case tables and Lean files. A local digest binds the new records to their
-protocol. Alternative readers and proof tactics leave the outputs unchanged.
+The supplement provides sources, prompts, revisions, responses, proofs and
+case tables. The follow-up analyses reuse the frozen records. They add no
+generations or changes to the primary verdicts.
 
 \section{Conclusion}
 Identification and verification can have different query costs, even for a
