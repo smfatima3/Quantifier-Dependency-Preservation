@@ -136,8 +136,11 @@ function choose(id) {
   const flag = bit => bit==='1' ? 'true' : 'false';
   put('truth','Source = ' + flag(r.gold_truth) + '    ·    Return = ' + flag(r.candidate_truth));
   byId('selected').querySelector('details').open = false;
-  byId('certificate').href = 'probes/' + r.file;
-  byId('certificate').download = r.file;
+  const proof = node('a','Download the Lean proof for ' + names[r.model] + ' ' + id + ' ↓');
+  proof.id = 'certificate';
+  proof.href = 'probes/' + r.file;
+  proof.download = r.file;
+  byId('certificate').replaceWith(proof);
 }
 for (const id of Object.keys(edits)) {
   const r = examples.get(id);
